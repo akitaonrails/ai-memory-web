@@ -62,7 +62,7 @@
       "note": "MCP 설정과 라이프사이클 훅."
     },
     "gemini-cli": {
-      "note": "MCP 설정과 라이프사이클 훅."
+      "note": "MCP 설정, 라이프사이클 훅, 그리고 ai-memory run gemini를 통한 관리형 워크스트림 재개."
     },
     "opencode": {
       "note": "V1과 V2를 실행 파일로 감지합니다."

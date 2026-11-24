@@ -123,7 +123,7 @@
       "points": [
         "Reciprocal Rank Fusion with k=60 merges the streams by rank, so no stream needs score calibration.",
         "A bounded authority multiplier then nudges close contests toward maintained rules, decisions, procedures and gotchas. Episodic and historical pages stay searchable, and nothing is excluded outright.",
-        "Optional LLM rerank: one call per query over up to 30 titles and snippets. Any failure keeps the local order. There is no local reranker yet.",
+        "Optional reranking: one LLM call or an OpenAI Decisions Choice request per query over up to 30 titles and snippets. Any failure keeps the local order. There is no local reranker yet.",
         "If compiled pages miss entirely, a bounded search over raw observations returns raw_hits.",
         "Filters apply before ranking: <code>kind</code>, <code>tag</code>, <code>tier</code> and a path prefix narrow every stream, so a rare page cannot be crowded out by a common one.",
         "A per-call <code>min_relevance</code> floor drops hits below a calibrated score before the count limit, and a project can set that floor and its own default result count in its marker file. The floor needs a reranker, and an unscored query returns its hits unfiltered with a note.",
@@ -132,10 +132,10 @@
       ]
     },
     "cjk": {
-      "title": "Japanese, Korean and Chinese",
+      "title": "Japanese, Korean, Chinese and Arabic",
       "points": [
-        "Runs of Han, Kana and Hangul without word separators need character-based matching. A second index over one and two character runs is written in the same transaction as the page.",
-        "It is a SQLite index, not a model. A search in Japanese or Korean still costs no API call and no embedding.",
+        "Runs of Han, Kana and Hangul without word separators use character-based matching, and Arabic text strips diacritics, folds letter variants and normalizes Arabic-Indic digits. This second index is written in the same transaction as the page.",
+        "It is a SQLite index, not a model. Searching in Japanese, Korean, Chinese or Arabic still costs no API call and no embedding.",
         "Latin text takes the ordinary path, unchanged. A store upgraded from an older version fills the new index before it accepts traffic."
       ]
     },

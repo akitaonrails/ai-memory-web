@@ -23,7 +23,7 @@
       },
       {
         "title": "One directory you own",
-        "text": "Wiki pages and the SQLite file live under one data directory. New directories are created 0700 and new files 0600 on Unix. <code>ai-memory doctor</code> warns when another local account can write that directory or its parent, because the hook spool inside it carries the bearer token."
+        "text": "Wiki pages and the SQLite file live under one data directory. New directories are created 0700 and new files 0600 on Unix, and Windows restricts credential files and private directories to the current account. <code>ai-memory doctor</code> warns when another local account can write that directory or its parent, because the hook spool inside it carries the bearer token."
       },
       {
         "title": "No encryption at rest",
@@ -136,8 +136,8 @@
         "sent": "The assistant’s final-turn text, and only if you have also configured a cloud LLM. Global to the install, Claude Code and Codex only."
       },
       {
-        "path": "LLM rerank",
-        "sent": "Each live query plus up to 30 bounded page titles and snippets. The query is not redacted, because redaction could change its meaning."
+        "path": "Search reranking",
+        "sent": "Each eligible live query plus up to 30 bounded page titles and snippets; decisions-choice also sends candidate page-version IDs to OpenAI. The query is not redacted, because redaction could change its meaning."
       },
       {
         "path": "LLM consolidation and lint",
@@ -214,7 +214,7 @@
       "It is a single-tenant workstation and homelab service.",
       "Projects are open by default. For database-user accounts, root can restrict access to the project’s creator and users with read or write grants.",
       "Permissions cover whole projects, not individual pages. Root bypasses these checks. Trusted-proxy identities rely on the proxy’s authorization; use separate servers when you need independent isolation.",
-      "Memory that an agent retrieves is untrusted historical data. Handoffs, briefs and LLM prompts mark it as such, and no text filter can prove a model will ignore a hostile passage.",
+      "Memory that an agent retrieves is untrusted historical data. Observations carry an origin trust class so tool results alone cannot emit _rules/ pages, and handoffs, briefs and LLM prompts mark retrieved text as untrusted, though no text filter can prove a model will ignore a hostile passage.",
       "It is not built for direct exposure to the open internet.",
       "If you push the wiki to a git remote, securing that remote is on you."
     ],

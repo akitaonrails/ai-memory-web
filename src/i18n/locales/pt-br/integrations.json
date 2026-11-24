@@ -132,7 +132,7 @@
     "lede": "Os dois são opcionais. Sem nenhum, os hooks continuam capturando, a busca continua funcionando, e toda sessão continua terminando com uma página de resumo e um handoff.",
     "embeddings": {
       "title": "Embeddings: locais por padrão",
-      "text": "Desde a 2.0, a busca vetorial roda in-process com um modelo aberto pequeno. Não precisa de chave de API nem de GPU. O modelo tem cerca de 87 MB, é baixado em background na primeira inicialização, e a busca híbrida liga no próximo restart. Se o download falhar, a busca continua funcionando em full-text.",
+      "text": "Desde a 2.0, a busca vetorial roda in-process com um modelo aberto pequeno. Não precisa de chave de API nem de GPU. O modelo padrão tem cerca de 87 MB, é baixado em background na primeira inicialização, e a busca híbrida liga no próximo restart. Para wikis fora do inglês, você pode trocar para o modelo multilingual-e5-small com checksum fixado (cerca de 470 MB). Se o download falhar, a busca continua funcionando em full-text.",
       "note": "Desative com <code>embedding_provider = \"none\"</code>. Um provedor que você mesmo configurou nunca é sobrescrito."
     },
     "llm": {

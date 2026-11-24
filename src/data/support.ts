@@ -24,7 +24,7 @@ export const harnesses: Row[] = [
   { name: 'Claude Code', id: 'claude-code', status: 'Supported', run: true },
   { name: 'Codex', id: 'codex', status: 'Supported', run: true },
   { name: 'Cursor', id: 'cursor', status: 'Supported' },
-  { name: 'Gemini CLI', id: 'gemini-cli', status: 'Supported' },
+  { name: 'Gemini CLI', id: 'gemini-cli', status: 'Supported', run: true },
   { name: 'OpenCode', id: 'opencode', status: 'Supported', run: true },
   { name: 'Grok Build CLI', id: 'grok', status: 'Supported', run: true },
   { name: 'GitHub Copilot CLI', id: 'copilot-cli', status: 'Supported', run: true },

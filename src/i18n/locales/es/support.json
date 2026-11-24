@@ -62,7 +62,7 @@
       "note": "Configuración de MCP y hooks de ciclo de vida."
     },
     "gemini-cli": {
-      "note": "Configuración de MCP y hooks de ciclo de vida."
+      "note": "Configuración de MCP, hooks de ciclo de vida y reanudación de línea de trabajo gestionada con ai-memory run gemini."
     },
     "opencode": {
       "note": "V1 o V2, detectado a partir del ejecutable."

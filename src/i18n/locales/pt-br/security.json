@@ -23,7 +23,7 @@
       },
       {
         "title": "Um diretório que é seu",
-        "text": "As páginas da wiki e o arquivo SQLite ficam dentro de um único diretório de dados. No Unix, diretórios novos são criados com 0700 e arquivos novos com 0600. O <code>ai-memory doctor</code> avisa quando outra conta local pode escrever nesse diretório ou no pai dele, porque o spool de hooks lá dentro carrega o token de acesso."
+        "text": "As páginas da wiki e o arquivo SQLite ficam dentro de um único diretório de dados. No Unix, diretórios novos são criados com 0700 e arquivos novos com 0600, e no Windows os arquivos de credenciais e diretórios privados ficam restritos à conta atual. O <code>ai-memory doctor</code> avisa quando outra conta local pode escrever nesse diretório ou no pai dele, porque o spool de hooks lá dentro carrega o token de acesso."
       },
       {
         "title": "Sem criptografia em repouso",
@@ -136,8 +136,8 @@
         "sent": "O texto do turno final do assistente, e só se você também tiver configurado um LLM na nuvem. Vale para a instalação inteira, só com Claude Code e Codex."
       },
       {
-        "path": "Rerank por LLM",
-        "sent": "Cada consulta feita, mais até 30 títulos e trechos de página com tamanho limitado. A consulta não passa por redação, porque isso poderia mudar o sentido dela."
+        "path": "Reranking de busca",
+        "sent": "Cada consulta elegível feita, mais até 30 títulos e trechos de página com tamanho limitado; o decisions-choice também envia os IDs das versões candidatas de página para a OpenAI. A consulta não passa por redação, porque isso poderia mudar o sentido dela."
       },
       {
         "path": "Consolidação e lint por LLM",
@@ -214,7 +214,7 @@
       "É um serviço single-tenant para workstation e homelab.",
       "Os projetos são abertos por padrão. Para contas de usuários do banco de dados, root pode restringir o acesso ao criador do projeto e a usuários com permissões de leitura ou escrita.",
       "As permissões cobrem projetos inteiros, não páginas individuais. Root ignora essas verificações. Identidades de proxy confiável dependem da autorização do proxy; use servidores separados quando precisar de isolamento independente.",
-      "A memória que um agente recupera é dado histórico não confiável. Handoffs, briefings e prompts de LLM marcam isso, e nenhum filtro de texto consegue provar que um modelo vai ignorar um trecho hostil.",
+      "A memória que um agente recupera é dado histórico não confiável. Observações carregam uma classe de confiança de origem para que resultados de ferramentas sozinhos não gerem páginas em _rules/, e handoffs, briefings e prompts de LLM marcam o texto recuperado como não confiável, embora nenhum filtro de texto consiga provar que um modelo vai ignorar um trecho hostil.",
       "Ele não foi feito para ficar exposto direto à internet aberta.",
       "Se você faz push da wiki para um remote git, proteger esse remote é com você."
     ],

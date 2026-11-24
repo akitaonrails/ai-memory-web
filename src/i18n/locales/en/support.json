@@ -62,7 +62,7 @@
       "note": "MCP config and lifecycle hooks."
     },
     "gemini-cli": {
-      "note": "MCP config and lifecycle hooks."
+      "note": "MCP config, lifecycle hooks and managed workstream resume through ai-memory run gemini."
     },
     "opencode": {
       "note": "V1 or V2, detected from the executable."

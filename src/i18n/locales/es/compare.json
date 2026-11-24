@@ -90,11 +90,11 @@
         "note": "Sin clave de proveedor de modelos"
       },
       {
-        "label": "ai-memory 3.4.3, texto completo",
+        "label": "ai-memory 3.5.0, texto completo",
         "note": "Con el flujo de observaciones, sin embeddings"
       },
       {
-        "label": "ai-memory 3.4.3, embeddings locales",
+        "label": "ai-memory 3.5.0, embeddings locales",
         "note": "Con el flujo de observaciones, la instalación por defecto"
       }
     ],

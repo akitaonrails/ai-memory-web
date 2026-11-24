@@ -95,7 +95,7 @@
     "limits": {
       "title": "Know the limits before you roll it out",
       "items": [
-        "Projects are open to authenticated users by default. For database-user accounts, the server administrator (root) can restrict a project to its creator and users with read or write grants.",
+        "Projects are open to authenticated users by default. For database-user accounts, the server administrator (root) can restrict a project to its creator and users with project or workspace read or write grants.",
         "Project grants do not provide separate tenant environments. Use separate servers and data directories for teams that need independent isolation.",
         "Permissions apply to whole projects, not individual pages. Root can access every project. Trusted-proxy identities rely on the proxy’s authorization instead of database-user grants.",
         "It is a single-tenant homelab service and is not designed to face the open internet directly.",
@@ -121,7 +121,7 @@
     },
     {
       "q": "Can I restrict a project or a page to some users?",
-      "a": "You can restrict a whole project for database-user accounts. Root, its creator and users with a grant retain access; write grants include read access. Individual pages within a project have no separate permissions. Trusted-proxy deployments must enforce access at the proxy."
+        "a": "You can restrict a whole project for database-user accounts. Root, its creator and users with a project or workspace grant retain access; write grants include read access. Individual pages within a project have no separate permissions. Trusted-proxy deployments must enforce access at the proxy."
     },
     {
       "q": "How many developers can one server handle?",

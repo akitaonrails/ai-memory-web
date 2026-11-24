@@ -123,7 +123,7 @@
       "points": [
         "Reciprocal Rank Fusion com k=60 junta os fluxos pela posição no ranking, então nenhum fluxo precisa de calibração de score.",
         "Um multiplicador de autoridade com limite empurra então as disputas apertadas para o lado de regras, decisões, procedimentos e gotchas mantidos. Páginas episódicas e históricas continuam aparecendo na busca, e nada é excluído de cara.",
-        "Rerank opcional por LLM: uma chamada por consulta sobre até 30 títulos e trechos. Qualquer falha mantém a ordem local. Ainda não existe um reranker local.",
+        "Reranking opcional: uma chamada a LLM ou uma requisição OpenAI Decisions Choice por consulta sobre até 30 títulos e trechos. Qualquer falha mantém a ordem local. Ainda não existe um reranker local.",
         "Se as páginas compiladas não trouxerem nada, uma busca limitada nas observações brutas devolve raw_hits.",
         "Os filtros entram antes do ranking: <code>kind</code>, <code>tag</code>, <code>tier</code> e um prefixo de caminho restringem todas as faixas, então uma página rara não é empurrada para fora por uma comum.",
         "Um piso <code>min_relevance</code> por chamada descarta resultados abaixo de uma pontuação calibrada antes do limite de quantidade, e um projeto pode definir esse piso e o próprio número padrão de resultados no arquivo marcador dele. O piso precisa de um reranker, e uma consulta sem pontuação devolve os resultados sem filtro, com um aviso.",
@@ -132,10 +132,10 @@
       ]
     },
     "cjk": {
-      "title": "Japonês, coreano e chinês",
+      "title": "Japonês, coreano, chinês e árabe",
       "points": [
-        "Sequências de Han, Kana e Hangul sem separadores de palavras precisam de correspondência por caracteres. Um segundo índice de sequências de um e dois caracteres é gravado na mesma transação da página.",
-        "É um índice do SQLite, não um modelo. Buscar em japonês ou coreano continua sem chamada de API e sem embedding.",
+        "Sequências de Han, Kana e Hangul sem separadores de palavras usam correspondência por caracteres, e o texto em árabe remove diacríticos, unifica variantes de letras e normaliza dígitos indo-arábicos. Esse segundo índice é gravado na mesma transação da página.",
+        "É um índice do SQLite, não um modelo. Buscar em japonês, coreano, chinês ou árabe continua sem chamada de API e sem embedding.",
         "Texto latino segue pelo caminho de sempre, sem mudança. Um banco vindo de uma versão antiga preenche o novo índice antes de aceitar tráfego."
       ]
     },

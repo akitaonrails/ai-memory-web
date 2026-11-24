@@ -95,7 +95,7 @@
     "limits": {
       "title": "Conoce los límites antes de desplegarlo",
       "items": [
-        "Los proyectos están abiertos a usuarios autenticados por defecto. Para cuentas de la base, el administrador del servidor (root) puede restringir un proyecto a su creador y a usuarios con permisos de lectura o escritura.",
+        "Los proyectos están abiertos a usuarios autenticados por defecto. Para cuentas de la base, el administrador del servidor (root) puede restringir un proyecto a su creador y a usuarios con permisos de lectura o escritura de proyecto o de workspace.",
         "Los permisos de proyecto no crean entornos separados por tenant. Usa servidores y directorios de datos separados para equipos que necesiten aislamiento independiente.",
         "Los permisos se aplican a proyectos enteros, no a páginas individuales. Root puede acceder a todos los proyectos. Las identidades de proxy de confianza dependen de la autorización del proxy en lugar de los permisos de usuarios de la base de datos.",
         "Es un servicio de homelab de un solo tenant y no está diseñado para exponerse directamente a internet.",
@@ -121,7 +121,7 @@
     },
     {
       "q": "¿Puedo restringir un proyecto o una página a algunos usuarios?",
-      "a": "Puedes restringir un proyecto entero para cuentas de usuarios de la base de datos. Root, su creador y los usuarios con permiso conservan el acceso; el permiso de escritura incluye lectura. Las páginas individuales no tienen permisos separados. Los despliegues con proxy de confianza deben aplicar el control de acceso en el proxy."
+      "a": "Puedes restringir un proyecto entero para cuentas de usuarios de la base de datos. Root, su creador y los usuarios con un permiso de proyecto o de workspace conservan el acceso; el permiso de escritura incluye lectura. Las páginas individuales no tienen permisos separados. Los despliegues con proxy de confianza deben aplicar el control de acceso en el proxy."
     },
     {
       "q": "¿Cuántos desarrolladores aguanta un servidor?",

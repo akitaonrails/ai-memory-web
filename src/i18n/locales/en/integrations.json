@@ -132,7 +132,7 @@
     "lede": "Both are optional. With neither, hooks still capture, search still works, and every session still ends with a summary page and a handoff.",
     "embeddings": {
       "title": "Embeddings: local by default",
-      "text": "Since 2.0, vector search runs in-process with a small open model. It needs no API key and no GPU. The model is about 87 MB, downloads in the background on first start, and hybrid search turns on at the next restart. If the download fails, search keeps working on full text.",
+      "text": "Since 2.0, vector search runs in-process with a small open model. It needs no API key and no GPU. The default model is about 87 MB, downloads in the background on first start, and hybrid search turns on at the next restart. For non-English wikis, you can switch to the checksum-pinned multilingual-e5-small model (about 470 MB). If the download fails, search keeps working on full text.",
       "note": "Opt out with <code>embedding_provider = \"none\"</code>. A provider you configured yourself is never overridden."
     },
     "llm": {

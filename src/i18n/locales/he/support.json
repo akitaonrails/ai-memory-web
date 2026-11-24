@@ -62,7 +62,7 @@
       "note": "קונפיגורציית MCP ו-hooks של מחזור החיים."
     },
     "gemini-cli": {
-      "note": "קונפיגורציית MCP ו-hooks של מחזור החיים."
+      "note": "קונפיגורציית MCP, hooks של מחזור החיים והמשך רצף עבודה מנוהל דרך ai-memory run gemini."
     },
     "opencode": {
       "note": "V1 או V2, מזוהה לפי קובץ ההרצה."

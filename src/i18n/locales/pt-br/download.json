@@ -85,32 +85,28 @@
     "upgrading": "Atualizando para a 3.0",
     "highlights": [
       {
-        "title": "A interface agora tem a cara deste site",
-        "text": "A UI web embutida e o console de gerenciamento adotaram a paleta e as fontes deste site: papel mineral e grafite nos dois temas, controles quadrados de 2px, botões âmbar, ícones de linha no lugar de símbolos Unicode e o texto menor alguns pontos maior. Rotas e marcação seguem iguais. O binário também carrega 24 guias em português do Brasil e os serve quando o idioma da interface é pt-BR."
+        "title": "Embeddings locais multilíngues",
+        "text": "Os embeddings dentro do processo agora oferecem o modelo <code>intfloat/multilingual-e5-small</code> com checksum fixado (cerca de 470 MB, aproximadamente 100 idiomas) ao lado do padrão <code>all-MiniLM-L6-v2</code>. Ele aplica os prefixos de consulta e passagem do E5 automaticamente; troque o modelo e rode <code>ai-memory embed --force</code> para reindexar os vetores."
       },
       {
-        "title": "Instale com o Homebrew",
-        "text": "<code>brew install akitaonrails/tap/ai-memory</code> instala o binário da release e as fontes dos hooks no macOS e no Linux, que é como distribuições atômicas como Bazzite e Fedora Silverblue costumam adicionar ferramentas de linha de comando. Use <code>ai-memory setup</code> ou <code>brew services start ai-memory</code>, não os dois."
+        "title": "Busca e heurísticas de hooks em árabe",
+        "text": "O índice auxiliar CJK/árabe do FTS5 agora remove diacríticos árabes, unifica variantes de letras e normaliza dígitos indo-arábicos para ASCII, enquanto as heurísticas de handoff dos hooks reconhecem o ponto de interrogação árabe e confirmações comuns. Bases existentes ganham os novos termos automaticamente na primeira inicialização."
       },
       {
-        "title": "Suporte ao Tencent WorkBuddy",
-        "text": "Hooks para seis eventos, uma entrada MCP por HTTP e skills gerenciadas, e o <code>setup</code> encontra o WorkBuddy sozinho. Aprove o servidor ai-memory nas configurações de conector personalizado do WorkBuddy depois de instalar, e feche uma sessão concluída com <code>ai-memory finalize-session --agent workbuddy</code>, porque o WorkBuddy não dispara fim de sessão."
+        "title": "Gemini CLI entra no ai-memory run",
+        "text": "<code>ai-memory run gemini</code> agora gerencia workstreams do Google Gemini CLI com retomada de sessão, importação somente leitura de transcrições, configuração automática de hooks e MCP na primeira abertura e suporte a <code>ai-jail</code>."
       },
       {
-        "title": "Gemini cobrado no seu projeto do Google Cloud",
-        "text": "O novo provedor <code>vertex</code> chama os mesmos modelos Gemini pela Vertex AI, onde o crédito do Google Cloud paga por eles. Ele autentica com Application Default Credentials, vindas do <code>gcloud</code> ou de uma chave de conta de serviço, e duas variáveis de ambiente escolhem o projeto e a região."
+        "title": "Permissões para todo o workspace",
+        "text": "<code>ai-memory user grant --all-projects</code> dá a um usuário permissão de leitura ou escrita em todos os projetos atuais e futuros de um workspace, em vez de conceder projeto por projeto. Perfis privados por usuário continuam separados, e escrever no perfil compartilhado do workspace ainda exige permissão direta."
       },
       {
-        "title": "Peça só os resultados confiáveis",
-        "text": "O <code>memory_query</code> aceita um piso <code>min_relevance</code> que descarta resultados fracos antes do limite de quantidade, e um projeto pode definir esse piso e o próprio número padrão de resultados no seu <code>.ai-memory.toml</code>. O piso precisa de um reranker; quando nada é pontuado, os resultados voltam sem filtro e com um aviso, em vez de vazios."
+        "title": "Classes de confiança de origem contra envenenamento de memória",
+        "text": "As observações registram sua classe de origem na entrada (<code>operator_authored</code>, <code>tool_result</code> ou <code>model_generated</code>). Páginas compiladas herdam a classe menos confiável das fontes, patches não conseguem elevá-la, e a consolidação e o auto-improve recusam escrever páginas em <code>_rules/</code> apoiadas apenas em resultados de ferramentas."
       },
       {
-        "title": "Veja o que a busca devolveu",
-        "text": "Ligue o histórico de recuperação e cada consulta registra seu escopo, seus filtros, quanto tempo levou e cada página devolvida com a pontuação e a explicação do ranking dela, em uma página somente de leitura ligada à linha do tempo da sessão. Páginas compiladas também passam a registrar as observações de que foram feitas."
-      },
-      {
-        "title": "Chaves menores",
-        "text": "Alcance qualquer ferramenta MCP de um shell com <code>ai-memory call</code>, fixe o idioma da prosa gerada, mantenha os prompts gerados por um launcher fora do perfil entre projetos, refaça o briefing quando uma sessão muda para outro projeto, rode a checagem de contradições por LLM na própria cadência, pagine uma caixa de entrada cheia e deixe o <code>ai-memory doctor</code> avisar quando outra conta local pode escrever no diretório de dados."
+        "title": "Chaves rotativas de gateway, reranker Decisions e ajustes menores",
+        "text": "<code>llm_api_key_file</code> recarrega tokens rotacionados para gateways <code>openai-compat</code> após um 401; <code>reranker = \"decisions-choice\"</code> chama o OpenAI Decisions diretamente sem precisar de um provedor generativo; <code>memory_patch_page</code> aceita <code>scope: \"global\"</code>; envios de handoffs e mensagens avisam quando um limite de tamanho corta a entrada; a configuração global do servidor pode desligar handoffs ou recuperação no início da sessão; e <code>pi_direct_tools</code> deixa o Pi adiar ferramentas MCP pouco usadas."
       }
     ]
   },

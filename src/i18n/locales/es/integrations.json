@@ -132,7 +132,7 @@
     "lede": "Los dos son opcionales. Sin ninguno, los hooks siguen capturando, la búsqueda sigue funcionando y cada sesión sigue terminando con una página de resumen y un traspaso.",
     "embeddings": {
       "title": "Embeddings: locales por defecto",
-      "text": "Desde la 2.0, la búsqueda vectorial corre dentro del proceso con un modelo abierto pequeño. No necesita clave de API ni GPU. El modelo pesa unos 87 MB, se descarga en segundo plano en el primer arranque, y la búsqueda híbrida se activa en el siguiente reinicio. Si la descarga falla, la búsqueda sigue funcionando con texto completo.",
+      "text": "Desde la 2.0, la búsqueda vectorial corre dentro del proceso con un modelo abierto pequeño. No necesita clave de API ni GPU. El modelo por defecto pesa unos 87 MB, se descarga en segundo plano en el primer arranque, y la búsqueda híbrida se activa en el siguiente reinicio. Para wikis que no están en inglés, puedes cambiar al modelo multilingual-e5-small con checksum fijado (unos 470 MB). Si la descarga falla, la búsqueda sigue funcionando con texto completo.",
       "note": "Desactívalo con <code>embedding_provider = \"none\"</code>. Un proveedor que hayas configurado tú nunca se sobrescribe."
     },
     "llm": {

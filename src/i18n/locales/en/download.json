@@ -85,32 +85,28 @@
     "upgrading": "Upgrading to 3.0",
     "highlights": [
       {
-        "title": "The interface now looks like this site",
-        "text": "The built-in web UI and the management console moved to this site's palette and typefaces: mineral paper and graphite in both themes, squared 2px controls, amber buttons, line icons in place of Unicode symbols, and the smallest text a couple of points larger. Routes and markup are unchanged. The binary also carries 24 Brazilian Portuguese guides and serves them when the interface language is pt-BR."
+        "title": "Multilingual local embeddings",
+        "text": "In-process embeddings now offer the checksum-pinned <code>intfloat/multilingual-e5-small</code> model (about 470 MB, roughly 100 languages) alongside the default <code>all-MiniLM-L6-v2</code>. It applies E5 query and passage prefixes automatically; switch models and run <code>ai-memory embed --force</code> to re-embed."
       },
       {
-        "title": "Install with Homebrew",
-        "text": "<code>brew install akitaonrails/tap/ai-memory</code> installs the release binary and its hook sources on macOS and on Linux, which is how atomic distributions such as Bazzite and Fedora Silverblue usually add command-line tools. Use <code>ai-memory setup</code> or <code>brew services start ai-memory</code>, not both."
+        "title": "Arabic search and hook heuristics",
+        "text": "The auxiliary CJK/Arabic FTS5 index now strips Arabic diacritics, folds letter variants and normalizes Arabic-Indic digits to ASCII, while hook handoff heuristics recognize the Arabic question mark and common acknowledgments. Existing stores pick up the new terms automatically on first start."
       },
       {
-        "title": "Tencent WorkBuddy is supported",
-        "text": "Hooks for six events, an HTTP MCP entry and managed skills, and <code>setup</code> finds WorkBuddy on its own. Approve the ai-memory server in WorkBuddy's custom connector settings after installing, and close a finished session with <code>ai-memory finalize-session --agent workbuddy</code>, because WorkBuddy fires no session end."
+        "title": "Gemini CLI joins ai-memory run",
+        "text": "<code>ai-memory run gemini</code> now manages Google Gemini CLI workstreams with session resume, read-only transcript import, first-launch hook and MCP wiring, and <code>ai-jail</code> support."
       },
       {
-        "title": "Gemini billed to your Google Cloud project",
-        "text": "The new <code>vertex</code> provider calls the same Gemini models through Vertex AI, where Google Cloud credit pays for them. It signs in with Application Default Credentials, from <code>gcloud</code> or a service-account key, and two environment variables choose the project and the region."
+        "title": "Workspace-wide access grants",
+        "text": "<code>ai-memory user grant --all-projects</code> grants a user read or write access to every current and future project in a workspace, instead of granting projects one by one. Private per-user profiles stay separate, and writing the shared workspace profile still requires a direct grant."
       },
       {
-        "title": "Ask for only the confident results",
-        "text": "<code>memory_query</code> takes a <code>min_relevance</code> floor that drops weak hits before the count limit, and a project can set that floor and its own default number of results in its <code>.ai-memory.toml</code>. The floor needs a reranker; when nothing is scored, the hits come back unfiltered with a note rather than empty."
+        "title": "Origin trust classes against memory poisoning",
+        "text": "Observations record their source class at ingress (<code>operator_authored</code>, <code>tool_result</code> or <code>model_generated</code>). Compiled pages inherit the least-trusted source class, patches cannot raise it, and consolidation and auto-improve refuse to write <code>_rules/</code> pages backed only by tool results."
       },
       {
-        "title": "Look at what retrieval returned",
-        "text": "Turn on retrieval history and every query records its scope, its filters, how long it took and each page it returned with that page's score and ranking explanation, on a read-only page linked from the session timeline. Compiled pages now also record the observations they were built from."
-      },
-      {
-        "title": "Smaller switches",
-        "text": "Reach every MCP tool from a shell with <code>ai-memory call</code>, fix the language of generated prose, keep a launcher's generated prompts out of the cross-project profile, re-brief when a session moves into another project, run the LLM contradiction pass on its own cadence, page through a full inbox, and let <code>ai-memory doctor</code> warn when another local account can write the data directory."
+        "title": "Rotating gateway keys, Decisions reranker and smaller switches",
+        "text": "<code>llm_api_key_file</code> reloads rotated tokens for <code>openai-compat</code> gateways after a 401; <code>reranker = \"decisions-choice\"</code> calls OpenAI Decisions directly without a generative provider; <code>memory_patch_page</code> accepts <code>scope: \"global\"</code>; handoff and message writes report when a size cap trims input; server-wide config can turn off session-start handoffs or recovery; and <code>pi_direct_tools</code> lets Pi defer rarely used MCP tools."
       }
     ]
   },

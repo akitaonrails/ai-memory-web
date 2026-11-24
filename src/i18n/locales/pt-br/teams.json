@@ -95,7 +95,7 @@
     "limits": {
       "title": "Conheça os limites antes de colocar em uso",
       "items": [
-        "Projetos são abertos a usuários autenticados por padrão. Para contas de usuários do banco, o administrador do servidor (root) pode restringir um projeto ao criador e a usuários com permissão de leitura ou escrita.",
+        "Projetos são abertos a usuários autenticados por padrão. Para contas de usuários do banco, o administrador do servidor (root) pode restringir um projeto ao criador e a usuários com permissão de leitura ou escrita no projeto ou no workspace.",
         "Permissões de projeto não criam ambientes separados por tenant. Use servidores e diretórios de dados separados para times que precisam de isolamento independente.",
         "As permissões valem para projetos inteiros, não para páginas individuais. Root pode acessar todos os projetos. Identidades de proxy confiável dependem da autorização do proxy, em vez das permissões de usuários do banco.",
         "É um serviço single-tenant de homelab e não foi projetado para ficar exposto direto na internet aberta.",
@@ -121,7 +121,7 @@
     },
     {
       "q": "Posso restringir um projeto ou uma página a alguns usuários?",
-      "a": "Você pode restringir um projeto inteiro para contas de usuários do banco de dados. Root, o criador e usuários com permissão mantêm o acesso; permissão de escrita inclui leitura. Páginas individuais não têm permissões separadas. Instalações com proxy confiável devem aplicar o controle de acesso no proxy."
+      "a": "Você pode restringir um projeto inteiro para contas de usuários do banco de dados. Root, o criador e usuários com permissão no projeto ou no workspace mantêm o acesso; permissão de escrita inclui leitura. Páginas individuais não têm permissões separadas. Instalações com proxy confiável devem aplicar o controle de acesso no proxy."
     },
     {
       "q": "Quantos desenvolvedores um servidor aguenta?",

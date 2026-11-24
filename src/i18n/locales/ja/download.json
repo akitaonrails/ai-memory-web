@@ -85,32 +85,28 @@
     "upgrading": "3.0へのアップグレード",
     "highlights": [
       {
-        "title": "インターフェースがこのサイトと同じ見た目に",
-        "text": "組み込みのWeb UIと管理コンソールがこのサイトのパレットと書体に移りました。両テーマでミネラルペーパーとグラファイト、2pxの角ばったコントロール、アンバーのボタン、Unicode記号ではなくラインアイコン、そして最小の文字が数ポイント大きくなっています。ルートとマークアップは変わりません。バイナリはブラジルポルトガル語のガイド24本も同梱し、インターフェース言語がpt-BRのときに配信します。"
+        "title": "多言語対応のローカル埋め込み",
+        "text": "プロセス内埋め込みで、既定の<code>all-MiniLM-L6-v2</code>に加えて、チェックサム固定の<code>intfloat/multilingual-e5-small</code>（約470 MB、約100言語対応）を選べるようになりました。E5のクエリとパッセージの接頭辞は自動で付与されます。モデルを切り替えたら<code>ai-memory embed --force</code>で再埋め込みします。"
       },
       {
-        "title": "Homebrewでインストールできます",
-        "text": "<code>brew install akitaonrails/tap/ai-memory</code> はリリースのバイナリとフックのソースをmacOSとLinuxに入れます。BazziteやFedora Silverblueのようなアトミックなディストリビューションがコマンドラインツールを追加する通常の方法です。<code>ai-memory setup</code> か <code>brew services start ai-memory</code> のどちらか一方を使ってください。"
+        "title": "アラビア語検索とフック判定",
+        "text": "CJK/アラビア語向けの補助FTS5インデックスで、アラビア語の発音記号の除去、異体字の正規化、アラビア・インド数字のASCII化に対応し、フックの引き継ぎ判定もアラビア語の疑問符や定型応答を認識します。既存のストアは初回起動時に自動で新しい語句を取り込みます。"
       },
       {
-        "title": "Tencent WorkBuddyに対応",
-        "text": "6イベント分のフック、HTTPのMCPエントリ、管理対象スキルに対応し、<code>setup</code> がWorkBuddyを自分で見つけます。インストール後にWorkBuddyのカスタムコネクタ設定でai-memoryサーバーを承認してください。WorkBuddyはセッション終了イベントを発火しないため、終わったセッションは <code>ai-memory finalize-session --agent workbuddy</code> で閉じます。"
+        "title": "Gemini CLIがai-memory runに対応",
+        "text": "<code>ai-memory run gemini</code>でGoogle Gemini CLIのワークストリームを管理できます。セッション再開、読み取り専用のトランスクリプト取り込み、初回起動時のフックとMCPの自動設定、<code>ai-jail</code>に対応しました。"
       },
       {
-        "title": "GeminiをGoogle Cloudプロジェクトに請求",
-        "text": "新しい <code>vertex</code> プロバイダーは同じGeminiモデルをVertex AI経由で呼び出し、Google Cloudのクレジットで支払えます。認証はApplication Default Credentialsで、<code>gcloud</code> かサービスアカウントキーから読み込み、2つの環境変数でプロジェクトとリージョンを選びます。"
+        "title": "ワークスペース単位のアクセス権限",
+        "text": "<code>ai-memory user grant --all-projects</code>を使うと、プロジェクトごとに付与する代わりに、ワークスペース内の既存・新規すべてのプロジェクトに読み取りまたは書き込み権限を付与できます。ユーザー個別のプロファイルは分離されたままで、共有ワークスペースプロファイルへの書き込みには引き続き直接の権限が必要です。"
       },
       {
-        "title": "確度の高い結果だけを求める",
-        "text": "<code>memory_query</code> に <code>min_relevance</code> の下限を渡すと、件数の上限より先に弱いヒットを落とします。プロジェクトはその下限と既定の件数を自分の <code>.ai-memory.toml</code> で決められます。下限にはリランカーが必要で、何も採点されなかったときは空ではなく、注記付きでフィルタなしの結果が返ります。"
+        "title": "メモリ汚染を防ぐ由来信頼クラス",
+        "text": "オブザベーションは取り込み時に由来クラス（<code>operator_authored</code>、<code>tool_result</code>、<code>model_generated</code>）を記録します。コンパイル済みページはソースの中で最も低い信頼クラスを引き継ぎ、パッチで引き上げることはできません。統合と自動改善はツール出力のみに基づく<code>_rules/</code>ページの生成を拒否します。"
       },
       {
-        "title": "検索が何を返したかを見る",
-        "text": "検索履歴を有効にすると、各クエリがスコープ、フィルタ、所要時間、返したすべてのページをそのスコアとランキングの説明とともに記録し、セッションのタイムラインからリンクされた読み取り専用のページで見られます。コンパイル済みのページも、どの観測から作られたかを記録するようになりました。"
-      },
-      {
-        "title": "小さなスイッチ",
-        "text": "<code>ai-memory call</code> でどのMCPツールにもシェルから届き、生成される文章の言語を固定し、ランチャーが生成したプロンプトをプロジェクト横断プロファイルから外し、セッションが別プロジェクトへ移ったときに再ブリーフィングし、LLMによる矛盾チェックを独自の間隔で走らせ、いっぱいの受信箱をページ送りし、データディレクトリに他のローカルアカウントが書き込めるときに <code>ai-memory doctor</code> が警告します。"
+        "title": "ゲートウェイキーの再読み込み、Decisionsリランカーと細かな設定",
+        "text": "<code>llm_api_key_file</code>は<code>openai-compat</code>ゲートウェイで401応答後にローテーション済みトークンを再読み込みします。<code>reranker = \"decisions-choice\"</code>は生成プロバイダーなしでOpenAI Decisionsを直接呼び出します。<code>memory_patch_page</code>が<code>scope: \"global\"</code>に対応し、引き継ぎやメッセージの書き込みはサイズ上限で切り詰められた場合に通知します。サーバー全体の設定でセッション開始時の引き継ぎや復旧を無効にでき、<code>pi_direct_tools</code>でPiの使用頻度が低いMCPツールを遅延登録できます。"
       }
     ]
   },

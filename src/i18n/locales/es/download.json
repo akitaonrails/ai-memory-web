@@ -85,32 +85,28 @@
     "upgrading": "Actualizar a la 3.0",
     "highlights": [
       {
-        "title": "La interfaz ahora tiene el aspecto de este sitio",
-        "text": "La UI web integrada y la consola de gestión adoptaron la paleta y las tipografías de este sitio: papel mineral y grafito en ambos temas, controles cuadrados de 2px, botones ámbar, iconos de línea en lugar de símbolos Unicode y el texto más pequeño un par de puntos mayor. Las rutas y el marcado no cambian. El binario también lleva 24 guías en portugués de Brasil y las sirve cuando el idioma de la interfaz es pt-BR."
+        "title": "Embeddings locales multilingües",
+        "text": "Los embeddings dentro del proceso ahora ofrecen el modelo <code>intfloat/multilingual-e5-small</code> con checksum fijado (unos 470 MB, alrededor de 100 idiomas) junto al modelo por defecto <code>all-MiniLM-L6-v2</code>. Aplica los prefijos de consulta y pasaje de E5 de forma automática; cambia de modelo y ejecuta <code>ai-memory embed --force</code> para regenerar los embeddings."
       },
       {
-        "title": "Instala con Homebrew",
-        "text": "<code>brew install akitaonrails/tap/ai-memory</code> instala el binario de la release y las fuentes de sus hooks en macOS y en Linux, que es como las distribuciones atómicas como Bazzite y Fedora Silverblue suelen añadir herramientas de línea de comandos. Usa <code>ai-memory setup</code> o <code>brew services start ai-memory</code>, no ambos."
+        "title": "Búsqueda y heurísticas de hooks en árabe",
+        "text": "El índice auxiliar CJK/árabe de FTS5 ahora elimina los diacríticos árabes, unifica variantes de letras y normaliza los dígitos indoarábigos a ASCII, mientras que las heurísticas de traspaso de los hooks reconocen el signo de interrogación árabe y confirmaciones comunes. Los almacenes existentes incorporan los nuevos términos automáticamente en el primer arranque."
       },
       {
-        "title": "Compatible con Tencent WorkBuddy",
-        "text": "Hooks para seis eventos, una entrada MCP por HTTP y skills gestionadas, y <code>setup</code> encuentra WorkBuddy por su cuenta. Aprueba el servidor ai-memory en los ajustes de conector personalizado de WorkBuddy después de instalarlo, y cierra una sesión terminada con <code>ai-memory finalize-session --agent workbuddy</code>, porque WorkBuddy no emite fin de sesión."
+        "title": "Gemini CLI se suma a ai-memory run",
+        "text": "<code>ai-memory run gemini</code> ahora gestiona líneas de trabajo de Google Gemini CLI con reanudación de sesiones, importación en modo solo lectura de transcripciones, configuración automática de hooks y MCP en el primer lanzamiento y soporte para <code>ai-jail</code>."
       },
       {
-        "title": "Gemini facturado a tu proyecto de Google Cloud",
-        "text": "El nuevo proveedor <code>vertex</code> llama a los mismos modelos Gemini a través de Vertex AI, donde el crédito de Google Cloud los paga. Se autentica con Application Default Credentials, de <code>gcloud</code> o de una clave de cuenta de servicio, y dos variables de entorno eligen el proyecto y la región."
+        "title": "Permisos para todo el workspace",
+        "text": "<code>ai-memory user grant --all-projects</code> otorga a un usuario acceso de lectura o escritura a todos los proyectos actuales y futuros de un workspace, en lugar de dar permisos proyecto por proyecto. Los perfiles privados de cada usuario siguen separados, y escribir en el perfil compartido del workspace sigue pidiendo un permiso directo."
       },
       {
-        "title": "Pide solo los resultados con confianza",
-        "text": "<code>memory_query</code> acepta un mínimo <code>min_relevance</code> que descarta resultados débiles antes del límite de cantidad, y un proyecto puede fijar ese mínimo y su propio número de resultados por defecto en su <code>.ai-memory.toml</code>. El mínimo necesita un reranker; cuando no se puntúa nada, los resultados vuelven sin filtrar y con un aviso, no vacíos."
+        "title": "Clases de confianza de origen contra el envenenamiento de memoria",
+        "text": "Las observaciones registran su clase de origen al entrar (<code>operator_authored</code>, <code>tool_result</code> o <code>model_generated</code>). Las páginas compiladas heredan la clase menos confiable de sus fuentes, los parches no pueden subirla, y la consolidación y auto-improve rechazan escribir páginas en <code>_rules/</code> respaldadas solo por resultados de herramientas."
       },
       {
-        "title": "Mira qué devolvió la búsqueda",
-        "text": "Activa el historial de recuperación y cada consulta registra su alcance, sus filtros, cuánto tardó y cada página que devolvió con su puntuación y la explicación del ranking, en una página de solo lectura enlazada desde la línea de tiempo de la sesión. Las páginas compiladas también registran ahora las observaciones con las que se construyeron."
-      },
-      {
-        "title": "Interruptores menores",
-        "text": "Llega a cualquier herramienta MCP desde un shell con <code>ai-memory call</code>, fija el idioma de la prosa generada, mantén los prompts generados por un lanzador fuera del perfil entre proyectos, vuelve a dar el briefing cuando una sesión pasa a otro proyecto, ejecuta la revisión de contradicciones por LLM con su propia cadencia, pagina una bandeja llena y deja que <code>ai-memory doctor</code> avise cuando otra cuenta local puede escribir en el directorio de datos."
+        "title": "Claves rotativas de gateway, reranker Decisions y ajustes menores",
+        "text": "<code>llm_api_key_file</code> recarga tokens rotados para gateways <code>openai-compat</code> tras un 401; <code>reranker = \"decisions-choice\"</code> llama a OpenAI Decisions directamente sin un proveedor generativo; <code>memory_patch_page</code> acepta <code>scope: \"global\"</code>; los envíos de traspasos y mensajes avisan cuando un límite de tamaño recorta la entrada; la configuración global del servidor puede desactivar traspasos o recuperación al inicio de sesión; y <code>pi_direct_tools</code> permite a Pi diferir herramientas MCP poco usadas."
       }
     ]
   },

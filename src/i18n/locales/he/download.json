@@ -85,32 +85,28 @@
     "upgrading": "שדרוג ל-3.0",
     "highlights": [
       {
-        "title": "הממשק נראה עכשיו כמו האתר הזה",
-        "text": "ממשק הווב המובנה וקונסולת הניהול עברו לפלטה ולגופנים של האתר הזה: נייר מינרלי וגרפיט בשתי הערכות, פקדים מרובעים של 2px, כפתורי אמבר, אייקוני קו במקום סמלי Unicode, והטקסט הקטן ביותר גדול בכמה נקודות. הנתיבים והמבנה לא השתנו. הבינארי נושא גם 24 מדריכים בפורטוגזית ברזילאית ומגיש אותם כששפת הממשק היא pt-BR."
+        "title": "embeddings מקומיים רב-לשוניים",
+        "text": "ה-embeddings בתוך התהליך מציעים כעת את המודל <code>intfloat/multilingual-e5-small</code> עם checksum מוצמד (כ-470 MB, כ-100 שפות) לצד ברירת המחדל <code>all-MiniLM-L6-v2</code>. המודל מוסיף את קידומות השאילתה והקטע של E5 אוטומטית; מחליפים מודל ומריצים <code>ai-memory embed --force</code> כדי ליצור embeddings מחדש."
       },
       {
-        "title": "התקנה עם Homebrew",
-        "text": "<code>brew install akitaonrails/tap/ai-memory</code> מתקין את הבינארי של הגרסה ואת מקורות ה-hooks שלו ב-macOS וב-Linux, וכך הפצות אטומיות כמו Bazzite ו-Fedora Silverblue מוסיפות בדרך כלל כלי שורת פקודה. השתמשו ב-<code>ai-memory setup</code> או ב-<code>brew services start ai-memory</code>, לא בשניהם."
+        "title": "חיפוש והיוריסטיקות hooks בערבית",
+        "text": "אינדקס ה-FTS5 המשני ל-CJK/ערבית מסיר כעת ניקוד ערבי, מאחד צורות אותיות ומנרמל ספרות ערביות-הודיות ל-ASCII, והיוריסטיקות העברת המקל ב-hooks מזהות סימן שאלה ערבי ואישורים נפוצים. מאגרים קיימים קולטים את המונחים החדשים אוטומטית בהפעלה הראשונה."
       },
       {
-        "title": "תמיכה ב-Tencent WorkBuddy",
-        "text": "Hooks לשישה אירועים, רשומת MCP מעל HTTP ו-skills מנוהלות, וה-<code>setup</code> מזהה את WorkBuddy בעצמו. אשרו את שרת ai-memory בהגדרות המחבר המותאם של WorkBuddy אחרי ההתקנה, וסגרו סשן שהסתיים עם <code>ai-memory finalize-session --agent workbuddy</code>, כי WorkBuddy לא משגר סוף סשן."
+        "title": "Gemini CLI מצטרף ל-ai-memory run",
+        "text": "<code>ai-memory run gemini</code> מנהל כעת רצפי עבודה של Google Gemini CLI עם המשך סשנים, ייבוא תמלילים לקריאה בלבד, חיבור אוטומטי של hooks ו-MCP בהפעלה הראשונה ותמיכה ב-<code>ai-jail</code>."
       },
       {
-        "title": "Gemini בחיוב לפרויקט Google Cloud שלכם",
-        "text": "הספק החדש <code>vertex</code> קורא לאותם מודלים של Gemini דרך Vertex AI, שם הקרדיט של Google Cloud משלם עליהם. הוא מתחבר עם Application Default Credentials, מתוך <code>gcloud</code> או מפתח של חשבון שירות, ושני משתני סביבה בוחרים את הפרויקט והאזור."
+        "title": "הרשאות גישה לכל ה-workspace",
+        "text": "<code>ai-memory user grant --all-projects</code> מעניק למשתמש הרשאת קריאה או כתיבה לכל הפרויקטים הקיימים והעתידיים ב-workspace, במקום להעניק פרויקט אחר פרויקט. פרופילים פרטיים של משתמשים נשארים נפרדים, וכתיבה לפרופיל המשותף של ה-workspace עדיין דורשת הרשאה ישירה."
       },
       {
-        "title": "לבקש רק את התוצאות הבטוחות",
-        "text": "ל-<code>memory_query</code> יש רף <code>min_relevance</code> שמסיר תוצאות חלשות לפני מגבלת הכמות, ופרויקט יכול לקבוע את הרף ואת מספר התוצאות המוגדר שלו ב-<code>.ai-memory.toml</code> שלו. הרף דורש reranker; כשדבר לא מקבל ניקוד, התוצאות חוזרות בלי סינון ועם הערה, ולא ריקות."
+        "title": "רמות אמון למקור נגד הרעלת זיכרון",
+        "text": "תצפיות מתעדות את רמת האמון של המקור שלהן בכניסה (<code>operator_authored</code>, <code>tool_result</code> או <code>model_generated</code>). דפים מקומפלים יורשים את רמת האמון הנמוכה ביותר מהמקורות שלהם, עדכוני patch לא יכולים להעלות אותה, ואיחוד ו-auto-improve מסרבים לכתוב דפי <code>_rules/</code> שנשענים רק על פלט של כלים."
       },
       {
-        "title": "לראות מה האחזור החזיר",
-        "text": "הפעילו היסטוריית אחזור וכל שאילתה תתעד את הטווח שלה, את המסננים, כמה זמן לקחה וכל עמוד שהוחזר עם הניקוד והסבר הדירוג שלו, בעמוד לקריאה בלבד שמקושר מציר הזמן של הסשן. עמודים מקומפלים מתעדים עכשיו גם את התצפיות שמהן נבנו."
-      },
-      {
-        "title": "מתגים קטנים יותר",
-        "text": "הגיעו לכל כלי MCP מתוך shell עם <code>ai-memory call</code>, קבעו את שפת הפרוזה שנוצרת, השאירו את הפרומפטים שמחולל launcher מחוץ לפרופיל החוצה-פרויקטים, חדשו את התדריך כשסשן עובר לפרויקט אחר, הריצו את בדיקת הסתירות של ה-LLM בקצב נפרד, דפדפו בתיבת דואר מלאה, ותנו ל-<code>ai-memory doctor</code> להתריע כשחשבון מקומי אחר יכול לכתוב לתיקיית הנתונים."
+        "title": "מפתחות gateway מתחלפים, reranker של Decisions ומתגים קטנים יותר",
+        "text": "<code>llm_api_key_file</code> טוען מחדש טוקנים שהוחלפו עבור gateways מסוג <code>openai-compat</code> אחרי 401; <code>reranker = \"decisions-choice\"</code> פונה ישירות ל-OpenAI Decisions בלי ספק גנרטיבי; <code>memory_patch_page</code> מקבל <code>scope: \"global\"</code>; כתיבת העברות והודעות מדווחת כשמגבלת גודל חותכת קלט; קונפיגורציה גלובלית בשרת יכולה לכבות העברות או שחזור בתחילת סשן; ו-<code>pi_direct_tools</code> מאפשר ל-Pi לדחות כלי MCP שבשימוש נדיר."
       }
     ]
   },

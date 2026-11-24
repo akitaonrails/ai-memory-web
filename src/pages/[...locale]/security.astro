@@ -32,7 +32,7 @@ const cfg = (code: string) => `<code class="cfg">${code}</code>`;
 const egressOn = [
   cfg('embedding_provider = openai | voyage | google | openai-compat'),
   t('egress.assistantOn', { server: cfg('capture_assistant'), client: cfg('install-hooks --capture-assistant') }),
-  cfg('AI_MEMORY_RERANKER=llm'),
+  cfg('AI_MEMORY_RERANKER=llm | decisions-choice'),
   cfg('AI_MEMORY_LLM_PROVIDER'),
 ];
 const egressRows = raw<{ path: string; sent: string }[]>('egress.rows').map((r, i) => ({ ...r, on: egressOn[i] }));
