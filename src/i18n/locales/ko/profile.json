@@ -84,6 +84,14 @@
       {
         "title": "검토와 재구성",
         "text": "<code>profile review</code>는 항목별 근거와 기준에 아직 못 미친 습관을 보여 줍니다. <code>profile rebuild</code>는 모든 프로젝트를 처음부터 다시 읽으며, 항목을 지우는 일은 없고 내가 고치거나 지운 내용은 그대로 둡니다."
+      },
+      {
+        "title": "주제를 영구 차단하기",
+        "text": "<code>[profile] do_not_record</code>에 문구를 적거나 <code>profile/_do_not_record.md</code>에 규칙을 추가하세요. 일치하는 습관은 LLM 호출 전에 걸러지며 나중에 다시 말해도 계속 차단됩니다."
+      },
+      {
+        "title": "습관 반영 전 최소 두 세션 확인",
+        "text": "프로젝트 습관은 최소 <code>min_sessions</code>(기본값 2)개의 서로 다른 세션이나 정리된 페이지에서 확인되어야 승격 대상이 되므로, 한 번 던진 프롬프트가 고정 선호로 굳어지지 않습니다."
       }
     ],
     "codeTitle": "고객사 저장소의 .ai-memory.toml",

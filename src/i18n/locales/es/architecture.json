@@ -122,8 +122,8 @@
       "title": "Después de la fusión",
       "points": [
         "Reciprocal Rank Fusion con k=60 fusiona los flujos por posición, así que ningún flujo necesita calibrar sus puntuaciones.",
-        "Después, un multiplicador de autoridad acotado inclina los empates ajustados hacia reglas, decisiones, procedimientos y gotchas que se mantienen al día. Las páginas episódicas e históricas siguen apareciendo en las búsquedas, y nada se excluye del todo.",
-        "Reranking opcional: una llamada a un LLM o una solicitud OpenAI Decisions Choice por consulta sobre hasta 30 títulos y fragmentos. Ante cualquier fallo se conserva el orden local. Todavía no hay un reranker local.",
+        "Después, un multiplicador de autoridad acotado inclina los empates ajustados hacia reglas, decisiones, procedimientos y gotchas al día, y rebaja las páginas respaldadas solo por salidas de herramientas (0.85 por defecto) para que las notas del operador y del modelo queden por encima. Las páginas episódicas e históricas siguen apareciendo en las búsquedas, y nada se excluye del todo.",
+        "Reranking opcional sobre hasta 30 títulos y fragmentos: dentro del proceso en CPU con hs-rerank-1 (sin clave de API ni salida de datos), una llamada a un LLM o una solicitud OpenAI Decisions Choice. Ante cualquier fallo se conserva el orden local.",
         "Si las páginas compiladas no dan ningún resultado, una búsqueda acotada sobre las observaciones en bruto devuelve raw_hits.",
         "Los filtros se aplican antes del ranking: <code>kind</code>, <code>tag</code>, <code>tier</code> y un prefijo de ruta acotan todas las vías, así una página poco frecuente no queda desplazada por una común.",
         "Un mínimo <code>min_relevance</code> por llamada descarta los resultados por debajo de una puntuación calibrada antes del límite de cantidad, y un proyecto puede fijar ese mínimo y su propio número de resultados por defecto en su archivo marcador. El mínimo necesita un reranker, y una consulta sin puntuación devuelve sus resultados sin filtrar, con un aviso.",
@@ -223,7 +223,7 @@
     },
     "tools": {
       "title": "{n} herramientas MCP, pocas a propósito",
-      "text": "Los hooks hacen la captura rutinaria, así que los agentes rara vez tienen que llamarlas a mano.",
+      "text": "Los hooks hacen la captura rutinaria, así que los agentes rara vez tienen que llamarlas a mano. Un perfil core opcional expone solo las 8 herramientas de uso diario para ahorrar presupuesto de prompt.",
       "groups": {
         "recall": "Recuperación",
         "handoffs": "Traspasos",

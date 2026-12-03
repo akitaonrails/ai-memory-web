@@ -54,9 +54,9 @@
     "figureAlt": "Diagrama com duas pistas. Hooks: seu agente envia eventos para a memória por conta própria, que é a captura automática. MCP: seu agente manda uma requisição para a memória e recebe uma resposta, que são as ferramentas que o agente chama.",
     "hooksTitle": "Hooks",
     "hooksText": "Eventos de sessão acionam um pequeno comando que registra prompts e observações limitadas das ferramentas. Credenciais reconhecidas são ocultadas antes do armazenamento; o filtro é best effort.",
-    "mcpText": "Pelo MCP, o agente pode pesquisar, ler ou escrever uma página e aceitar um handoff. Agentes somente MCP podem usar essas ferramentas, mas a captura automática de sessões precisa de hooks.",
+    "mcpText": "Pelo MCP, o agente pode pesquisar, ler ou escrever uma página e aceitar um handoff. Um perfil core opcional (--tool-profile core) reduz a superfície para as 8 ferramentas de uso diário. Agentes somente MCP podem usar essas ferramentas, enquanto a captura automática de sessões precisa de hooks.",
     "managedTitle": "O que o “gerenciado” acrescenta",
-    "managedText": "<code>ai-memory run &lt;agent&gt;</code> abre o agente com hooks e MCP já configurados, e retoma o mesmo trabalho quando você troca entre agentes gerenciados. Agentes marcados como “abertura direta” funcionam do jeito normal: instale uma vez e depois abra como sempre."
+    "managedText": "<code>ai-memory run &lt;agent&gt;</code> abre o agente com hooks e MCP já configurados, e retoma o mesmo trabalho quando você troca entre agentes gerenciados. Aberturas diretas do Claude Code (app desktop, IDE ou Remote Control) também podem entrar nos workstreams do checkout via hooks com <code>[workstream] attach_direct_launches = true</code>."
   },
   "yolo": {
     "title": "Deixe o Claude Code rodar sozinho, dentro de um sandbox",
@@ -132,7 +132,7 @@
     "lede": "Os dois são opcionais. Sem nenhum, os hooks continuam capturando, a busca continua funcionando, e toda sessão continua terminando com uma página de resumo e um handoff.",
     "embeddings": {
       "title": "Embeddings: locais por padrão",
-      "text": "Desde a 2.0, a busca vetorial roda in-process com um modelo aberto pequeno. Não precisa de chave de API nem de GPU. O modelo padrão tem cerca de 87 MB, é baixado em background na primeira inicialização, e a busca híbrida liga no próximo restart. Para wikis fora do inglês, você pode trocar para o modelo multilingual-e5-small com checksum fixado (cerca de 470 MB). Se o download falhar, a busca continua funcionando em full-text.",
+      "text": "Desde a 2.0, a busca vetorial roda in-process com um modelo aberto pequeno. Não precisa de chave de API nem de GPU. O modelo padrão tem cerca de 87 MB, é baixado em background na primeira inicialização, e a busca híbrida liga no próximo restart. Você pode trocar para o bge-small-en-v1.5 (cerca de 128 MB) para maior recall em inglês ou para o multilingual-e5-small (cerca de 470 MB) em wikis fora do inglês. Se o download falhar, a busca continua funcionando em full-text.",
       "note": "Desative com <code>embedding_provider = \"none\"</code>. Um provedor que você mesmo configurou nunca é sobrescrito."
     },
     "llm": {

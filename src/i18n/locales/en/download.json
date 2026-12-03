@@ -85,28 +85,32 @@
     "upgrading": "Upgrading to 3.0",
     "highlights": [
       {
-        "title": "Multilingual local embeddings",
-        "text": "In-process embeddings now offer the checksum-pinned <code>intfloat/multilingual-e5-small</code> model (about 470 MB, roughly 100 languages) alongside the default <code>all-MiniLM-L6-v2</code>. It applies E5 query and passage prefixes automatically; switch models and run <code>ai-memory embed --force</code> to re-embed."
+        "title": "In-process local cross-encoder reranker",
+        "text": "<code>reranker = \"local\"</code> runs the checksum-pinned <code>hindsight-ai/hs-rerank-1</code> multilingual cross-encoder in process on CPU, with no API key and zero data egress. It downloads about 250 MB once when enabled, stays off by default, and returns calibrated 0 to 1 scores compatible with <code>min_relevance</code>."
       },
       {
-        "title": "Arabic search and hook heuristics",
-        "text": "The auxiliary CJK/Arabic FTS5 index now strips Arabic diacritics, folds letter variants and normalizes Arabic-Indic digits to ASCII, while hook handoff heuristics recognize the Arabic question mark and common acknowledgments. Existing stores pick up the new terms automatically on first start."
+        "title": "Higher-recall English local embeddings",
+        "text": "Local embeddings add a third checksum-pinned model, <code>BAAI/bge-small-en-v1.5</code> (about 128 MB). On the full 470-question LongMemEval-S set it raised <code>hit@5</code> from 0.945 to 0.957 against the default model for about 20 ms more per query. Switch with <code>embedding_model</code> and run <code>ai-memory embed --force</code>."
       },
       {
-        "title": "Gemini CLI joins ai-memory run",
-        "text": "<code>ai-memory run gemini</code> now manages Google Gemini CLI workstreams with session resume, read-only transcript import, first-launch hook and MCP wiring, and <code>ai-jail</code> support."
+        "title": "Check which notes a git diff touches",
+        "text": "<code>ai-memory check-diff --base main...HEAD</code> lists the rules, decisions and gotchas linked to the files your branch changed. Zero-LLM <code>memory_lint</code> also flags <code>code_stale</code> pages whose tracked files moved or changed and <code>ungrounded</code> pages whose source observations were all pruned, while <code>memory_write_page</code> returns <code>similar_existing_pages</code> hints so agents patch instead of duplicating."
       },
       {
-        "title": "Workspace-wide access grants",
-        "text": "<code>ai-memory user grant --all-projects</code> grants a user read or write access to every current and future project in a workspace, instead of granting projects one by one. Private per-user profiles stay separate, and writing the shared workspace profile still requires a direct grant."
+        "title": "Compact 8-tool MCP profile",
+        "text": "<code>ai-memory install-mcp --tool-profile core</code> and <code>/mcp?profile=core</code> advertise only the 8 daily coding tools instead of all 27, cutting schema tokens for harnesses with tight prompt budgets while refusing calls to non-core tools."
       },
       {
-        "title": "Origin trust classes against memory poisoning",
-        "text": "Observations record their source class at ingress (<code>operator_authored</code>, <code>tool_result</code> or <code>model_generated</code>). Compiled pages inherit the least-trusted source class, patches cannot raise it, and consolidation and auto-improve refuse to write <code>_rules/</code> pages backed only by tool results."
+        "title": "Attach direct Claude Code launches to workstreams",
+        "text": "Set <code>[workstream] attach_direct_launches = true</code> in <code>.ai-memory.toml</code> so Claude Code started from the desktop app, an IDE extension or Remote Control joins or opens a checkout workstream through hooks and shares continuity with <code>ai-memory run</code>."
       },
       {
-        "title": "Rotating gateway keys, Decisions reranker and smaller switches",
-        "text": "<code>llm_api_key_file</code> reloads rotated tokens for <code>openai-compat</code> gateways after a 401; <code>reranker = \"decisions-choice\"</code> calls OpenAI Decisions directly without a generative provider; <code>memory_patch_page</code> accepts <code>scope: \"global\"</code>; handoff and message writes report when a size cap trims input; server-wide config can turn off session-start handoffs or recovery; and <code>pi_direct_tools</code> lets Pi defer rarely used MCP tools."
+        "title": "Permanent profile exclusions and fair LLM scheduling",
+        "text": "<code>[profile] do_not_record</code> and <code>profile/_do_not_record.md</code> permanently block topics from cross-project profile harvesting, and habits now require <code>min_sessions</code> (2 by default) per project. Server-wide LLM slot scheduling reserves foreground capacity for answers and reranking and round-robins consolidation across projects."
+      },
+      {
+        "title": "Stronger poisoning defenses, OKF v0.3 and smaller switches",
+        "text": "Pages backed only by <code>tool_result</code> observations are demoted to 0.85 weight in search by default and MCP overwrites can no longer escalate a page’s trust class, verified by <code>ai-memory-eval poison</code>. Bundles and exports move to OKF v0.3 (keeping v0.2 valid), OpenCode 2 and Antigravity CLI report token usage, and operators gain <code>ai-memory healthcheck</code>, <code>ai-memory delete-page --dry-run</code>, <code>require_approval_prefixes</code> and chunked map-reduce consolidation."
       }
     ]
   },

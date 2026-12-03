@@ -32,7 +32,7 @@
     ],
     "download": {
       "title": "O download do modelo local",
-      "what": "Desde a 2.0 o embedder padrão roda dentro do processo. Na primeira inicialização ele baixa do Hugging Face o modelo all-MiniLM-L6-v2, de cerca de 87 MB, e confere com um SHA-256 fixado. Nenhum dado de usuário é enviado.",
+      "what": "Desde a 2.0 o embedder padrão roda dentro do processo. Na primeira inicialização ele baixa do Hugging Face o modelo all-MiniLM-L6-v2, de cerca de 87 MB, e confere com um SHA-256 fixado. Modelos locais opt-in, como o reranker hs-rerank-1 (cerca de 250 MB), seguem o mesmo contrato de download com checksum fixado. Nenhum dado de usuário é enviado.",
       "avoid": "Para evitar o download, defina <code>embedding_provider = \"none\"</code> ou copie os três arquivos do modelo para <code>&lt;data_dir&gt;/models/</code>. O <a href=\"{href}\">guia de instalação air-gapped</a> tem o passo a passo."
     }
   },
@@ -133,11 +133,11 @@
       },
       {
         "path": "Captura da saída do assistente",
-        "sent": "O texto do turno final do assistente, e só se você também tiver configurado um LLM na nuvem. Vale para a instalação inteira, só com Claude Code e Codex."
+        "sent": "O texto do turno final do assistente, e só se você também tiver configurado um LLM na nuvem. Vale para a instalação inteira, nos harnesses compatíveis como Claude Code, Codex e Antigravity."
       },
       {
         "path": "Reranking de busca",
-        "sent": "Cada consulta elegível feita, mais até 30 títulos e trechos de página com tamanho limitado; o decisions-choice também envia os IDs das versões candidatas de página para a OpenAI. A consulta não passa por redação, porque isso poderia mudar o sentido dela."
+        "sent": "Cada consulta elegível feita, mais até 30 títulos e trechos de página com tamanho limitado ao usar llm ou decisions-choice (que também envia os IDs das versões candidatas para a OpenAI). Definir reranker = local mantém consultas e trechos na máquina. As consultas não passam por redação, porque isso poderia mudar o sentido delas."
       },
       {
         "path": "Consolidação e lint por LLM",
@@ -214,7 +214,7 @@
       "É um serviço single-tenant para workstation e homelab.",
       "Os projetos são abertos por padrão. Para contas de usuários do banco de dados, root pode restringir o acesso ao criador do projeto e a usuários com permissões de leitura ou escrita.",
       "As permissões cobrem projetos inteiros, não páginas individuais. Root ignora essas verificações. Identidades de proxy confiável dependem da autorização do proxy; use servidores separados quando precisar de isolamento independente.",
-      "A memória que um agente recupera é dado histórico não confiável. Observações carregam uma classe de confiança de origem para que resultados de ferramentas sozinhos não gerem páginas em _rules/, e handoffs, briefings e prompts de LLM marcam o texto recuperado como não confiável, embora nenhum filtro de texto consiga provar que um modelo vai ignorar um trecho hostil.",
+      "A memória que um agente recupera é dado histórico não confiável. Observações carregam uma classe de confiança de origem que não escala, impedindo que resultados de ferramentas sozinhos gerem páginas em _rules/ e reduzindo seu peso na busca por padrão (0.85), e handoffs, briefings e prompts de LLM marcam o texto recuperado como não confiável, embora nenhum filtro de texto consiga provar que um modelo vai ignorar um trecho hostil.",
       "Ele não foi feito para ficar exposto direto à internet aberta.",
       "Se você faz push da wiki para um remote git, proteger esse remote é com você."
     ],

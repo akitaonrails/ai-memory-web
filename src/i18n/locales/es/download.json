@@ -85,28 +85,32 @@
     "upgrading": "Actualizar a la 3.0",
     "highlights": [
       {
-        "title": "Embeddings locales multilingües",
-        "text": "Los embeddings dentro del proceso ahora ofrecen el modelo <code>intfloat/multilingual-e5-small</code> con checksum fijado (unos 470 MB, alrededor de 100 idiomas) junto al modelo por defecto <code>all-MiniLM-L6-v2</code>. Aplica los prefijos de consulta y pasaje de E5 de forma automática; cambia de modelo y ejecuta <code>ai-memory embed --force</code> para regenerar los embeddings."
+        "title": "Reranker local cross-encoder dentro del proceso",
+        "text": "<code>reranker = \"local\"</code> ejecuta en CPU el cross-encoder multilingüe <code>hindsight-ai/hs-rerank-1</code> con checksum fijado, sin clave de API ni salida de datos. Descarga unos 250 MB una sola vez al activarlo, viene desactivado por defecto y devuelve puntuaciones calibradas de 0 a 1 compatibles con <code>min_relevance</code>."
       },
       {
-        "title": "Búsqueda y heurísticas de hooks en árabe",
-        "text": "El índice auxiliar CJK/árabe de FTS5 ahora elimina los diacríticos árabes, unifica variantes de letras y normaliza los dígitos indoarábigos a ASCII, mientras que las heurísticas de traspaso de los hooks reconocen el signo de interrogación árabe y confirmaciones comunes. Los almacenes existentes incorporan los nuevos términos automáticamente en el primer arranque."
+        "title": "Embeddings locales en inglés con mayor recall",
+        "text": "Los embeddings locales suman un tercer modelo con checksum fijado, <code>BAAI/bge-small-en-v1.5</code> (unos 128 MB). En las 470 preguntas de LongMemEval-S subió <code>hit@5</code> de 0.945 a 0.957 frente al modelo por defecto por unos 20 ms adicionales por consulta. Cambia con <code>embedding_model</code> y ejecuta <code>ai-memory embed --force</code>."
       },
       {
-        "title": "Gemini CLI se suma a ai-memory run",
-        "text": "<code>ai-memory run gemini</code> ahora gestiona líneas de trabajo de Google Gemini CLI con reanudación de sesiones, importación en modo solo lectura de transcripciones, configuración automática de hooks y MCP en el primer lanzamiento y soporte para <code>ai-jail</code>."
+        "title": "Comprueba qué notas toca un git diff",
+        "text": "<code>ai-memory check-diff --base main...HEAD</code> enumera las reglas, decisiones y gotchas enlazadas a los archivos modificados en tu rama. Sin usar LLM, <code>memory_lint</code> también marca páginas <code>code_stale</code> cuyos archivos seguidos cambiaron o desaparecieron y páginas <code>ungrounded</code> cuyas observaciones fuente se purgaron, mientras que <code>memory_write_page</code> devuelve sugerencias en <code>similar_existing_pages</code> para aplicar parches en vez de duplicar."
       },
       {
-        "title": "Permisos para todo el workspace",
-        "text": "<code>ai-memory user grant --all-projects</code> otorga a un usuario acceso de lectura o escritura a todos los proyectos actuales y futuros de un workspace, en lugar de dar permisos proyecto por proyecto. Los perfiles privados de cada usuario siguen separados, y escribir en el perfil compartido del workspace sigue pidiendo un permiso directo."
+        "title": "Perfil MCP compacto de 8 herramientas",
+        "text": "<code>ai-memory install-mcp --tool-profile core</code> y <code>/mcp?profile=core</code> exponen solo las 8 herramientas de uso diario en lugar de las 27, reduciendo tokens de esquema en agentes con presupuesto ajustado de prompt y rechazando llamadas al resto."
       },
       {
-        "title": "Clases de confianza de origen contra el envenenamiento de memoria",
-        "text": "Las observaciones registran su clase de origen al entrar (<code>operator_authored</code>, <code>tool_result</code> o <code>model_generated</code>). Las páginas compiladas heredan la clase menos confiable de sus fuentes, los parches no pueden subirla, y la consolidación y auto-improve rechazan escribir páginas en <code>_rules/</code> respaldadas solo por resultados de herramientas."
+        "title": "Conecta lanzamientos directos de Claude Code a líneas de trabajo",
+        "text": "Configura <code>[workstream] attach_direct_launches = true</code> en <code>.ai-memory.toml</code> para que Claude Code iniciado desde la app de escritorio, una extensión del IDE o Remote Control se una o abra una línea de trabajo del checkout mediante hooks y comparta continuidad con <code>ai-memory run</code>."
       },
       {
-        "title": "Claves rotativas de gateway, reranker Decisions y ajustes menores",
-        "text": "<code>llm_api_key_file</code> recarga tokens rotados para gateways <code>openai-compat</code> tras un 401; <code>reranker = \"decisions-choice\"</code> llama a OpenAI Decisions directamente sin un proveedor generativo; <code>memory_patch_page</code> acepta <code>scope: \"global\"</code>; los envíos de traspasos y mensajes avisan cuando un límite de tamaño recorta la entrada; la configuración global del servidor puede desactivar traspasos o recuperación al inicio de sesión; y <code>pi_direct_tools</code> permite a Pi diferir herramientas MCP poco usadas."
+        "title": "Exclusiones permanentes del perfil y planificación justa de LLM",
+        "text": "<code>[profile] do_not_record</code> y <code>profile/_do_not_record.md</code> bloquean temas de forma permanente en la recolección del perfil entre proyectos, y los hábitos ahora exigen <code>min_sessions</code> (2 por defecto) por proyecto. El planificador global de ranuras de LLM reserva capacidad para respuestas y reranking interactivos y alterna la consolidación entre proyectos."
+      },
+      {
+        "title": "Defensas reforzadas contra envenenamiento, OKF v0.3 y ajustes menores",
+        "text": "Las páginas respaldadas solo por observaciones <code>tool_result</code> bajan a un peso de 0.85 por defecto en las búsquedas y las sobrescrituras por MCP ya no pueden elevar la clase de confianza de una página, comprobado con <code>ai-memory-eval poison</code>. Los bundles y exportaciones pasan a OKF v0.3 (manteniendo v0.2 válido), OpenCode 2 y Antigravity CLI informan uso de tokens, y los operadores suman <code>ai-memory healthcheck</code>, <code>ai-memory delete-page --dry-run</code>, <code>require_approval_prefixes</code> y consolidación map-reduce por bloques."
       }
     ]
   },

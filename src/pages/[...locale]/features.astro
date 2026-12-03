@@ -93,7 +93,7 @@ const next = withText([
   </Section>
 
   <Section id="notes" title={t('notes.title')} hue="amber" tint>
-    <FeatureGrid items={raw<Item[]>('notes.items').map((p) => ({ ...p, hue: 'amber' as const }))} cols={4} />
+    <FeatureGrid items={raw<Item[]>('notes.items').map((p) => ({ ...p, hue: 'amber' as const }))} cols={3} />
   </Section>
 
   <Section id="browse" title={t('browse.title')} hue="teal">

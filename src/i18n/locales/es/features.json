@@ -110,7 +110,7 @@
     "codeComment": "Anteponer páginas fijadas, reglas y espacios a cada sesión"
   },
   "notes": {
-    "title": "Notas con caducidad y comentarios de retención",
+    "title": "Notas que caducan, desfase de código y control de duplicados",
     "items": [
       {
         "title": "Recuerda esto hasta el viernes",
@@ -127,6 +127,14 @@
       {
         "title": "Recuperarse de una compactación",
         "text": "Tras una compactación, Claude Code, Codex y Factory Droid reciben un ancla corta con el primer y el último prompt de la sesión, en lugar del paquete de inicio habitual. Todo agente lleva además una regla para releer sus propios prompts y fiarse de ellos antes que del resumen. <code>reload context</code> sigue trayendo un resumen acotado a mano."
+      },
+      {
+        "title": "Encuentra las notas que afecta un diff",
+        "text": "<code>ai-memory check-diff --base main...HEAD</code> enumera las reglas, decisiones y gotchas enlazadas a los archivos modificados en tu rama. Sin LLM, <code>memory_lint</code> también marca páginas cuyos archivos seguidos se movieron o cuyas observaciones fuente se purgaron."
+      },
+      {
+        "title": "Detecta páginas duplicadas al escribir",
+        "text": "Cuando un agente crea una página nueva en el proyecto, <code>memory_write_page</code> devuelve hasta tres sugerencias de <code>similar_existing_pages</code> si coinciden títulos, entidades o primeras líneas, para que aplique un parche o fusione en vez de duplicar."
       }
     ]
   },
@@ -154,7 +162,7 @@
   },
   "operate": {
     "title": "Tareas que asume el lanzador",
-    "lede": "ai-memory run inicia el agente a través del servidor de memoria. Al cambiar de harness, también puede pasar un archivo temporal privado con el historial visible del agente anterior en esta máquina. La ruta y el contenido permanecen locales; el archivo se borra al salir el proceso hijo. Sin una transcripción local utilizable, quedan el registro portátil y el handoff.",
+    "lede": "ai-memory run inicia el agente a través del servidor de memoria, y los lanzamientos directos de Claude Code pueden sumarse a las mismas líneas de trabajo del checkout mediante hooks. Al cambiar de harness, el lanzador puede pasar un archivo temporal privado con el historial visible del agente anterior en esta máquina. La ruta y el contenido permanecen locales; el archivo se borra al salir el proceso hijo.",
     "figureAlt": "Diagrama: una terminal ejecutando ai-memory run en el centro. Alrededor: un sandbox que el lanzador ofrece antes de desarmar los avisos de seguridad, una descarga con un checksum para la autoactualización, una página de sesión que se cierra cuando el agente sale, y un inicio de sesión de navegador para la interfaz web.",
     "figureCaption": "Un comando en el medio. El resto pasa alrededor sin una segunda herramienta.",
     "items": [

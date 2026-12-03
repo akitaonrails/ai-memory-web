@@ -29,7 +29,7 @@
   },
   "search": {
     "title": "Search that ranks like the agent",
-    "lede": "Project search uses the same ranker as memory_query. Kind and tier filters apply before ranking, and Explain ranking shows why a page surfaced. Cross-project search uses full text.",
+    "lede": "Project search uses the same ranker as memory_query. Kind, tier, path-prefix and tag filters apply before ranking, and Explain ranking shows why a page surfaced. Cross-project search uses full text.",
     "shotAlt": "Screenshot of the 3.5.0 search page showing a scoped query with Explain ranking on, the recall trace with per-stream timings, and a result with its per-stream ranks.",
     "shotCaption": "The scoped search uses the project’s retrieval stack. Results still need a person or agent to judge their meaning."
   },
@@ -67,7 +67,7 @@
       },
       {
         "title": "A health page for root",
-        "text": "Hook counters since the server started, the writer queue, the spool, the consolidation queue, the embedder and both providers. Anything failing is listed with the command that fixes it."
+        "text": "Hook counters since the server started, the writer queue, the spool, the consolidation queue, the embedder, the LLM slot scheduler and recent content-free run history. Anything failing is listed with the command that fixes it."
       },
       {
         "title": "What a query returned",
@@ -132,7 +132,7 @@
     "items": [
       {
         "title": "Response usage",
-        "text": "Claude Code and Codex hooks report response token use. Project and session views filter by model, harness and tool; older or unsupported sessions show no count."
+        "text": "Claude Code, Codex, OpenCode 2, Antigravity CLI and Pi report session or response token use. Project and session views filter by model, harness and tool; older or unsupported sessions show no count."
       },
       {
         "title": "Messages waiting for agents",

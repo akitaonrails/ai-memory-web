@@ -29,7 +29,7 @@
   },
   "search": {
     "title": "Uma busca que ranqueia como a do agente",
-    "lede": "A busca em um projeto usa o mesmo ranqueador de memory_query. Filtros de tipo e camada são aplicados antes da classificação, e Explicar classificação mostra por que uma página apareceu. A busca entre projetos usa texto completo.",
+    "lede": "A busca em um projeto usa o mesmo ranqueador de memory_query. Filtros de tipo, camada, prefixo de caminho e tag são aplicados antes da classificação, e Explicar classificação mostra por que uma página apareceu. A busca entre projetos usa texto completo.",
     "shotAlt": "Captura da página de busca do 3.5.0 com uma consulta restrita ao projeto e o Explain ranking ligado, o traço de recall com os tempos por stream e um resultado com os rankings de cada stream.",
     "shotCaption": "A busca no projeto usa sua pilha de recuperação. Uma pessoa ou agente ainda precisa avaliar o significado dos resultados."
   },
@@ -67,7 +67,7 @@
       },
       {
         "title": "Uma página de saúde para o root",
-        "text": "Contadores dos hooks desde que o servidor subiu, a fila do writer, o spool, a fila de consolidação, o embedder e os dois providers. Tudo que estiver falhando aparece com o comando que corrige."
+        "text": "Contadores dos hooks desde que o servidor subiu, a fila do writer, o spool, a fila de consolidação, o embedder, o escalonador de slots de LLM e o histórico recente de execuções sem conteúdo. Tudo que estiver falhando aparece com o comando que corrige."
       },
       {
         "title": "O que uma consulta devolveu",
@@ -132,7 +132,7 @@
     "items": [
       {
         "title": "Uso das respostas",
-        "text": "Hooks do Claude Code e do Codex informam o uso de tokens por resposta. As visões de projeto e sessão filtram por modelo, agente e ferramenta; sessões antigas ou não compatíveis não mostram contagem."
+        "text": "Claude Code, Codex, OpenCode 2, Antigravity CLI e Pi informam o uso de tokens da sessão ou por resposta. As visões de projeto e sessão filtram por modelo, agente e ferramenta; sessões antigas ou não compatíveis não mostram contagem."
       },
       {
         "title": "Mensagens esperando agentes",

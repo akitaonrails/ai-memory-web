@@ -54,9 +54,9 @@
     "figureAlt": "Diagram with two lanes. Hooks: your agent streams events into memory on its own, which is automatic capture. MCP: your agent sends a request to memory and gets an answer back, which are tools the agent calls.",
     "hooksTitle": "Hooks",
     "hooksText": "Session events trigger a small command that records prompts and limited tool observations. Recognized credentials are redacted before storage; filtering is best effort.",
-    "mcpText": "Through MCP, the agent can search, read or write a page, and accept a handoff. MCP-only agents can use these tools, but automatic session capture needs hooks.",
+    "mcpText": "Through MCP, the agent can search, read or write a page, and accept a handoff. An opt-in core profile (--tool-profile core) trims the surface to the 8 daily coding tools. MCP-only agents can use these tools, while automatic session capture needs hooks.",
     "managedTitle": "What “managed” adds",
-    "managedText": "<code>ai-memory run &lt;agent&gt;</code> launches the agent with hooks and MCP already wired, and resumes the same piece of work when you switch between managed agents. Agents marked “direct launch” work the normal way: install once, then start them as you always do."
+    "managedText": "<code>ai-memory run &lt;agent&gt;</code> launches the agent with hooks and MCP already wired, and resumes the same piece of work when you switch between managed agents. Direct Claude Code launches (desktop app, IDE or Remote Control) can also join checkout workstreams through hooks with <code>[workstream] attach_direct_launches = true</code>."
   },
   "yolo": {
     "title": "Let Claude Code run alone, inside a sandbox",
@@ -132,7 +132,7 @@
     "lede": "Both are optional. With neither, hooks still capture, search still works, and every session still ends with a summary page and a handoff.",
     "embeddings": {
       "title": "Embeddings: local by default",
-      "text": "Since 2.0, vector search runs in-process with a small open model. It needs no API key and no GPU. The default model is about 87 MB, downloads in the background on first start, and hybrid search turns on at the next restart. For non-English wikis, you can switch to the checksum-pinned multilingual-e5-small model (about 470 MB). If the download fails, search keeps working on full text.",
+      "text": "Since 2.0, vector search runs in-process with a small open model. It needs no API key and no GPU. The default model is about 87 MB, downloads in the background on first start, and hybrid search turns on at the next restart. You can switch to bge-small-en-v1.5 (about 128 MB) for higher English recall or multilingual-e5-small (about 470 MB) for non-English wikis. If the download fails, search keeps working on full text.",
       "note": "Opt out with <code>embedding_provider = \"none\"</code>. A provider you configured yourself is never overridden."
     },
     "llm": {

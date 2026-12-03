@@ -85,28 +85,32 @@
     "upgrading": "3.0へのアップグレード",
     "highlights": [
       {
-        "title": "多言語対応のローカル埋め込み",
-        "text": "プロセス内埋め込みで、既定の<code>all-MiniLM-L6-v2</code>に加えて、チェックサム固定の<code>intfloat/multilingual-e5-small</code>（約470 MB、約100言語対応）を選べるようになりました。E5のクエリとパッセージの接頭辞は自動で付与されます。モデルを切り替えたら<code>ai-memory embed --force</code>で再埋め込みします。"
+        "title": "プロセス内で動くローカルのクロスエンコーダーリランカー",
+        "text": "<code>reranker = \"local\"</code>で、チェックサム固定の多言語クロスエンコーダー<code>hindsight-ai/hs-rerank-1</code>をCPU上でプロセス内実行できます。APIキーは不要で外部へのデータ送信もありません。有効化時に約250 MBを一度だけダウンロードし、デフォルトではオフのまま、<code>min_relevance</code>と互換性のある0から1の校正済みスコアを返します。"
       },
       {
-        "title": "アラビア語検索とフック判定",
-        "text": "CJK/アラビア語向けの補助FTS5インデックスで、アラビア語の発音記号の除去、異体字の正規化、アラビア・インド数字のASCII化に対応し、フックの引き継ぎ判定もアラビア語の疑問符や定型応答を認識します。既存のストアは初回起動時に自動で新しい語句を取り込みます。"
+        "title": "検索精度を高めた英語ローカル埋め込みモデル",
+        "text": "ローカル埋め込みに3つ目のチェックサム固定モデル<code>BAAI/bge-small-en-v1.5</code>（約128 MB）が加わりました。LongMemEval-Sの全470問では、クエリあたり約20 msの増加で既定モデルに対して<code>hit@5</code>が0.945から0.957へ向上しました。<code>embedding_model</code>で切り替えて<code>ai-memory embed --force</code>を実行します。"
       },
       {
-        "title": "Gemini CLIがai-memory runに対応",
-        "text": "<code>ai-memory run gemini</code>でGoogle Gemini CLIのワークストリームを管理できます。セッション再開、読み取り専用のトランスクリプト取り込み、初回起動時のフックとMCPの自動設定、<code>ai-jail</code>に対応しました。"
+        "title": "git diffが影響するノートを確認",
+        "text": "<code>ai-memory check-diff --base main...HEAD</code>で、ブランチで変更したファイルに紐づくルール、決定事項、落とし穴を一覧できます。LLM不要の<code>memory_lint</code>でも、追跡対象ファイルが移動・変更された<code>code_stale</code>ページや元オブザベーションがすべて削除された<code>ungrounded</code>ページを検出し、<code>memory_write_page</code>は重複作成を防ぐため<code>similar_existing_pages</code>の候補を返します。"
       },
       {
-        "title": "ワークスペース単位のアクセス権限",
-        "text": "<code>ai-memory user grant --all-projects</code>を使うと、プロジェクトごとに付与する代わりに、ワークスペース内の既存・新規すべてのプロジェクトに読み取りまたは書き込み権限を付与できます。ユーザー個別のプロファイルは分離されたままで、共有ワークスペースプロファイルへの書き込みには引き続き直接の権限が必要です。"
+        "title": "8ツールに絞ったコンパクトなMCPプロファイル",
+        "text": "<code>ai-memory install-mcp --tool-profile core</code>と<code>/mcp?profile=core</code>は、全27ツールのうち日常的に使う8ツールだけを公開します。プロンプト予算の厳しいハーネスでスキーマのトークン消費を抑え、対象外ツールの呼び出しは拒否します。"
       },
       {
-        "title": "メモリ汚染を防ぐ由来信頼クラス",
-        "text": "オブザベーションは取り込み時に由来クラス（<code>operator_authored</code>、<code>tool_result</code>、<code>model_generated</code>）を記録します。コンパイル済みページはソースの中で最も低い信頼クラスを引き継ぎ、パッチで引き上げることはできません。統合と自動改善はツール出力のみに基づく<code>_rules/</code>ページの生成を拒否します。"
+        "title": "直接起動したClaude Codeをワークストリームに接続",
+        "text": "<code>.ai-memory.toml</code>で<code>[workstream] attach_direct_launches = true</code>を設定すると、デスクトップアプリ、IDE拡張、Remote Controlから起動したClaude Codeがフック経由でチェックアウトのワークストリームに参加または新規作成し、<code>ai-memory run</code>と作業の継続性を共有できます。"
       },
       {
-        "title": "ゲートウェイキーの再読み込み、Decisionsリランカーと細かな設定",
-        "text": "<code>llm_api_key_file</code>は<code>openai-compat</code>ゲートウェイで401応答後にローテーション済みトークンを再読み込みします。<code>reranker = \"decisions-choice\"</code>は生成プロバイダーなしでOpenAI Decisionsを直接呼び出します。<code>memory_patch_page</code>が<code>scope: \"global\"</code>に対応し、引き継ぎやメッセージの書き込みはサイズ上限で切り詰められた場合に通知します。サーバー全体の設定でセッション開始時の引き継ぎや復旧を無効にでき、<code>pi_direct_tools</code>でPiの使用頻度が低いMCPツールを遅延登録できます。"
+        "title": "プロファイルの恒久除外と公平なLLMスケジューリング",
+        "text": "<code>[profile] do_not_record</code>と<code>profile/_do_not_record.md</code>で特定トピックをプロジェクト横断プロファイルの収集から恒久的に除外でき、習慣の昇格にはプロジェクトあたり<code>min_sessions</code>（既定は2）が必要になりました。サーバー全体のLLMスロットスケジューラーは回答生成とリランク用にフォアグラウンド枠を確保し、統合処理をプロジェクト間で順番に割り当てます。"
+      },
+      {
+        "title": "メモリ汚染対策の強化、OKF v0.3対応と細かな改善",
+        "text": "<code>tool_result</code>のオブザベーションのみに基づくページは検索時に既定で重み0.85へ下げられ、MCPの上書きでもページの信頼クラスを引き上げられなくなりました（<code>ai-memory-eval poison</code>で検証）。バンドルとエクスポートはOKF v0.3へ移行し（v0.2もそのまま有効）、OpenCode 2とAntigravity CLIがトークン使用量を報告するほか、<code>ai-memory healthcheck</code>、<code>ai-memory delete-page --dry-run</code>、<code>require_approval_prefixes</code>、チャンク分割のMap-Reduce統合が加わりました。"
       }
     ]
   },

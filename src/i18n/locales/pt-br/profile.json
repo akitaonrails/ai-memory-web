@@ -84,6 +84,14 @@
       {
         "title": "Revisar e reconstruir",
         "text": "<code>profile review</code> mostra cada entrada com a evidência e os hábitos que ainda não chegaram ao limite. <code>profile rebuild</code> relê todos os projetos desde o início, nunca remove uma entrada e deixa em paz o que você editou ou removeu."
+      },
+      {
+        "title": "Bloqueie um tópico de vez",
+        "text": "Liste frases em <code>[profile] do_not_record</code> ou adicione regras em <code>profile/_do_not_record.md</code>. Hábitos correspondentes são descartados antes de qualquer chamada a LLM e continuam bloqueados mesmo que você os repita depois."
+      },
+      {
+        "title": "Duas sessões antes de contar",
+        "text": "Um hábito de projeto precisa de pelo menos <code>min_sessions</code> (2 por padrão) sessões distintas ou páginas curadas antes de contar para promoção, evitando que um prompt pontual vire preferência fixa."
       }
     ],
     "codeTitle": ".ai-memory.toml no repositório de um cliente",

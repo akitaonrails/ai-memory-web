@@ -110,7 +110,7 @@
     "codeComment": "Coloca páginas fixadas, regras e slots no início de toda sessão"
   },
   "notes": {
-    "title": "Notas com validade e feedback de retenção",
+    "title": "Notas com validade, desvio de código e checagem de duplicatas",
     "items": [
       {
         "title": "Lembre disso até sexta",
@@ -127,6 +127,14 @@
       {
         "title": "Recupere o que a compactação levou",
         "text": "Depois de uma compactação, Claude Code, Codex e Factory Droid recebem uma âncora curta com o primeiro e o último prompt da sessão, no lugar do pacote de início habitual. Todo agente também carrega uma regra para reler os próprios prompts e confiar neles, e não no resumo. O <code>reload context</code> continua trazendo um resumo limitado sob demanda."
+      },
+      {
+        "title": "Descubra notas afetadas por um diff",
+        "text": "<code>ai-memory check-diff --base main...HEAD</code> lista as regras, decisões e gotchas ligadas aos arquivos alterados na sua branch. O <code>memory_lint</code> sem LLM também sinaliza páginas cujos arquivos monitorados mudaram ou cujas observações de origem foram todas removidas."
+      },
+      {
+        "title": "Evite páginas duplicadas ao gravar",
+        "text": "Quando um agente cria uma página nova no projeto, <code>memory_write_page</code> retorna até três dicas de <code>similar_existing_pages</code> se títulos, entidades ou linhas iniciais se sobrepõem, permitindo aplicar patch ou mesclar em vez de criar duplicatas."
       }
     ]
   },
@@ -154,7 +162,7 @@
   },
   "operate": {
     "title": "Tarefas que o launcher assume",
-    "lede": "ai-memory run inicia o agente pelo servidor de memória. Ao trocar de harness, também pode passar um arquivo temporário privado com o histórico visível do agente anterior nesta máquina. O caminho e o conteúdo ficam locais; o arquivo é apagado quando o processo filho termina. Sem uma transcrição local utilizável, restam o ledger portátil e o handoff.",
+    "lede": "ai-memory run inicia o agente pelo servidor de memória, e aberturas diretas do Claude Code podem entrar nos mesmos workstreams do checkout via hooks. Ao trocar de harness, o launcher pode passar um arquivo temporário privado com o histórico visível do agente anterior nesta máquina. O caminho e o conteúdo ficam locais; o arquivo é apagado quando o processo filho termina.",
     "figureAlt": "Diagrama: um terminal rodando ai-memory run no centro. Ao redor: um sandbox que o launcher oferece antes de desativar os prompts de permissão, um download com checksum para a autoatualização, uma página de sessão que fecha quando o agente sai, e um login pelo navegador para a interface web.",
     "figureCaption": "Um comando no meio. O resto acontece ao redor dele, sem precisar de uma segunda ferramenta.",
     "items": [

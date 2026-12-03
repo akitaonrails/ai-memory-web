@@ -83,7 +83,7 @@
     "title": "Tu memoria ya está en un formato abierto",
     "lede": "Open Knowledge Format es una especificación que Google Cloud publicó en junio de 2026. Describe el conocimiento como un directorio plano de archivos markdown con frontmatter YAML, un concepto por archivo y un único campo obligatorio: type. No hay SDK ni runtime.",
     "points": [
-      "Desde la 2.0, la wiki es de forma nativa un bundle OKF v0.2. Los archivos con los que trabaja ai-memory son los archivos OKF, así que no hay un paso de exportación que pueda desviarse de la verdad.",
+      "La wiki es de forma nativa un bundle OKF v0.3 y mantiene válidos los bundles v0.2 existentes. Los archivos con los que trabaja ai-memory son los archivos OKF, así que no hay un paso de exportación que pueda desviarse de la verdad.",
       "Un proyecto es un bundle, con un <code>index.md</code> generado en su raíz.",
       "Cada página tiene frontmatter YAML con un <code>type</code>, derivado de la carpeta en la que vive.",
       "Actualizar desde la 1.x reescribe el frontmatter en el sitio después de una copia de seguridad verificada. Si la copia falla, la migración se detiene."
@@ -160,7 +160,7 @@
   },
   "measured": {
     "title": "Qué se midió",
-    "lede": "La ejecución de la versión 3.5.0 evaluó 470 preguntas respondibles de LongMemEval-S con captura y búsqueda reales. El texto completo alcanzó 0.953 en hit@5; los embeddings locales, 0.940. Estas cifras miden recuperación, no exactitud de las respuestas. Ambos modos quedan en 0.970 de hit@10, y el informe sigue la variación entre ejecuciones del modo local.",
+    "lede": "La ejecución de la versión 3.7.0 evaluó 470 preguntas respondibles de LongMemEval-S con captura y búsqueda reales. El texto completo alcanzó 0.953 en hit@5; los embeddings locales, 0.945. Estas cifras miden recuperación, no exactitud de las respuestas. El texto completo queda en 0.970 de hit@10 y los embeddings locales en 0.972, y el informe sigue la variación entre ejecuciones del modo local.",
     "chart": {
       "title": "hit@5 en LongMemEval-S",
       "subtitle": "Porcentaje de las 470 preguntas con una sesión de evidencia entre los cinco primeros resultados. Más alto es mejor.",
@@ -168,8 +168,8 @@
         "Solo texto completo, antes de la 2.0",
         "Texto completo con stopwords filtradas",
         "Más embeddings locales",
-        "3.5.0: texto completo, con el flujo de observaciones",
-        "3.5.0: embeddings locales, con el flujo de observaciones"
+        "3.7.0: texto completo, con el flujo de observaciones",
+        "3.7.0: embeddings locales, con el flujo de observaciones"
       ]
     },
     "steps": {
@@ -184,8 +184,8 @@
       "before": "Antes de la 2.0",
       "filtered": "Texto completo filtrado",
       "local": "Embeddings locales",
-      "fts3": "3.5.0, texto completo",
-      "local3": "3.5.0, embeddings locales"
+      "fts3": "3.7.0, texto completo",
+      "local3": "3.7.0, embeddings locales"
     },
     "retrievalOnly": {
       "title": "Recuperación, no respuestas",
@@ -219,7 +219,7 @@
         "tokens": "Tokens de contexto, cinco primeros resultados"
       },
       "ms": "{n} ms",
-      "releaseRun": "Esta comparación de flujos es el experimento de descomposición del 12 de octubre. La ejecución separada de la versión 3.5.0 midió {local} con embeddings locales. No repite este experimento de activar y desactivar el flujo.",
+      "releaseRun": "Esta comparación de flujos es el experimento de descomposición del 12 de octubre. La ejecución separada de la versión 3.7.0 midió {local} con embeddings locales. No repite este experimento de activar y desactivar el flujo.",
       "ftsAhead": "Con el flujo activado, el texto completo por sí solo puntúa un poco por encima de los embeddings locales. El vector de la página, igual que su fila de texto completo, sigue viendo solo un cuerpo que contiene únicamente el título.",
       "determinism": "Dentro de una misma ejecución el harness es determinista. Entre ejecuciones separadas, los tipos de pregunta más pequeños se mueven hasta 0,03 en cualquier dirección, así que una caída en uno de ellos en una sola ejecución significa poco.",
       "comparable": "Las cifras que otras herramientas publican sobre este dataset salen de sus propios harnesses, que a menudo indexan sesiones en bruto completas sin paso de captura. No son comparables punto por punto, y no se afirma ningún ranking entre herramientas."
@@ -236,8 +236,8 @@
           "text": "El segundo harness ya tiene una ejecución completa de recuperación, con precisión, tiempo de consulta y tokens de contexto. Su modo de precisión de respuestas solo cuenta por ahora con una muestra de 20 preguntas, y los puntos de abajo dependen de él."
         },
         {
-          "title": "Un reranker local",
-          "text": "Un cross-encoder que corre dentro del proceso, sin LLM. En un conjunto de 102 preguntas de un contribuidor, un adaptador documentado a un modelo juez local ya igualó al reranker alojado con una fracción de la latencia."
+          "title": "Cifras a escala completa para el reranker local",
+          "text": "La 3.7 incorpora un cross-encoder opt-in dentro del proceso (hs-rerank-1) en CPU, sin LLM y sin salida de datos. El siguiente paso es publicar una ejecución A/B de las 470 preguntas de LongMemEval-S antes de plantear cualquier cambio en el valor por defecto."
         },
         {
           "title": "Valores por defecto respaldados por cifras",
@@ -252,7 +252,7 @@
     },
     "behind": {
       "title": "Dónde va por detrás hoy",
-      "text": "Todavía no hay un reranker local, y el envejecimiento de la memoria no tiene ningún resultado medido. <a class=\"link\" href=\"{href}\">La lista completa está en la página de comparación</a>."
+      "text": "El reranker local está desactivado por defecto y aún no tiene una ejecución completa del benchmark publicada, y el envejecimiento de la memoria no tiene ningún resultado medido. <a class=\"link\" href=\"{href}\">La lista completa está en la página de comparación</a>."
     }
   },
   "nextPages": [
@@ -280,7 +280,7 @@
     },
     {
       "q": "¿ai-memory es compatible con el Open Knowledge Format?",
-      "a": "Desde la 2.0, cada proyecto de la wiki es de forma nativa un bundle OKF v0.2. Cada página tiene frontmatter YAML con un type, cada proyecto tiene un index.md generado, y ai-memory export-okf empaqueta un proyecto en un tarball validado."
+      "a": "Cada proyecto de la wiki es de forma nativa un bundle OKF v0.3 y mantiene válidos los bundles v0.2 existentes. Cada página tiene frontmatter YAML con un type, cada proyecto tiene un index.md generado, y ai-memory export-okf empaqueta un proyecto en un tarball validado."
     },
     {
       "q": "¿Qué mide el benchmark LongMemEval-S en ai-memory?",

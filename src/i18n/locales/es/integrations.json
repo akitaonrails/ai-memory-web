@@ -54,9 +54,9 @@
     "figureAlt": "Diagrama con dos carriles. Hooks: tu agente envía eventos a la memoria por su cuenta, y eso es la captura automática. MCP: tu agente envía una petición a la memoria y recibe una respuesta, y esas son las herramientas que el agente llama.",
     "hooksTitle": "Hooks",
     "hooksText": "Los eventos de sesión activan un pequeño comando que registra prompts y observaciones limitadas de las herramientas. Las credenciales reconocidas se ocultan antes de almacenarlas; el filtrado es best effort.",
-    "mcpText": "Mediante MCP, el agente puede buscar, leer o escribir una página y aceptar un traspaso. Los agentes con solo MCP pueden usar estas herramientas, pero la captura automática de sesiones necesita hooks.",
+    "mcpText": "Mediante MCP, el agente puede buscar, leer o escribir una página y aceptar un traspaso. Un perfil core opcional (--tool-profile core) reduce la superficie a las 8 herramientas de uso diario. Los agentes con solo MCP pueden usar estas herramientas, mientras que la captura automática de sesiones necesita hooks.",
     "managedTitle": "Qué añade “gestionado”",
-    "managedText": "<code>ai-memory run &lt;agent&gt;</code> lanza el agente con los hooks y MCP ya conectados, y retoma el mismo trabajo cuando cambias entre agentes gestionados. Los agentes marcados como “lanzamiento directo” funcionan de la forma normal: los instalas una vez y luego los arrancas como siempre."
+    "managedText": "<code>ai-memory run &lt;agent&gt;</code> lanza el agente con los hooks y MCP ya conectados, y retoma el mismo trabajo cuando cambias entre agentes gestionados. Los lanzamientos directos de Claude Code (app de escritorio, IDE o Remote Control) también pueden unirse a las líneas de trabajo del checkout mediante hooks con <code>[workstream] attach_direct_launches = true</code>."
   },
   "yolo": {
     "title": "Deja que Claude Code se ejecute solo, dentro de un sandbox",
@@ -132,7 +132,7 @@
     "lede": "Los dos son opcionales. Sin ninguno, los hooks siguen capturando, la búsqueda sigue funcionando y cada sesión sigue terminando con una página de resumen y un traspaso.",
     "embeddings": {
       "title": "Embeddings: locales por defecto",
-      "text": "Desde la 2.0, la búsqueda vectorial corre dentro del proceso con un modelo abierto pequeño. No necesita clave de API ni GPU. El modelo por defecto pesa unos 87 MB, se descarga en segundo plano en el primer arranque, y la búsqueda híbrida se activa en el siguiente reinicio. Para wikis que no están en inglés, puedes cambiar al modelo multilingual-e5-small con checksum fijado (unos 470 MB). Si la descarga falla, la búsqueda sigue funcionando con texto completo.",
+      "text": "Desde la 2.0, la búsqueda vectorial corre dentro del proceso con un modelo abierto pequeño. No necesita clave de API ni GPU. El modelo por defecto pesa unos 87 MB, se descarga en segundo plano en el primer arranque, y la búsqueda híbrida se activa en el siguiente reinicio. Puedes cambiar a bge-small-en-v1.5 (unos 128 MB) para mayor recall en inglés o a multilingual-e5-small (unos 470 MB) en wikis en otros idiomas. Si la descarga falla, la búsqueda sigue funcionando con texto completo.",
       "note": "Desactívalo con <code>embedding_provider = \"none\"</code>. Un proveedor que hayas configurado tú nunca se sobrescribe."
     },
     "llm": {

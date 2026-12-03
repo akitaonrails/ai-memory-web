@@ -29,7 +29,7 @@
   },
   "search": {
     "title": "Una búsqueda que ordena como el agente",
-    "lede": "La búsqueda de un proyecto usa el mismo clasificador que memory_query. Los filtros de tipo y nivel se aplican antes de ordenar, y Explicar clasificación muestra por qué apareció una página. La búsqueda entre proyectos usa texto completo.",
+    "lede": "La búsqueda de un proyecto usa el mismo clasificador que memory_query. Los filtros de tipo, nivel, prefijo de ruta y etiqueta se aplican antes de ordenar, y Explicar clasificación muestra por qué apareció una página. La búsqueda entre proyectos usa texto completo.",
     "shotAlt": "Captura de la página de búsqueda de 3.5.0 con una consulta acotada al proyecto y Explain ranking activado, la traza de recall con los tiempos por stream y un resultado con los rangos de cada stream.",
     "shotCaption": "La búsqueda limitada al proyecto usa su sistema de recuperación. Una persona o un agente aún debe juzgar el significado de los resultados."
   },
@@ -67,7 +67,7 @@
       },
       {
         "title": "Una página de estado para root",
-        "text": "Contadores de hooks desde que arrancó el servidor, la cola del escritor, la cola local, la cola de consolidación, el embedder y los dos proveedores. Todo lo que falla aparece con el comando que lo arregla."
+        "text": "Contadores de hooks desde que arrancó el servidor, la cola del escritor, la cola local, la cola de consolidación, el embedder, el planificador de ranuras de LLM y el historial reciente de ejecuciones sin contenido. Todo lo que falla aparece con el comando que lo arregla."
       },
       {
         "title": "Qué devolvió una consulta",
@@ -132,7 +132,7 @@
     "items": [
       {
         "title": "Uso de respuestas",
-        "text": "Los hooks de Claude Code y Codex informan del uso de tokens por respuesta. Las vistas de proyecto y sesión filtran por modelo, agente y herramienta; las sesiones antiguas o no compatibles no muestran recuento."
+        "text": "Claude Code, Codex, OpenCode 2, Antigravity CLI y Pi informan del uso de tokens de la sesión o por respuesta. Las vistas de proyecto y sesión filtran por modelo, agente y herramienta; las sesiones antiguas o no compatibles no muestran recuento."
       },
       {
         "title": "Mensajes a la espera de agentes",

@@ -85,28 +85,32 @@
     "upgrading": "Atualizando para a 3.0",
     "highlights": [
       {
-        "title": "Embeddings locais multilíngues",
-        "text": "Os embeddings dentro do processo agora oferecem o modelo <code>intfloat/multilingual-e5-small</code> com checksum fixado (cerca de 470 MB, aproximadamente 100 idiomas) ao lado do padrão <code>all-MiniLM-L6-v2</code>. Ele aplica os prefixos de consulta e passagem do E5 automaticamente; troque o modelo e rode <code>ai-memory embed --force</code> para reindexar os vetores."
+        "title": "Reranker local cross-encoder dentro do processo",
+        "text": "<code>reranker = \"local\"</code> roda o cross-encoder multilíngue <code>hindsight-ai/hs-rerank-1</code> com checksum fixado dentro do processo na CPU, sem chave de API e sem saída de dados. Ele baixa cerca de 250 MB uma única vez quando ativado, fica desligado por padrão e retorna pontuações calibradas de 0 a 1 compatíveis com <code>min_relevance</code>."
       },
       {
-        "title": "Busca e heurísticas de hooks em árabe",
-        "text": "O índice auxiliar CJK/árabe do FTS5 agora remove diacríticos árabes, unifica variantes de letras e normaliza dígitos indo-arábicos para ASCII, enquanto as heurísticas de handoff dos hooks reconhecem o ponto de interrogação árabe e confirmações comuns. Bases existentes ganham os novos termos automaticamente na primeira inicialização."
+        "title": "Embeddings locais em inglês com maior recall",
+        "text": "Os embeddings locais ganham um terceiro modelo com checksum fixado, <code>BAAI/bge-small-en-v1.5</code> (cerca de 128 MB). No conjunto completo de 470 perguntas do LongMemEval-S, ele elevou o <code>hit@5</code> de 0.945 para 0.957 em relação ao modelo padrão, por cerca de 20 ms a mais por consulta. Troque com <code>embedding_model</code> e rode <code>ai-memory embed --force</code>."
       },
       {
-        "title": "Gemini CLI entra no ai-memory run",
-        "text": "<code>ai-memory run gemini</code> agora gerencia workstreams do Google Gemini CLI com retomada de sessão, importação somente leitura de transcrições, configuração automática de hooks e MCP na primeira abertura e suporte a <code>ai-jail</code>."
+        "title": "Veja quais notas um git diff afeta",
+        "text": "<code>ai-memory check-diff --base main...HEAD</code> lista as regras, decisões e gotchas ligadas aos arquivos alterados na sua branch. O <code>memory_lint</code> sem LLM também sinaliza páginas <code>code_stale</code> cujos arquivos monitorados mudaram ou sumiram e páginas <code>ungrounded</code> cujas observações de origem foram removidas, enquanto <code>memory_write_page</code> retorna dicas de <code>similar_existing_pages</code> para o agente editar em vez de duplicar."
       },
       {
-        "title": "Permissões para todo o workspace",
-        "text": "<code>ai-memory user grant --all-projects</code> dá a um usuário permissão de leitura ou escrita em todos os projetos atuais e futuros de um workspace, em vez de conceder projeto por projeto. Perfis privados por usuário continuam separados, e escrever no perfil compartilhado do workspace ainda exige permissão direta."
+        "title": "Perfil MCP enxuto com 8 ferramentas",
+        "text": "<code>ai-memory install-mcp --tool-profile core</code> e <code>/mcp?profile=core</code> anunciam apenas as 8 ferramentas de uso diário em vez das 27, economizando tokens de schema em agentes com orçamento curto de prompt e recusando chamadas às demais."
       },
       {
-        "title": "Classes de confiança de origem contra envenenamento de memória",
-        "text": "As observações registram sua classe de origem na entrada (<code>operator_authored</code>, <code>tool_result</code> ou <code>model_generated</code>). Páginas compiladas herdam a classe menos confiável das fontes, patches não conseguem elevá-la, e a consolidação e o auto-improve recusam escrever páginas em <code>_rules/</code> apoiadas apenas em resultados de ferramentas."
+        "title": "Conecte aberturas diretas do Claude Code a workstreams",
+        "text": "Defina <code>[workstream] attach_direct_launches = true</code> no <code>.ai-memory.toml</code> para que o Claude Code aberto pelo app desktop, por uma extensão de IDE ou pelo Remote Control entre ou abra um workstream do checkout via hooks e compartilhe continuidade com o <code>ai-memory run</code>."
       },
       {
-        "title": "Chaves rotativas de gateway, reranker Decisions e ajustes menores",
-        "text": "<code>llm_api_key_file</code> recarrega tokens rotacionados para gateways <code>openai-compat</code> após um 401; <code>reranker = \"decisions-choice\"</code> chama o OpenAI Decisions diretamente sem precisar de um provedor generativo; <code>memory_patch_page</code> aceita <code>scope: \"global\"</code>; envios de handoffs e mensagens avisam quando um limite de tamanho corta a entrada; a configuração global do servidor pode desligar handoffs ou recuperação no início da sessão; e <code>pi_direct_tools</code> deixa o Pi adiar ferramentas MCP pouco usadas."
+        "title": "Exclusões permanentes no perfil e escalonamento justo de LLM",
+        "text": "<code>[profile] do_not_record</code> e <code>profile/_do_not_record.md</code> bloqueiam tópicos permanentemente na coleta do perfil entre projetos, e hábitos agora exigem <code>min_sessions</code> (2 por padrão) por projeto. O escalonador global de slots de LLM reserva capacidade para respostas e reranking em primeiro plano e alterna a consolidação entre projetos."
+      },
+      {
+        "title": "Defesas mais fortes contra envenenamento, OKF v0.3 e ajustes menores",
+        "text": "Páginas apoiadas apenas em observações <code>tool_result</code> recebem peso 0.85 por padrão na busca e sobrescritas via MCP não conseguem elevar a classe de confiança de uma página, algo verificado pelo <code>ai-memory-eval poison</code>. Bundles e exportações avançam para o OKF v0.3 (mantendo v0.2 válido), OpenCode 2 e Antigravity CLI informam uso de tokens, e operadores ganham <code>ai-memory healthcheck</code>, <code>ai-memory delete-page --dry-run</code>, <code>require_approval_prefixes</code> e consolidação map-reduce em blocos."
       }
     ]
   },

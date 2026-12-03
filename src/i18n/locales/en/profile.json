@@ -84,6 +84,14 @@
       {
         "title": "Review and rebuild",
         "text": "<code>profile review</code> shows each entry with its evidence and the habits still short of the bar. <code>profile rebuild</code> re-reads every project from the start, never removes an entry, and leaves what you edited or removed alone."
+      },
+      {
+        "title": "Block a topic permanently",
+        "text": "List phrases in <code>[profile] do_not_record</code> or add rules to <code>profile/_do_not_record.md</code>. Matching habits are dropped before any LLM call and stay blocked even if you repeat them later."
+      },
+      {
+        "title": "Two sessions before a habit counts",
+        "text": "A project habit needs at least <code>min_sessions</code> (2 by default) distinct sessions or curated pages before it counts toward promotion, so a one-off prompt never becomes a standing preference."
       }
     ],
     "codeTitle": ".ai-memory.toml in a client’s repository",

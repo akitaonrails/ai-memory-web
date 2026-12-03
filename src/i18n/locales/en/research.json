@@ -83,7 +83,7 @@
     "title": "Your memory is already in an open format",
     "lede": "Open Knowledge Format is a specification Google Cloud published in June 2026. It describes knowledge as a plain directory of markdown files with YAML frontmatter, one concept per file, and a single required field: type. There is no SDK and no runtime.",
     "points": [
-      "Since 2.0 the wiki is natively an OKF v0.2 bundle. The files ai-memory works on are the OKF files, so no export step can drift from the truth.",
+      "The wiki is natively an OKF v0.3 bundle, keeping existing v0.2 bundles valid. The files ai-memory works on are the OKF files, so no export step can drift from the truth.",
       "One project is one bundle, with a generated <code>index.md</code> at its root.",
       "Every page has YAML frontmatter with a <code>type</code>, derived from the folder it lives in.",
       "Upgrading from 1.x rewrites frontmatter in place after a verified backup. If the backup fails, the migration stops."
@@ -160,7 +160,7 @@
   },
   "measured": {
     "title": "What was measured",
-    "lede": "The 3.5.0 release run tested 470 answerable LongMemEval-S questions through real capture and search. Full text reached 0.953 hit@5; local embeddings reached 0.940. These are retrieval scores, not answer accuracy. Both modes land at 0.970 hit@10, and the source report tracks the run-to-run movement in local mode.",
+    "lede": "The 3.7.0 release run tested 470 answerable LongMemEval-S questions through real capture and search. Full text reached 0.953 hit@5; local embeddings reached 0.945. These are retrieval scores, not answer accuracy. Full text lands at 0.970 hit@10 and local embeddings at 0.972, and the source report tracks the run-to-run movement in local mode.",
     "chart": {
       "title": "hit@5 on LongMemEval-S",
       "subtitle": "Share of 470 questions with an evidence session in the top five. Higher is better.",
@@ -168,8 +168,8 @@
         "Full text only, before 2.0",
         "Stopword-filtered full text",
         "Plus local embeddings",
-        "3.5.0: full text, with the observation stream",
-        "3.5.0: local embeddings, with the observation stream"
+        "3.7.0: full text, with the observation stream",
+        "3.7.0: local embeddings, with the observation stream"
       ]
     },
     "steps": {
@@ -184,8 +184,8 @@
       "before": "Before 2.0",
       "filtered": "Filtered full text",
       "local": "Local embeddings",
-      "fts3": "3.5.0, full text",
-      "local3": "3.5.0, local embeddings"
+      "fts3": "3.7.0, full text",
+      "local3": "3.7.0, local embeddings"
     },
     "retrievalOnly": {
       "title": "Retrieval, not answers",
@@ -222,7 +222,7 @@
       "ftsAhead": "With the stream on, full text alone scores a little above local embeddings. The page’s vector, like its full-text row, still sees only the title-only body.",
       "determinism": "Within one run the harness is deterministic. Across separate runs the smaller question types move by up to 0.03 either way, so a dip in one of them from a single run means little.",
       "comparable": "Numbers other tools publish on this dataset come from their own harnesses, often indexing whole raw sessions with no capture step. They are not like for like, and no ranking between tools is claimed.",
-      "releaseRun": "This stream comparison is the October 12 decomposition experiment. The separate 3.5.0 release run measured {local} with local embeddings. It is not a rerun of this off/on experiment."
+      "releaseRun": "This stream comparison is the October 12 decomposition experiment. The separate 3.7.0 release run measured {local} with local embeddings. It is not a rerun of this off/on experiment."
     }
   },
   "next": {
@@ -236,8 +236,8 @@
           "text": "The second harness has a full retrieval run, with accuracy, query time and context tokens. Its answer-accuracy mode has only a 20-question sample so far, and the items below wait on it."
         },
         {
-          "title": "A local reranker",
-          "text": "A cross-encoder that runs in process with no LLM. In a contributor’s 102-question set, a documented adapter to a local judge model already matched the hosted reranker at a fraction of the latency."
+          "title": "Full-scale numbers for the local reranker",
+          "text": "3.7 ships an opt-in in-process cross-encoder (hs-rerank-1) on CPU with no LLM and no data egress. Next is a published 470-question LongMemEval-S A/B run before considering any change to the default."
         },
         {
           "title": "Defaults backed by numbers",
@@ -252,7 +252,7 @@
     },
     "behind": {
       "title": "Behind today",
-      "text": "There is no local reranker yet, and memory aging has no measured result. <a class=\"link\" href=\"{href}\">The full list is on the comparison page</a>."
+      "text": "The local reranker is off by default with no full-benchmark run published yet, and memory aging has no measured result. <a class=\"link\" href=\"{href}\">The full list is on the comparison page</a>."
     }
   },
   "nextPages": [
@@ -280,7 +280,7 @@
     },
     {
       "q": "Is ai-memory compatible with the Open Knowledge Format?",
-      "a": "Since 2.0 every project in the wiki is natively an OKF v0.2 bundle. Each page has YAML frontmatter with a type, each project has a generated index.md, and ai-memory export-okf packages a project into a validated tarball."
+      "a": "Every project in the wiki is natively an OKF v0.3 bundle, keeping existing v0.2 bundles valid. Each page has YAML frontmatter with a type, each project has a generated index.md, and ai-memory export-okf packages a project into a validated tarball."
     },
     {
       "q": "What does the LongMemEval-S benchmark measure for ai-memory?",

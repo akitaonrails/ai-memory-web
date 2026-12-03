@@ -90,11 +90,11 @@
         "note": "No model-provider key"
       },
       {
-        "label": "ai-memory 3.5.0, full text",
+        "label": "ai-memory 3.7.0, full text",
         "note": "With the observation stream, no embeddings"
       },
       {
-        "label": "ai-memory 3.5.0, local embeddings",
+        "label": "ai-memory 3.7.0, local embeddings",
         "note": "With the observation stream, the default install"
       }
     ],
@@ -125,8 +125,8 @@
     "lede": "This list comes from the repository’s own audit. If one of these is what you need, stay where you are.",
     "items": [
       {
-        "title": "No local reranker",
-        "text": "The only reranker is an LLM, and it is off by default. Cited answers need an LLM too, and their accuracy has not been evaluated. A documented adapter can serve that leg from a small local judge model."
+        "title": "Reranking and cited answers are unmeasured at full scale",
+        "text": "An in-process cross-encoder reranker (hs-rerank-1) now ships on CPU with zero data egress, and stays off by default so first start avoids a 250 MB download. A full 470-question LongMemEval-S run with it on has not been published yet. Cited answers still need an LLM and have only a small-sample evaluation."
       },
       {
         "title": "Link types do not move ranking",

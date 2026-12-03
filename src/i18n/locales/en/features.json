@@ -110,7 +110,7 @@
     "codeComment": "Prepend pinned pages, rules and slots to every session"
   },
   "notes": {
-    "title": "Expiring notes and retention feedback",
+    "title": "Expiring notes, code drift and duplicate checks",
     "items": [
       {
         "title": "Remember this until Friday",
@@ -127,6 +127,14 @@
       {
         "title": "Recover from compaction",
         "text": "After a compaction, Claude Code, Codex and Factory Droid receive a short anchor with the session's first and latest prompts instead of the usual startup packet. Every agent also carries a rule to re-read its own prompts and trust them over the summary. <code>reload context</code> still fetches a bounded recap by hand."
+      },
+      {
+        "title": "Find notes touched by a diff",
+        "text": "<code>ai-memory check-diff --base main...HEAD</code> lists the rules, decisions and gotchas linked to the files your branch changed. Zero-LLM <code>memory_lint</code> also flags pages whose tracked files moved or whose source observations were all pruned."
+      },
+      {
+        "title": "Catch duplicate pages on write",
+        "text": "When an agent creates a new project page, <code>memory_write_page</code> returns up to three <code>similar_existing_pages</code> hints when titles, entities or opening lines overlap, so it can patch or merge instead of creating duplicates."
       }
     ]
   },
@@ -154,7 +162,7 @@
   },
   "operate": {
     "title": "Chores the launcher takes on",
-    "lede": "ai-memory run starts the agent through the memory server. On a harness switch, it can also pass a private temporary file of visible history from the previous agent on this machine. The path and contents stay local; the file is deleted when the child exits. Without a usable local transcript, the portable ledger and handoff remain.",
+    "lede": "ai-memory run starts the agent through the memory server, and direct Claude Code launches can opt into the same checkout workstreams through hooks. On a harness switch, the launcher can pass a private temporary file of visible history from the previous agent on this machine. The path and contents stay local; the file is deleted when the child exits.",
     "figureAlt": "Diagram: a terminal running ai-memory run in the center. Around it: a sandbox that the launcher offers before disarming safety prompts, a download with a checksum for the self-upgrade, a session page that closes when the agent exits, and a browser sign-in for the web UI.",
     "figureCaption": "One command in the middle. The rest happens around it without a second tool.",
     "items": [

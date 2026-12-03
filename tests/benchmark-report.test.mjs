@@ -27,3 +27,21 @@ test('release report finds hit@5 after a new hit@3 column', () => {
 `, '3.3.0');
   assert.deepEqual([...rows], [['FTS', {hit1: .857, hit5: .951}], ['local', {hit1: .762, hit5: .945}]]);
 });
+
+test('release report reads per-mode overall tables when the title names the release', () => {
+  const sample = `
+# LongMemEval-S — 3.7.0 release
+
+## Zero-LLM FTS + observation stream
+
+| slice | n | hit@1 | hit@3 | hit@5 | hit@10 |
+| overall | 470 | 0.851 | 0.921 | 0.953 | 0.970 |
+
+## Local embeddings (cold) + observation stream
+
+| slice | n | hit@1 | hit@3 | hit@5 | hit@10 |
+| overall | 470 | 0.766 | 0.904 | 0.945 | 0.972 |
+`;
+  assert.deepEqual([...releaseMetrics(sample, '3.7.0')], [['FTS', {hit1: .851, hit5: .953}], ['local', {hit1: .766, hit5: .945}]]);
+  assert.equal(releaseMetrics(sample, '3.8.0').size, 0);
+});

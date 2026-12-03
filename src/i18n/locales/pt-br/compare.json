@@ -90,11 +90,11 @@
         "note": "Sem chave de provedor de modelos"
       },
       {
-        "label": "ai-memory 3.5.0, full-text",
+        "label": "ai-memory 3.7.0, full-text",
         "note": "Com o fluxo de observações, sem embeddings"
       },
       {
-        "label": "ai-memory 3.5.0, embeddings locais",
+        "label": "ai-memory 3.7.0, embeddings locais",
         "note": "Com o fluxo de observações, a instalação padrão"
       }
     ],
@@ -125,8 +125,8 @@
     "lede": "Esta lista vem da auditoria do próprio repositório. Se um destes itens é o que você precisa, fique onde está.",
     "items": [
       {
-        "title": "Sem reranker local",
-        "text": "O único reranker é um LLM, e ele vem desligado por padrão. As respostas com citações também precisam de um LLM, e a acurácia delas não foi avaliada. Um adapter documentado consegue cobrir essa etapa com um modelo juiz local pequeno."
+        "title": "Reranking e respostas com citações sem medição em escala completa",
+        "text": "Um reranker cross-encoder dentro do processo (hs-rerank-1) agora roda na CPU sem saída de dados e fica desligado por padrão para evitar um download de 250 MB na primeira inicialização. Uma rodada completa de 470 perguntas do LongMemEval-S com ele ligado ainda não foi publicada. As respostas com citações continuam exigindo um LLM e têm apenas avaliação em amostra pequena."
       },
       {
         "title": "Tipos de link não mexem no ranking",
