@@ -223,7 +223,7 @@
     },
     "tools": {
       "title": "{n} MCP tools, narrow on purpose",
-      "text": "Hooks do the routine capture, so agents rarely need to call these by hand. An opt-in core profile exposes only the 8 daily coding tools to save prompt budget.",
+      "text": "Hooks do the routine capture, so agents rarely need to call these by hand. An opt-in core profile exposes only the 12 daily coding and messaging tools to save prompt budget.",
       "groups": {
         "recall": "Recall",
         "handoffs": "Handoffs",

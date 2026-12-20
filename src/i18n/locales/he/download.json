@@ -85,32 +85,20 @@
     "upgrading": "שדרוג ל-3.0",
     "highlights": [
       {
-        "title": "reranker מקומי מסוג cross-encoder בתוך התהליך",
-        "text": "<code>reranker = \"local\"</code> מריץ על ה-CPU את מודל ה-cross-encoder הרב-לשוני <code>hindsight-ai/hs-rerank-1</code> עם checksum מוצמד, בלי מפתח API ובלי שליחת מידע החוצה. הוא מוריד כ-250 MB פעם אחת כשמפעילים אותו, כבוי כברירת מחדל, ומחזיר ציונים מכוילים בין 0 ל-1 שתואמים ל-<code>min_relevance</code>."
+        "title": "גרסת תיקוני באגים: חיפוש CJK וחיפוש קרבה",
+        "text": "3.7.5 היא גרסת תיקוני באגים והקשחה בסדרת 3.7. שאילתות בסינית, יפנית וקוריאנית ללא רווחים בנות שלושה תווים או יותר מנקדות כעת גם זוגות תווים חופפים לצד ביטויים מדויקים בדפים, בתצפיות ובחיפוש ה-web, ושאילתות קרבה מסוג <code>NEAR(...)</code> ב-FTS5 רצות בשלמותן במקום להתאים מילים בודדות."
       },
       {
-        "title": "embeddings מקומיים באנגלית עם אחזור גבוה יותר",
-        "text": "ה-embeddings המקומיים מוסיפים מודל שלישי עם checksum מוצמד, <code>BAAI/bge-small-en-v1.5</code> (כ-128 MB). בסט המלא של 470 השאלות של LongMemEval-S הוא העלה את <code>hit@5</code> מ-0.945 ל-0.957 מול מודל ברירת המחדל תמורת כ-20 ms נוספים לשאילתה. מחליפים באמצעות <code>embedding_model</code> ומריצים <code>ai-memory embed --force</code>."
+        "title": "הקשחת hooks, סודות ו-spool",
+        "text": "סקריפטי ה-hooks של POSIX שומרים את <code>AI_MEMORY_AUTH_TOKEN</code> בקובץ כותרת בהרשאת בעלים בלבד במקום להעביר אותו בארגומנטים של <code>curl</code>, תורי ה-spool של סקריפטי ה-hooks אוכפים את תקרת 10,000 הרשומות כשהשרת לא זמין, ה-sanitizer ממסך פרטי גישה עם מפריד <code>=&gt;</code> (Ruby, Elixir, PHP, Perl) לצד סודות OAuth בצורות camelCase ו-kebab-case, והורדת מודלי embeddings מקומיים אוכפת תקרת גודל לכל קובץ לפני אימות ה-checksum."
       },
       {
-        "title": "בדיקה באילו דפים נוגע git diff",
-        "text": "<code>ai-memory check-diff --base main...HEAD</code> מציג את הכללים, ההחלטות והמלכודות שמקושרים לקבצים שהענף שינה. גם <code>memory_lint</code> ללא LLM מסמן דפים מסוג <code>code_stale</code> שהקבצים המשויכים אליהם זזו או השתנו ודפים מסוג <code>ungrounded</code> שכל תצפיות המקור שלהם נוקו, ו-<code>memory_write_page</code> מחזיר רמזי <code>similar_existing_pages</code> כדי שסוכנים יעדכנו במקום לשכפל."
+        "title": "ייבוא תמלילים מדופדף והמשך שיחה ב-Antigravity",
+        "text": "ייבוא תמלילים בהרצות מנוהלות ובחיבור דרך hooks מזרים כעת היסטוריות מקומיות גדולות בדפים תחומי גודל בכל 13 המאגרים הנתמכים בלי לפגוע במגבלות זיכרון או גודל בקשה. הפקודה <code>ai-memory run agy --continue</code> מאתרת את השיחה הראשית החדשה ביותר של ה-checkout גם דרך נתיבים עם symlinks, מדלגת על מסדי subagents וסוגרת את הסשן ביציאה."
       },
       {
-        "title": "פרופיל MCP מצומצם עם 8 כלים",
-        "text": "<code>ai-memory install-mcp --tool-profile core</code> ו-<code>/mcp?profile=core</code> מציגים רק את 8 כלי הקידוד היומיומיים במקום כל ה-27, חוסכים טוקנים של סכמות ב-harnesses עם תקציב פרומפט צפוף, ומסרבים לקריאות לכלים שאינם בליבה."
-      },
-      {
-        "title": "צירוף הפעלות ישירות של Claude Code לרצפי עבודה",
-        "text": "מגדירים <code>[workstream] attach_direct_launches = true</code> בקובץ <code>.ai-memory.toml</code> כדי ש-Claude Code שמופעל מאפליקציית ה-desktop, מתוסף IDE או מ-Remote Control יצטרף לרצף עבודה של ה-checkout או יפתח אחד דרך hooks וישתף רציפות עם <code>ai-memory run</code>."
-      },
-      {
-        "title": "חסימת נושאים קבועה בפרופיל ותזמון LLM הוגן",
-        "text": "<code>[profile] do_not_record</code> והקובץ <code>profile/_do_not_record.md</code> חוסמים נושאים לצמיתות מאיסוף הפרופיל בין פרויקטים, והרגלים דורשים כעת לפחות <code>min_sessions</code> (2 כברירת מחדל) לכל פרויקט. מתזמן חריצי ה-LLM של השרת שומר קיבולת לתשובות ול-reranking בחזית ומחלק איחוד סשנים בסבב הוגן בין פרויקטים."
-      },
-      {
-        "title": "הגנות חזקות יותר מהרעלת זיכרון, OKF v0.3 ומתגים קטנים",
-        "text": "דפים שנשענים רק על תצפיות <code>tool_result</code> מקבלים משקל 0.85 כברירת מחדל בחיפוש, וכתיבה חוזרת דרך MCP כבר לא יכולה להעלות את רמת האמון של דף, כפי שנבדק עם <code>ai-memory-eval poison</code>. חבילות וייצוא עוברים ל-OKF v0.3 (כשחבילות v0.2 נשארות תקינות), OpenCode 2 ו-Antigravity CLI מדווחים על שימוש בטוקנים, ונוספו <code>ai-memory healthcheck</code>, <code>ai-memory delete-page --dry-run</code>, <code>require_approval_prefixes</code> ואיחוד map-reduce מחולק למקטעים."
+        "title": "תיקונים קודמים בסדרת 3.7: פרופיל core עם 12 כלים ותיקון קישורים",
+        "text": "בין 3.7.1 ל-3.7.5 פרופיל ה-MCP המצומצם <code>core</code> הורחב ל-12 כלים כדי שכלי ה-inbox בין פרויקטים יעבדו כשמופיעה הודעת דואר ממתין, אירועי <code>Interrupt</code> של Claude Code מתעדים סיום תור, קישורי ויקי מחושבים מחדש אוטומטית אחרי העברה או מיזוג של פרויקטים ו-workspaces, ושינוי השם של ה-workspace בשם <code>default</code> נחסם כדי ש-checkouts ללא סימון ופרופילים לא יתפצלו."
       }
     ]
   },

@@ -223,7 +223,7 @@
     },
     "tools": {
       "title": "{n} ferramentas MCP, poucas de propósito",
-      "text": "Os hooks fazem a captura de rotina, então os agentes raramente precisam chamar isso na mão. Um perfil core opcional expõe apenas as 8 ferramentas do dia a dia para economizar orçamento de prompt.",
+      "text": "Os hooks fazem a captura de rotina, então os agentes raramente precisam chamar isso na mão. Um perfil core opcional expõe apenas as 12 ferramentas diárias de código e mensagens para economizar orçamento de prompt.",
       "groups": {
         "recall": "Recuperação",
         "handoffs": "Handoffs",

@@ -54,7 +54,7 @@
     "figureAlt": "Diagram with two lanes. Hooks: your agent streams events into memory on its own, which is automatic capture. MCP: your agent sends a request to memory and gets an answer back, which are tools the agent calls.",
     "hooksTitle": "Hooks",
     "hooksText": "Session events trigger a small command that records prompts and limited tool observations. Recognized credentials are redacted before storage; filtering is best effort.",
-    "mcpText": "Through MCP, the agent can search, read or write a page, and accept a handoff. An opt-in core profile (--tool-profile core) trims the surface to the 8 daily coding tools. MCP-only agents can use these tools, while automatic session capture needs hooks.",
+    "mcpText": "Through MCP, the agent can search, read or write a page, and accept a handoff. An opt-in core profile (--tool-profile core) trims the surface to 12 daily coding and messaging tools. MCP-only agents can use these tools, while automatic session capture needs hooks.",
     "managedTitle": "What “managed” adds",
     "managedText": "<code>ai-memory run &lt;agent&gt;</code> launches the agent with hooks and MCP already wired, and resumes the same piece of work when you switch between managed agents. Direct Claude Code launches (desktop app, IDE or Remote Control) can also join checkout workstreams through hooks with <code>[workstream] attach_direct_launches = true</code>."
   },

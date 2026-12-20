@@ -54,7 +54,7 @@
     "figureAlt": "Diagrama com duas pistas. Hooks: seu agente envia eventos para a memória por conta própria, que é a captura automática. MCP: seu agente manda uma requisição para a memória e recebe uma resposta, que são as ferramentas que o agente chama.",
     "hooksTitle": "Hooks",
     "hooksText": "Eventos de sessão acionam um pequeno comando que registra prompts e observações limitadas das ferramentas. Credenciais reconhecidas são ocultadas antes do armazenamento; o filtro é best effort.",
-    "mcpText": "Pelo MCP, o agente pode pesquisar, ler ou escrever uma página e aceitar um handoff. Um perfil core opcional (--tool-profile core) reduz a superfície para as 8 ferramentas de uso diário. Agentes somente MCP podem usar essas ferramentas, enquanto a captura automática de sessões precisa de hooks.",
+    "mcpText": "Pelo MCP, o agente pode pesquisar, ler ou escrever uma página e aceitar um handoff. Um perfil core opcional (--tool-profile core) reduz a superfície para 12 ferramentas diárias de código e mensagens. Agentes somente MCP podem usar essas ferramentas, enquanto a captura automática de sessões precisa de hooks.",
     "managedTitle": "O que o “gerenciado” acrescenta",
     "managedText": "<code>ai-memory run &lt;agent&gt;</code> abre o agente com hooks e MCP já configurados, e retoma o mesmo trabalho quando você troca entre agentes gerenciados. Aberturas diretas do Claude Code (app desktop, IDE ou Remote Control) também podem entrar nos workstreams do checkout via hooks com <code>[workstream] attach_direct_launches = true</code>."
   },

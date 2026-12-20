@@ -85,32 +85,20 @@
     "upgrading": "Atualizando para a 3.0",
     "highlights": [
       {
-        "title": "Reranker local cross-encoder dentro do processo",
-        "text": "<code>reranker = \"local\"</code> roda o cross-encoder multilíngue <code>hindsight-ai/hs-rerank-1</code> com checksum fixado dentro do processo na CPU, sem chave de API e sem saída de dados. Ele baixa cerca de 250 MB uma única vez quando ativado, fica desligado por padrão e retorna pontuações calibradas de 0 a 1 compatíveis com <code>min_relevance</code>."
+        "title": "Release de correções: busca CJK e por proximidade",
+        "text": "A 3.7.5 é uma release de correções e reforço de segurança na linha 3.7. Consultas em chinês, japonês e coreano sem espaços com três ou mais caracteres agora pontuam bigramas sobrepostos ao lado de frases exatas em páginas, observações e na busca web, e buscas por proximidade com <code>NEAR(...)</code> do FTS5 rodam intactas em vez de bater em termos isolados."
       },
       {
-        "title": "Embeddings locais em inglês com maior recall",
-        "text": "Os embeddings locais ganham um terceiro modelo com checksum fixado, <code>BAAI/bge-small-en-v1.5</code> (cerca de 128 MB). No conjunto completo de 470 perguntas do LongMemEval-S, ele elevou o <code>hit@5</code> de 0.945 para 0.957 em relação ao modelo padrão, por cerca de 20 ms a mais por consulta. Troque com <code>embedding_model</code> e rode <code>ai-memory embed --force</code>."
+        "title": "Reforço em hooks, credenciais e spool",
+        "text": "Os hooks POSIX em shell gravam <code>AI_MEMORY_AUTH_TOKEN</code> em um arquivo de cabeçalho restrito ao dono em vez de passá-lo nos argumentos do <code>curl</code>, os spools dos scripts de hook respeitam o teto de 10.000 entradas quando o servidor está inacessível, o sanitizador mascara credenciais com separador <code>=&gt;</code> (Ruby, Elixir, PHP, Perl) além de segredos OAuth em camelCase e kebab-case, e os downloads de embeddings locais aplicam um limite de tamanho por arquivo antes de conferir o checksum."
       },
       {
-        "title": "Veja quais notas um git diff afeta",
-        "text": "<code>ai-memory check-diff --base main...HEAD</code> lista as regras, decisões e gotchas ligadas aos arquivos alterados na sua branch. O <code>memory_lint</code> sem LLM também sinaliza páginas <code>code_stale</code> cujos arquivos monitorados mudaram ou sumiram e páginas <code>ungrounded</code> cujas observações de origem foram removidas, enquanto <code>memory_write_page</code> retorna dicas de <code>similar_existing_pages</code> para o agente editar em vez de duplicar."
+        "title": "Importação paginada de transcrições e retomada no Antigravity",
+        "text": "As importações de transcrições em execuções gerenciadas e anexadas via hooks agora transmitem históricos nativos grandes em páginas limitadas nos 13 formatos suportados, sem estourar limites de payload ou memória. <code>ai-memory run agy --continue</code> resolve a conversa principal mais recente do checkout mesmo em caminhos com symlinks, ignora bancos de subagentes e finaliza a sessão retomada ao sair."
       },
       {
-        "title": "Perfil MCP enxuto com 8 ferramentas",
-        "text": "<code>ai-memory install-mcp --tool-profile core</code> e <code>/mcp?profile=core</code> anunciam apenas as 8 ferramentas de uso diário em vez das 27, economizando tokens de schema em agentes com orçamento curto de prompt e recusando chamadas às demais."
-      },
-      {
-        "title": "Conecte aberturas diretas do Claude Code a workstreams",
-        "text": "Defina <code>[workstream] attach_direct_launches = true</code> no <code>.ai-memory.toml</code> para que o Claude Code aberto pelo app desktop, por uma extensão de IDE ou pelo Remote Control entre ou abra um workstream do checkout via hooks e compartilhe continuidade com o <code>ai-memory run</code>."
-      },
-      {
-        "title": "Exclusões permanentes no perfil e escalonamento justo de LLM",
-        "text": "<code>[profile] do_not_record</code> e <code>profile/_do_not_record.md</code> bloqueiam tópicos permanentemente na coleta do perfil entre projetos, e hábitos agora exigem <code>min_sessions</code> (2 por padrão) por projeto. O escalonador global de slots de LLM reserva capacidade para respostas e reranking em primeiro plano e alterna a consolidação entre projetos."
-      },
-      {
-        "title": "Defesas mais fortes contra envenenamento, OKF v0.3 e ajustes menores",
-        "text": "Páginas apoiadas apenas em observações <code>tool_result</code> recebem peso 0.85 por padrão na busca e sobrescritas via MCP não conseguem elevar a classe de confiança de uma página, algo verificado pelo <code>ai-memory-eval poison</code>. Bundles e exportações avançam para o OKF v0.3 (mantendo v0.2 válido), OpenCode 2 e Antigravity CLI informam uso de tokens, e operadores ganham <code>ai-memory healthcheck</code>, <code>ai-memory delete-page --dry-run</code>, <code>require_approval_prefixes</code> e consolidação map-reduce em blocos."
+        "title": "Patches anteriores da 3.7: perfil core com 12 ferramentas e reparo de links",
+        "text": "Entre a 3.7.1 e a 3.7.5, o perfil MCP enxuto <code>core</code> passou a expor 12 ferramentas para que os comandos de inbox entre projetos funcionem quando a sessão recebe aviso de mensagem, eventos <code>Interrupt</code> do Claude Code registram fins de turno, wikilinks são re-resolvidos automaticamente após mover ou mesclar projetos e workspaces, e renomear o workspace <code>default</code> passou a ser recusado para não separar checkouts sem marcador e perfis."
       }
     ]
   },

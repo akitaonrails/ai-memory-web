@@ -85,32 +85,20 @@
     "upgrading": "Upgrading to 3.0",
     "highlights": [
       {
-        "title": "In-process local cross-encoder reranker",
-        "text": "<code>reranker = \"local\"</code> runs the checksum-pinned <code>hindsight-ai/hs-rerank-1</code> multilingual cross-encoder in process on CPU, with no API key and zero data egress. It downloads about 250 MB once when enabled, stays off by default, and returns calibrated 0 to 1 scores compatible with <code>min_relevance</code>."
+        "title": "Bug-fix release: CJK and proximity search",
+        "text": "3.7.5 is a bug-fix and hardening release on the 3.7 line. Unspaced Chinese, Japanese and Korean queries of three or more characters now score overlapping bigrams alongside exact phrases across pages, observations and web search, and FTS5 <code>NEAR(...)</code> proximity queries run intact instead of matching single terms."
       },
       {
-        "title": "Higher-recall English local embeddings",
-        "text": "Local embeddings add a third checksum-pinned model, <code>BAAI/bge-small-en-v1.5</code> (about 128 MB). On the full 470-question LongMemEval-S set it raised <code>hit@5</code> from 0.945 to 0.957 against the default model for about 20 ms more per query. Switch with <code>embedding_model</code> and run <code>ai-memory embed --force</code>."
+        "title": "Hook, credential and spool hardening",
+        "text": "POSIX shell hooks stage <code>AI_MEMORY_AUTH_TOKEN</code> in an owner-only header file instead of passing it in <code>curl</code> arguments, script hook spools enforce the 10,000-entry cap when the server is unreachable, the sanitizer redacts <code>=&gt;</code> hash credentials (Ruby, Elixir, PHP, Perl) alongside camelCase and kebab-case OAuth secrets, and local embedding downloads enforce a per-file size ceiling before checksum verification."
       },
       {
-        "title": "Check which notes a git diff touches",
-        "text": "<code>ai-memory check-diff --base main...HEAD</code> lists the rules, decisions and gotchas linked to the files your branch changed. Zero-LLM <code>memory_lint</code> also flags <code>code_stale</code> pages whose tracked files moved or changed and <code>ungrounded</code> pages whose source observations were all pruned, while <code>memory_write_page</code> returns <code>similar_existing_pages</code> hints so agents patch instead of duplicating."
+        "title": "Paged transcript imports and Antigravity resume",
+        "text": "Managed-run and hook-attached transcript imports now stream large native histories in bounded pages across all 13 supported stores without hitting payload or memory limits. <code>ai-memory run agy --continue</code> resolves the checkout’s newest top-level conversation across symlinked paths, skips subagent databases and finalizes the resumed session on exit."
       },
       {
-        "title": "Compact 8-tool MCP profile",
-        "text": "<code>ai-memory install-mcp --tool-profile core</code> and <code>/mcp?profile=core</code> advertise only the 8 daily coding tools instead of all 27, cutting schema tokens for harnesses with tight prompt budgets while refusing calls to non-core tools."
-      },
-      {
-        "title": "Attach direct Claude Code launches to workstreams",
-        "text": "Set <code>[workstream] attach_direct_launches = true</code> in <code>.ai-memory.toml</code> so Claude Code started from the desktop app, an IDE extension or Remote Control joins or opens a checkout workstream through hooks and shares continuity with <code>ai-memory run</code>."
-      },
-      {
-        "title": "Permanent profile exclusions and fair LLM scheduling",
-        "text": "<code>[profile] do_not_record</code> and <code>profile/_do_not_record.md</code> permanently block topics from cross-project profile harvesting, and habits now require <code>min_sessions</code> (2 by default) per project. Server-wide LLM slot scheduling reserves foreground capacity for answers and reranking and round-robins consolidation across projects."
-      },
-      {
-        "title": "Stronger poisoning defenses, OKF v0.3 and smaller switches",
-        "text": "Pages backed only by <code>tool_result</code> observations are demoted to 0.85 weight in search by default and MCP overwrites can no longer escalate a page’s trust class, verified by <code>ai-memory-eval poison</code>. Bundles and exports move to OKF v0.3 (keeping v0.2 valid), OpenCode 2 and Antigravity CLI report token usage, and operators gain <code>ai-memory healthcheck</code>, <code>ai-memory delete-page --dry-run</code>, <code>require_approval_prefixes</code> and chunked map-reduce consolidation."
+        "title": "Earlier 3.7 patches: 12-tool core profile and link repair",
+        "text": "Across 3.7.1 through 3.7.5, the compact <code>core</code> MCP profile grew to 12 tools so cross-project inbox commands work when a session receives a mail notice, Claude Code <code>Interrupt</code> events record turn ends, wikilinks re-resolve automatically after project or workspace moves and merges, and renaming the <code>default</code> workspace is refused so unscoped checkouts and profiles stay together."
       }
     ]
   },

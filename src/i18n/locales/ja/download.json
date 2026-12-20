@@ -85,32 +85,20 @@
     "upgrading": "3.0へのアップグレード",
     "highlights": [
       {
-        "title": "プロセス内で動くローカルのクロスエンコーダーリランカー",
-        "text": "<code>reranker = \"local\"</code>で、チェックサム固定の多言語クロスエンコーダー<code>hindsight-ai/hs-rerank-1</code>をCPU上でプロセス内実行できます。APIキーは不要で外部へのデータ送信もありません。有効化時に約250 MBを一度だけダウンロードし、デフォルトではオフのまま、<code>min_relevance</code>と互換性のある0から1の校正済みスコアを返します。"
+        "title": "バグ修正リリース：CJK検索と近接検索の改善",
+        "text": "3.7.5は3.7系のバグ修正と堅牢化のリリースです。スペースなしの中国語・日本語・韓国語の3文字以上のクエリで、完全一致フレーズに加えて重なり合うバイグラムもページ、オブザベーション、Web検索でスコア付けされるようになり、FTS5の<code>NEAR(...)</code>近接検索も単語単位に崩れずそのまま動作します。"
       },
       {
-        "title": "検索精度を高めた英語ローカル埋め込みモデル",
-        "text": "ローカル埋め込みに3つ目のチェックサム固定モデル<code>BAAI/bge-small-en-v1.5</code>（約128 MB）が加わりました。LongMemEval-Sの全470問では、クエリあたり約20 msの増加で既定モデルに対して<code>hit@5</code>が0.945から0.957へ向上しました。<code>embedding_model</code>で切り替えて<code>ai-memory embed --force</code>を実行します。"
+        "title": "フック、認証情報、スプールの堅牢化",
+        "text": "POSIXシェルフックは<code>AI_MEMORY_AUTH_TOKEN</code>を<code>curl</code>の引数に渡さず所有者限定のヘッダーファイル経由で読み込み、スクリプトフックのスプールはサーバー未到達時に10,000件の上限を守ります。サニタイザーはcamelCaseやkebab-caseのOAuthシークレットに加えて<code>=&gt;</code>区切りの認証情報（Ruby、Elixir、PHP、Perl）も墨消しし、ローカル埋め込みモデルのダウンロードにはチェックサム検証前のファイルサイズ上限が加わりました。"
       },
       {
-        "title": "git diffが影響するノートを確認",
-        "text": "<code>ai-memory check-diff --base main...HEAD</code>で、ブランチで変更したファイルに紐づくルール、決定事項、落とし穴を一覧できます。LLM不要の<code>memory_lint</code>でも、追跡対象ファイルが移動・変更された<code>code_stale</code>ページや元オブザベーションがすべて削除された<code>ungrounded</code>ページを検出し、<code>memory_write_page</code>は重複作成を防ぐため<code>similar_existing_pages</code>の候補を返します。"
+        "title": "トランスクリプトの分割取り込みとAntigravityの再開改善",
+        "text": "マネージド起動およびフック接続でのトランスクリプト取り込みが、対応する全13ストアで大きな履歴を上限つきのページ単位でストリーミングするようになり、メモリやペイロード上限に達しなくなりました。<code>ai-memory run agy --continue</code>はシンボリックリンク経由のパスでもチェックアウトの最新トップレベル会話を解決し、サブエージェント用DBを除外して終了時にセッションを確定します。"
       },
       {
-        "title": "8ツールに絞ったコンパクトなMCPプロファイル",
-        "text": "<code>ai-memory install-mcp --tool-profile core</code>と<code>/mcp?profile=core</code>は、全27ツールのうち日常的に使う8ツールだけを公開します。プロンプト予算の厳しいハーネスでスキーマのトークン消費を抑え、対象外ツールの呼び出しは拒否します。"
-      },
-      {
-        "title": "直接起動したClaude Codeをワークストリームに接続",
-        "text": "<code>.ai-memory.toml</code>で<code>[workstream] attach_direct_launches = true</code>を設定すると、デスクトップアプリ、IDE拡張、Remote Controlから起動したClaude Codeがフック経由でチェックアウトのワークストリームに参加または新規作成し、<code>ai-memory run</code>と作業の継続性を共有できます。"
-      },
-      {
-        "title": "プロファイルの恒久除外と公平なLLMスケジューリング",
-        "text": "<code>[profile] do_not_record</code>と<code>profile/_do_not_record.md</code>で特定トピックをプロジェクト横断プロファイルの収集から恒久的に除外でき、習慣の昇格にはプロジェクトあたり<code>min_sessions</code>（既定は2）が必要になりました。サーバー全体のLLMスロットスケジューラーは回答生成とリランク用にフォアグラウンド枠を確保し、統合処理をプロジェクト間で順番に割り当てます。"
-      },
-      {
-        "title": "メモリ汚染対策の強化、OKF v0.3対応と細かな改善",
-        "text": "<code>tool_result</code>のオブザベーションのみに基づくページは検索時に既定で重み0.85へ下げられ、MCPの上書きでもページの信頼クラスを引き上げられなくなりました（<code>ai-memory-eval poison</code>で検証）。バンドルとエクスポートはOKF v0.3へ移行し（v0.2もそのまま有効）、OpenCode 2とAntigravity CLIがトークン使用量を報告するほか、<code>ai-memory healthcheck</code>、<code>ai-memory delete-page --dry-run</code>、<code>require_approval_prefixes</code>、チャンク分割のMap-Reduce統合が加わりました。"
+        "title": "3.7系の先行修正：12ツールのcoreプロファイルとリンク再解決",
+        "text": "3.7.1から3.7.5にかけて、コンパクトな<code>core</code> MCPプロファイルは受信通知時にプロジェクト間メッセージングが使えるよう12ツールへ拡張され、Claude Codeの<code>Interrupt</code>イベントによるターン終了記録、プロジェクトやワークスペースの移動・マージ後のwikilink自動再解決、マーカーなしチェックアウトやプロファイルの分断を防ぐ<code>default</code>ワークスペースの名前変更拒否が加わりました。"
       }
     ]
   },

@@ -85,32 +85,20 @@
     "upgrading": "3.0으로 업그레이드하기",
     "highlights": [
       {
-        "title": "프로세스 내 로컬 크로스 인코더 리랭커",
-        "text": "<code>reranker = \"local\"</code>은 체크섬이 고정된 다국어 크로스 인코더 <code>hindsight-ai/hs-rerank-1</code>을 API 키나 외부 데이터 전송 없이 CPU에서 프로세스 내로 실행합니다. 활성화 시 약 250 MB를 한 번 내려받으며 기본값은 꺼짐이고, <code>min_relevance</code>와 호환되는 0에서 1 사이의 보정 점수를 반환합니다."
+        "title": "버그 수정 릴리스: CJK 및 근접 검색 개선",
+        "text": "3.7.5는 3.7 계열의 버그 수정 및 보안 강화 릴리스입니다. 띄어쓰기 없는 3자 이상의 중국어·일본어·한국어 쿼리가 페이지, 관찰 기록, 웹 검색에서 정확한 구문과 함께 겹치는 바이그램까지 점수화하며, FTS5 <code>NEAR(...)</code> 근접 쿼리도 개별 단어로 흩어지지 않고 온전히 실행됩니다."
       },
       {
-        "title": "재현율을 높인 영어 로컬 임베딩 모델",
-        "text": "로컬 임베딩에 세 번째 체크섬 고정 모델인 <code>BAAI/bge-small-en-v1.5</code>(약 128 MB)가 추가되었습니다. LongMemEval-S 전체 470개 질문에서 기본 모델 대비 쿼리당 약 20 ms의 추가 시간으로 <code>hit@5</code>를 0.945에서 0.957로 높였습니다. <code>embedding_model</code>로 전환한 뒤 <code>ai-memory embed --force</code>를 실행하세요."
+        "title": "훅, 자격 증명 및 스풀 보안 강화",
+        "text": "POSIX 셸 훅이 <code>AI_MEMORY_AUTH_TOKEN</code>을 <code>curl</code> 인자로 넘기지 않고 소유자 전용 헤더 파일로 전달하며, 스크립트 훅 스풀은 서버 연결이 안 될 때 10,000개 상한을 지킵니다. 새니타이저는 camelCase와 kebab-case OAuth 시크릿에 더해 <code>=&gt;</code> 구분자 자격 증명(Ruby, Elixir, PHP, Perl)도 마스킹하며, 로컬 임베딩 다운로드에는 체크섬 검증 전 파일별 크기 상한이 적용됩니다."
       },
       {
-        "title": "git diff와 연결된 노트 확인",
-        "text": "<code>ai-memory check-diff --base main...HEAD</code>는 브랜치에서 변경한 파일과 연결된 규칙, 결정, 주의점을 보여 줍니다. LLM 없이 동작하는 <code>memory_lint</code>도 추적 파일이 이동·변경된 <code>code_stale</code> 페이지와 원본 관찰 기록이 모두 정리된 <code>ungrounded</code> 페이지를 표시하며, <code>memory_write_page</code>는 에이전트가 중복 생성 대신 패치할 수 있도록 <code>similar_existing_pages</code> 힌트를 반환합니다."
+        "title": "페이지 단위 트랜스크립트 가져오기와 Antigravity 재개 개선",
+        "text": "관리형 실행과 훅 연결 트랜스크립트 가져오기가 지원하는 13개 저장소 모두에서 대용량 네이티브 기록을 제한된 페이지 단위로 스트리밍해 메모리나 페이로드 한도에 걸리지 않습니다. <code>ai-memory run agy --continue</code>는 심볼릭 링크 경로에서도 체크아웃의 최신 최상위 대화를 찾아내고 서브에이전트 DB를 건너뛰며 종료 시 재개된 세션을 마무리합니다."
       },
       {
-        "title": "8개 도구만 남긴 간결한 MCP 프로필",
-        "text": "<code>ai-memory install-mcp --tool-profile core</code>와 <code>/mcp?profile=core</code>는 전체 27개 대신 일상 코딩에 쓰는 8개 도구만 노출해 프롬프트 예산이 빠듯한 하네스의 스키마 토큰을 줄이고 비핵심 도구 호출을 거부합니다."
-      },
-      {
-        "title": "직접 실행한 Claude Code도 워크스트림에 연결",
-        "text": "<code>.ai-memory.toml</code>에 <code>[workstream] attach_direct_launches = true</code>를 설정하면 데스크톱 앱, IDE 확장, Remote Control에서 시작한 Claude Code가 훅을 통해 체크아웃 워크스트림에 합류하거나 새로 열어 <code>ai-memory run</code>과 연속성을 공유합니다."
-      },
-      {
-        "title": "프로필 영구 제외 규칙과 공정한 LLM 스케줄링",
-        "text": "<code>[profile] do_not_record</code>와 <code>profile/_do_not_record.md</code>는 프로젝트 간 프로필 수집에서 특정 주제를 영구 차단하며, 습관 승격에는 프로젝트당 최소 <code>min_sessions</code>(기본값 2)가 필요합니다. 서버 전역 LLM 슬롯 스케줄러는 답변과 리랭킹을 위한 포그라운드 용량을 확보하고 프로젝트 간 통합 작업을 순환 배분합니다."
-      },
-      {
-        "title": "메모리 오염 방어 강화, OKF v0.3 및 세부 개선",
-        "text": "<code>tool_result</code> 관찰 기록만으로 뒷받침된 페이지는 검색에서 기본 가중치 0.85로 낮춰지고 MCP 덮어쓰기로 페이지의 신뢰 등급을 높일 수 없으며, 이는 <code>ai-memory-eval poison</code>으로 검증됩니다. 번들과 내보내기는 OKF v0.3으로 올라가고(v0.2도 그대로 유효), OpenCode 2와 Antigravity CLI가 토큰 사용량을 보고하며, <code>ai-memory healthcheck</code>, <code>ai-memory delete-page --dry-run</code>, <code>require_approval_prefixes</code>, 청크 단위 Map-Reduce 통합이 추가되었습니다."
+        "title": "이전 3.7 패치: 12개 도구의 core 프로필과 링크 재해석",
+        "text": "3.7.1부터 3.7.5 사이에 간결한 <code>core</code> MCP 프로필이 12개 도구로 늘어나 수신 알림이 떴을 때 프로젝트 간 인박스 명령이 바로 동작하고, Claude Code의 <code>Interrupt</code> 이벤트가 턴 종료를 기록하며, 프로젝트나 워크스페이스를 이동·병합한 뒤 위키링크가 자동으로 다시 연결되고, 마커 없는 체크아웃과 프로필이 갈라지지 않도록 <code>default</code> 워크스페이스 이름 변경을 거부합니다."
       }
     ]
   },
