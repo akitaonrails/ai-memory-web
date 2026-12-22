@@ -94,7 +94,7 @@
         "Las versiones viejas salen de la búsqueda, y las páginas de sesión frías caducan o se compactan",
         "Traspasos entre agentes y uso compartido entre varios usuarios"
       ],
-      "theyWin": "Un reranker cross-encoder local, edición colaborativa en tiempo real y una app móvil alojada.",
+      "theyWin": "Edición colaborativa en tiempo real, un backend en Postgres y una app móvil alojada.",
       "verdict": "Cámbiate si buscas continuidad al programar con varios agentes. Quédate si quieres una base de conocimiento personal al estilo de Obsidian."
     },
     "mcp-memory-service": {

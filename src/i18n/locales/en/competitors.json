@@ -94,7 +94,7 @@
         "Old versions drop out of search, and cold session pages age out or compact",
         "Cross-agent handoffs and multi-user sharing"
       ],
-      "theyWin": "A local cross-encoder reranker, real-time collaborative editing and a hosted mobile app.",
+      "theyWin": "Real-time collaborative editing, a Postgres backend and a hosted mobile app.",
       "verdict": "Move for multi-agent coding continuity. Stay for a personal Obsidian-style knowledge base."
     },
     "mcp-memory-service": {
