@@ -2,14 +2,14 @@
   "items": {
     "claude-memory": {
       "name": "Memória nativa do Claude Code",
-      "kind": "Um MEMORY.md por laptop",
+      "kind": "Um MEMORY.md por projeto, em uma máquina",
       "needs": [
         "Claude Code",
         "Uma máquina só"
       ],
       "same": "A conveniência de “lembrar do meu projeto”, em markdown.",
       "gain": [
-        "A mesma memória no Codex, Cursor, Gemini CLI e mais 20",
+        "A mesma memória no Codex, Cursor, Gemini CLI e mais 30",
         "Um servidor acessível pelas suas máquinas",
         "Compartilhada com o seu time",
         "Busca de verdade, e captura do que as ferramentas realmente fizeram"
@@ -21,7 +21,7 @@
       "name": "Mem0 e LangMem",
       "kind": "Extratores de fatos",
       "needs": [
-        "Um LLM a cada turno",
+        "Um LLM a cada gravação, por padrão",
         "Um banco vetorial"
       ],
       "same": "Captura automática, sem o ritual de “lembre disso”.",
@@ -37,16 +37,16 @@
       "name": "Zep e Graphiti",
       "kind": "Grafo de conhecimento temporal",
       "needs": [
-        "Neo4j, FalkorDB ou Neptune",
+        "Um banco de grafos, embutido ou em servidor, ou a nuvem do Zep",
         "Um LLM"
       ],
       "same": "Versões de páginas permitem consultas históricas. ai-memory registra quando aprendeu ou substituiu um fato; retenção e purge ainda podem remover dados.",
       "gain": [
         "Consultas point-in-time e links tipados em um binário só com SQLite",
         "Nenhum banco de grafos para manter",
-        "Nativo para agentes de código, com hooks para mais de 20 deles"
+        "Nativo para agentes de código, com hooks para mais de 30 deles"
       ],
-      "theyWin": "Modelagem bitemporal de verdade, consultas de grafo em Cypher e tipos de entidade customizados. O ai-memory registra só o tempo de ingestão, por decisão de projeto.",
+      "theyWin": "Modelagem bitemporal de verdade, tipos de entidade customizados e Cypher direto no banco de grafos do Graphiti. O ai-memory registra só o tempo de ingestão, por decisão de projeto.",
       "verdict": "Migre se você roda self-hosted para programar. Fique se precisa de consultas de grafo enterprise."
     },
     "cognee": {
@@ -54,7 +54,7 @@
       "kind": "Pipeline de grafo, vetores e relacional",
       "needs": [
         "Python",
-        "Arquivos locais de SQLite, LanceDB e Kuzu"
+        "Arquivos locais de SQLite, LanceDB e Ladybug (antigo Kuzu)"
       ],
       "same": "Proveniência, ranking ponderado por feedback e um plugin para Claude Code.",
       "gain": [
@@ -79,18 +79,18 @@
         "Arquivos que são seus, licença MIT, sem o peso de AGPL ou SaaS",
         "Compartilhamento com o time por projeto, no lugar de isolamento rígido por bank"
       ],
-      "theyWin": "Acurácia reportada mais alta com um LLM no loop: o Hindsight reporta 91,4% no LongMemEval, o OpenViking reporta grande economia de tokens. Os dois números são dos próprios fornecedores. No Hindsight, a força da crença mexe no ranking por padrão. No ai-memory, fica desligada até uma avaliação dar respaldo.",
+      "theyWin": "Acurácia reportada mais alta com um LLM no loop: o Hindsight reporta 94,6% no LongMemEval-S, o OpenViking reporta grande economia de tokens. Os dois números são dos próprios fornecedores. No Hindsight, a contagem de evidências das observações mexe um pouco no ranking por padrão. No ai-memory, o score de confiança fica desligado até uma avaliação dar respaldo.",
       "verdict": "Migre para uso self-hosted, offline ou em time. Fique se você precisa da acurácia deles e aceita a exigência de LLM."
     },
     "basic-memory": {
       "name": "basic-memory",
       "kind": "Base de conhecimento em markdown via MCP",
       "needs": [
-        "Você, escrevendo notas na mão"
+        "Notas escritas de propósito, por você ou pelo agente"
       ],
       "same": "Markdown em disco é a fonte da verdade, com um índice derivado.",
       "gain": [
-        "Captura automática pelos hooks de ciclo de vida",
+        "Captura por hooks de prompts e atividade de ferramentas, compilada em páginas",
         "Versões antigas saem da busca, e páginas de sessão frias são descartadas ou compactadas",
         "Handoffs entre agentes e compartilhamento multiusuário"
       ],
@@ -101,15 +101,15 @@
       "name": "mcp-memory-service",
       "kind": "O parente mais próximo",
       "needs": [
-        "Basicamente Claude Code"
+        "Claude Code, para a captura por hooks"
       ],
-      "same": "SQLite, embeddings locais, captura por hooks, links tipados e números honestos. O envelhecimento da memória também bate: decaimento por camada, compactação, dedup por cluster e avisos de contradição.",
+      "same": "SQLite, embeddings locais, captura por hooks, links tipados e números honestos. O envelhecimento da memória também bate: pontuação com decaimento, compressão, agrupamento semântico e avisos de contradição.",
       "gain": [
         "Páginas que você consegue ler, no lugar de linhas de fatos",
-        "Envelhecimento desligado por padrão, e toda reescrita pode ser restaurada",
+        "Toda reescrita do envelhecimento pode ser restaurada",
         "Handoffs entre agentes que só uma sessão assume, e mensagens entre projetos"
       ],
-      "theyWin": "O envelhecimento roda por padrão e há replicação entre diferentes mecanismos de armazenamento. Sua pontuação publicada por sessão usa outro avaliador, portanto não é uma comparação direta.",
+      "theyWin": "Um backend híbrido que sincroniza o SQLite com um armazenamento na nuvem, e sync opcional entre máquinas. Sua pontuação publicada por sessão usa outro avaliador, portanto não é uma comparação direta.",
       "verdict": "Migre se você gostou da captura por hooks e quer isso em todos os agentes."
     },
     "agentmemory": {
@@ -125,7 +125,7 @@
         "Índices SQL de verdade, gravados em uma transação só",
         "Arquivos como fonte da verdade, paridade no Windows, autenticação mais completa"
       ],
-      "theyWin": "Sync peer-to-peer entre máquinas e um reranker já embutido.",
+      "theyWin": "Sync peer-to-peer entre máquinas.",
       "verdict": "Migre pela operação mais simples e para ser dono dos seus dados."
     },
     "letta": {
@@ -163,9 +163,9 @@
       "kind": "Modelagem de usuário para agentes",
       "needs": [
         "Um LLM",
-        "Postgres, Redis e um worker"
+        "Postgres com pgvector e um worker"
       ],
-      "same": "Respostas com citações no memory_query, níveis de raciocínio e uma passada de sonho que roda quando você está ocioso e trata primeiro o material mais inédito.",
+      "same": "Respostas com citações no memory_query, níveis de raciocínio e uma passada de sonho que roda quando você está ocioso.",
       "gain": [
         "As mesmas conveniências, sem exigir LLM para captura ou busca",
         "Um binário e uma pasta no lugar de três serviços",
@@ -190,7 +190,7 @@
     },
     {
       "title": "Todos os agentes, automaticamente",
-      "text": "Hooks de ciclo de vida para mais de 20 agentes de código."
+      "text": "Hooks de ciclo de vida para mais de 30 agentes de código."
     },
     {
       "title": "Handoffs tipados, assumidos uma vez só",

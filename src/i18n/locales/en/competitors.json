@@ -2,14 +2,14 @@
   "items": {
     "claude-memory": {
       "name": "Claude Code built-in memory",
-      "kind": "Per-laptop MEMORY.md",
+      "kind": "A MEMORY.md per project, on one machine",
       "needs": [
         "Claude Code",
         "One machine"
       ],
       "same": "The \"remember my project\" convenience, in markdown.",
       "gain": [
-        "The same memory in Codex, Cursor, Gemini CLI and 20 more",
+        "The same memory in Codex, Cursor, Gemini CLI and 30 more",
         "One reachable server for your machines",
         "Shared with your team",
         "Real search, and capture of what the tools actually did"
@@ -21,7 +21,7 @@
       "name": "Mem0 and LangMem",
       "kind": "Fact extractors",
       "needs": [
-        "An LLM on every turn",
+        "An LLM on every write, by default",
         "A vector store"
       ],
       "same": "Automatic capture, no “remember this” ceremony.",
@@ -37,16 +37,16 @@
       "name": "Zep and Graphiti",
       "kind": "Temporal knowledge graph",
       "needs": [
-        "Neo4j, FalkorDB or Neptune",
+        "A graph database, embedded or a server, or Zep’s cloud",
         "An LLM"
       ],
       "same": "Page versions support historical queries. ai-memory tracks when it learned or replaced a fact; retention and purge can still remove data.",
       "gain": [
         "Point-in-time queries and typed links on one binary with SQLite",
         "No graph database to run",
-        "Native to coding agents, with hooks for 20+ of them"
+        "Native to coding agents, with hooks for 30+ of them"
       ],
-      "theyWin": "True bi-temporal modelling, Cypher graph queries and custom entity types. ai-memory tracks ingestion time only, by design.",
+      "theyWin": "True bi-temporal modelling, custom entity types, and Cypher against Graphiti’s graph database. ai-memory tracks ingestion time only, by design.",
       "verdict": "Move if you self-host for coding. Stay if you need enterprise graph queries."
     },
     "cognee": {
@@ -54,7 +54,7 @@
       "kind": "Graph, vector and relational pipeline",
       "needs": [
         "Python",
-        "Embedded SQLite, LanceDB and Kuzu files"
+        "Embedded SQLite, LanceDB and Ladybug (formerly Kuzu) files"
       ],
       "same": "Provenance, feedback-weighted ranking and a Claude Code plugin.",
       "gain": [
@@ -79,18 +79,18 @@
         "Files you own, MIT licensed, no AGPL or SaaS weight",
         "Team sharing per project in place of strict per-bank isolation"
       ],
-      "theyWin": "Higher reported accuracy with an LLM in the loop: Hindsight reports 91.4% on LongMemEval, OpenViking reports large token savings. Both are vendor numbers. Hindsight’s belief strength moves ranking by default. ai-memory’s is off until an evaluation supports it.",
+      "theyWin": "Higher reported accuracy with an LLM in the loop: Hindsight reports 94.6% on LongMemEval-S, OpenViking reports large token savings. Both are vendor numbers. Hindsight’s evidence count on its observations nudges ranking by default. ai-memory’s confidence score is off until an evaluation supports it.",
       "verdict": "Move for self-hosted, offline or team use. Stay if you need their accuracy and accept the LLM requirement."
     },
     "basic-memory": {
       "name": "basic-memory",
       "kind": "Markdown knowledge base over MCP",
       "needs": [
-        "You, writing notes by hand"
+        "Notes written on purpose, by you or the agent"
       ],
       "same": "Markdown on disk is the source of truth, with a derived index.",
       "gain": [
-        "Automatic capture from lifecycle hooks",
+        "Hook capture of prompts and tool activity, compiled into pages",
         "Old versions drop out of search, and cold session pages age out or compact",
         "Cross-agent handoffs and multi-user sharing"
       ],
@@ -101,15 +101,15 @@
       "name": "mcp-memory-service",
       "kind": "The closest sibling",
       "needs": [
-        "Mostly Claude Code"
+        "Claude Code, for hook capture"
       ],
-      "same": "SQLite, local embeddings, hook capture, typed links and honest numbers. The memory aging matches too: per-tier decay, compaction, cluster dedup and contradiction flags.",
+      "same": "SQLite, local embeddings, hook capture, typed links and honest numbers. The memory aging matches too: decay scoring, compression, semantic clustering and contradiction flags.",
       "gain": [
         "Pages you can read in place of fact rows",
-        "Aging that is off by default, and every rewrite can be restored",
+        "Every aging rewrite can be restored",
         "Claim-once handoffs between agents, and cross-project messaging"
       ],
-      "theyWin": "Its aging runs by default and it supports multi-backend replication. Its published session-level score uses a different harness, so it is not a direct comparison.",
+      "theyWin": "A hybrid backend that syncs SQLite with a cloud store, and optional sync between hosts. Its published session-level score uses a different harness, so it is not a direct comparison.",
       "verdict": "Move if you liked hook capture and want it across every agent."
     },
     "agentmemory": {
@@ -125,7 +125,7 @@
         "Real SQL indexes committed in one transaction",
         "Files as the source of truth, Windows parity, fuller auth"
       ],
-      "theyWin": "Peer-to-peer sync between machines, and a reranker in the box.",
+      "theyWin": "Peer-to-peer sync between machines.",
       "verdict": "Move for operability and data ownership."
     },
     "letta": {
@@ -163,9 +163,9 @@
       "kind": "User modelling for agents",
       "needs": [
         "An LLM",
-        "Postgres, Redis and a worker"
+        "Postgres with pgvector, and a worker"
       ],
-      "same": "Answers with citations from memory_query, reasoning levels, and a dream pass that runs when you are idle and handles the most novel material first.",
+      "same": "Answers with citations from memory_query, reasoning levels, and a dream pass that runs when you are idle.",
       "gain": [
         "The conveniences with no LLM required for capture or search",
         "One binary and a folder in place of three services",
@@ -190,7 +190,7 @@
     },
     {
       "title": "Every agent, automatically",
-      "text": "Lifecycle hooks for 20+ coding agents."
+      "text": "Lifecycle hooks for 30+ coding agents."
     },
     {
       "title": "Typed, claim-once handoffs",

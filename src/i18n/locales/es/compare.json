@@ -16,7 +16,7 @@
     "items": [
       {
         "title": "Extractores de hechos",
-        "text": "Mem0 y LangMem le piden a un LLM que saque hechos atómicos de cada turno, para personalizar una app para sus usuarios finales."
+        "text": "Mem0 y LangMem le piden a un LLM que saque hechos atómicos de las conversaciones, para personalizar una app para sus usuarios finales."
       },
       {
         "title": "Grafos temporales",
@@ -108,7 +108,7 @@
       "hit@5 pregunta si una sesión que contiene la evidencia está entre los cinco primeros resultados. Mide la recuperación. No dice nada sobre la precisión de las respuestas.",
       "Se puntúan 470 de las 500 preguntas. Las 30 preguntas de abstención quedan excluidas. Las ejecuciones son del {date}.",
       "{fts} usa texto completo, entidades, enlaces y observaciones de sesión sin LLM ni clave de proveedor de modelos. {local} añade el modelo de embeddings predeterminado dentro del proceso.",
-      "No existe ninguna ejecución cara a cara contra ningún competidor. Las cifras de proveedores sobre el mismo dataset salen de harnesses distintos, a menudo sin paso de captura, y las cifras de precisión, como el 91,4% de Hindsight, son otra métrica.",
+      "No existe ninguna ejecución cara a cara contra ningún competidor. Las cifras de proveedores sobre el mismo dataset salen de harnesses distintos, a menudo sin paso de captura, y las cifras de precisión, como el 94,6% de Hindsight, son otra métrica.",
       "Los extractos guardados se limitan a 2 KB por privacidad. Las páginas que contienen exactamente el texto capturado puntúan a menos de medio punto de las sesiones completas, así que el tope cuesta poco.",
       "LongMemEval contiene conversaciones de asistentes. Ya existe un corpus de recuperación de sesiones de programación, pero aún no tiene una puntuación publicada por versión comparable a esta ejecución."
     ],
@@ -154,7 +154,7 @@
       },
       {
         "title": "Sin gobernanza de flota",
-        "text": "El acceso multiusuario se detiene en el proyecto: las páginas se comparten, los testigos tienen dueño, y una escalera de autenticación y un registro de auditoría cubren quién hizo qué. Caura añade scopes de visibilidad y niveles de confianza en cientos de agentes. Es otro tipo de cliente, y ai-memory no va detrás de él."
+        "text": "El acceso multiusuario se detiene en el proyecto: las páginas se comparten, los testigos tienen dueño, y una escalera de autenticación y un registro de auditoría cubren quién hizo qué. Caura añade scopes de visibilidad y niveles de confianza en flotas de agentes. Es otro tipo de cliente, y ai-memory no va detrás de él."
       }
     ]
   },

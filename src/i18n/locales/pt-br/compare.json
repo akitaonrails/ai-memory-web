@@ -16,7 +16,7 @@
     "items": [
       {
         "title": "Extratores de fatos",
-        "text": "Mem0 e LangMem pedem a um LLM para extrair fatos atômicos de cada turno, para personalizar um app para os usuários finais dele."
+        "text": "Mem0 e LangMem pedem a um LLM para extrair fatos atômicos das conversas, para personalizar um app para os usuários finais dele."
       },
       {
         "title": "Grafos temporais",
@@ -108,7 +108,7 @@
       "O hit@5 pergunta se uma sessão que contém a evidência está entre os cinco primeiros resultados. Ele mede recuperação. Não diz nada sobre a acurácia das respostas.",
       "470 das 500 perguntas são pontuadas. As 30 perguntas de abstenção ficam de fora. As execuções são de {date}.",
       "{fts} usa texto completo, entidades, links e observações de sessão sem LLM ou chave de provedor de modelos. {local} adiciona o modelo de embeddings padrão, no próprio processo.",
-      "Não existe nenhuma execução lado a lado contra qualquer concorrente. Os números de fornecedores no mesmo dataset vêm de harnesses diferentes, muitas vezes sem etapa de captura, e números de acurácia, como os 91,4% do Hindsight, são outra métrica.",
+      "Não existe nenhuma execução lado a lado contra qualquer concorrente. Os números de fornecedores no mesmo dataset vêm de harnesses diferentes, muitas vezes sem etapa de captura, e números de acurácia, como os 94,6% do Hindsight, são outra métrica.",
       "Os trechos armazenados são limitados a 2 KB por privacidade. Páginas com exatamente o texto capturado pontuam a menos de meio ponto das sessões inteiras, então o limite custa pouco.",
       "O LongMemEval contém histórico de conversas. Já existe um corpus de recuperação para sessões de programação, mas ele ainda não tem pontuação publicada por versão comparável a esta execução."
     ],
@@ -154,7 +154,7 @@
       },
       {
         "title": "Sem governança de frota",
-        "text": "O acesso multiusuário não vai além do projeto: páginas são compartilhadas, bastões têm dono, e uma escada de autenticação e um log de auditoria cobrem quem fez o quê. O Caura acrescenta escopos de visibilidade e camadas de confiança entre centenas de agentes. É outro público, e o ai-memory não corre atrás dele."
+        "text": "O acesso multiusuário não vai além do projeto: páginas são compartilhadas, bastões têm dono, e uma escada de autenticação e um log de auditoria cobrem quem fez o quê. O Caura acrescenta escopos de visibilidade e camadas de confiança em frotas de agentes. É outro público, e o ai-memory não corre atrás dele."
       }
     ]
   },

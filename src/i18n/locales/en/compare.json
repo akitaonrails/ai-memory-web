@@ -16,7 +16,7 @@
     "items": [
       {
         "title": "Fact extractors",
-        "text": "Mem0 and LangMem ask an LLM to pull atomic facts out of every turn, to personalize an app for its end users."
+        "text": "Mem0 and LangMem ask an LLM to pull atomic facts out of conversations, to personalize an app for its end users."
       },
       {
         "title": "Temporal graphs",
@@ -108,7 +108,7 @@
       "hit@5 asks whether a session holding the evidence is in the top five results. It measures retrieval. It says nothing about answer accuracy.",
       "470 of the 500 questions are scored. The 30 abstention questions are excluded. The runs are from {date}.",
       "{fts} uses full text, entities, links and session observations without an LLM or model-provider key. {local} adds the default in-process embedding model.",
-      "No head-to-head run against any competitor exists. Vendor numbers on the same dataset come from different harnesses, often with no capture step, and accuracy figures such as Hindsight’s 91.4% are a different metric.",
+      "No head-to-head run against any competitor exists. Vendor numbers on the same dataset come from different harnesses, often with no capture step, and accuracy figures such as Hindsight’s 94.6% are a different metric.",
       "Stored excerpts are capped at 2 KB for privacy. Pages holding exactly the captured text score within half a point of whole sessions, so the cap costs little.",
       "LongMemEval is chat-assistant history. A bundled coding-session retrieval corpus exists, but it has no published release score comparable to this run."
     ],
@@ -154,7 +154,7 @@
       },
       {
         "title": "No fleet-wide governance",
-        "text": "Multi-user access stops at the project: pages are shared, batons are owned, and an auth ladder and an audit log cover who did what. Caura adds visibility scopes and trust tiers across hundreds of agents. That is a different buyer, and ai-memory does not chase it."
+        "text": "Multi-user access stops at the project: pages are shared, batons are owned, and an auth ladder and an audit log cover who did what. Caura adds visibility scopes and trust tiers across fleets of agents. That is a different buyer, and ai-memory does not chase it."
       }
     ]
   },
