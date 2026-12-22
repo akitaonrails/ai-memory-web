@@ -146,13 +146,13 @@
       "name": "Supermemory",
       "kind": "API de memoria alojada",
       "needs": [
-        "Una cuenta en la nube",
-        "Gasto de API"
+        "Una cuenta en la nube, o un binario local de código cerrado",
+        "Gasto de API, o una licencia de pago a partir de 10.000 documentos locales"
       ],
       "same": "Un segundo cerebro con ingesta automática y reemplazo. Su pasada de “dreaming” es una de las fuentes de la de ai-memory.",
       "gain": [
         "Markdown versionado en git que es tuyo",
-        "Funciona sin conexión",
+        "Código abierto, sin límite de documentos",
         "Acotado a tu repositorio, mientras que Supermemory es un almacén de uso general"
       ],
       "theyWin": "Conectores gestionados para Drive, Gmail, Notion y S3, ingesta multimodal y perfiles de usuario.",

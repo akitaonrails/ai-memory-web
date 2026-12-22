@@ -146,13 +146,13 @@
       "name": "Supermemory",
       "kind": "Hosted memory API",
       "needs": [
-        "A cloud account",
-        "API spend"
+        "A cloud account, or a closed-source local binary",
+        "API spend, or a paid licence past 10,000 local documents"
       ],
       "same": "A second brain with automatic ingestion and supersession. Its “dreaming” pass is one of the sources for ai-memory’s.",
       "gain": [
         "Git-versioned markdown you own",
-        "Works offline",
+        "Open source, with no document cap",
         "Scoped to your repository, where Supermemory is a general vault"
       ],
       "theyWin": "Managed connectors for Drive, Gmail, Notion and S3, multimodal ingestion and user profiles.",
