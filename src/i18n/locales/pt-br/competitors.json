@@ -101,7 +101,7 @@
       "name": "mcp-memory-service",
       "kind": "O parente mais próximo",
       "needs": [
-        "Claude Code, para a captura por hooks"
+        "Claude Code ou Codex, para a captura por hooks"
       ],
       "same": "SQLite, embeddings locais, captura por hooks, links tipados e números honestos. O envelhecimento da memória também bate: pontuação com decaimento, compressão, agrupamento semântico e avisos de contradição.",
       "gain": [
@@ -147,12 +147,12 @@
       "kind": "API de memória hospedada",
       "needs": [
         "Uma conta na nuvem, ou um binário local de código fechado",
-        "Gasto com API, ou uma licença paga acima de 10.000 documentos locais"
+        "Gasto com API, ou o limite de 10.000 documentos da versão local"
       ],
       "same": "Um segundo cérebro com ingestão automática e substituição. A passada de “dreaming” dele é uma das fontes da passada de sonho do ai-memory.",
       "gain": [
         "Markdown versionado em git que é seu",
-        "Open source, sem limite de documentos",
+        "Open source, servidor incluído, sem limite de documentos",
         "Focado no seu repositório, enquanto o Supermemory é um cofre genérico"
       ],
       "theyWin": "Conectores gerenciados para Drive, Gmail, Notion e S3, ingestão multimodal e perfis de usuário.",
@@ -165,7 +165,7 @@
         "Um LLM",
         "Postgres com pgvector e um worker"
       ],
-      "same": "Respostas com citações no memory_query, níveis de raciocínio e uma passada de sonho que roda quando você está ocioso.",
+      "same": "Respostas com evidências no memory_query, níveis de raciocínio e uma passada de sonho que espera você ficar ocioso.",
       "gain": [
         "As mesmas conveniências, sem exigir LLM para captura ou busca",
         "Um binário e uma pasta no lugar de três serviços",
