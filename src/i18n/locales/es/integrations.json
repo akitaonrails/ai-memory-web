@@ -122,7 +122,8 @@
       "macos": "Tarball de la versión con un agente de launchd, Docker, o la app de barra de menús compilada desde el código fuente",
       "windows-via-wsl2": "El binario de Linux, dentro de WSL2",
       "native-windows": "Zip de la versión, wrapper para Docker Desktop o una compilación desde el código fuente",
-      "nixos": "Paquete de flake, o el módulo de NixOS como servicio del sistema"
+      "nixos": "Paquete de flake, o el módulo de NixOS como servicio del sistema",
+      "android-termux": "El tarball android-aarch64 de la versión, descomprimido a mano"
     },
     "download": "Descargar la última versión",
     "windowsGuide": "Lee la guía de Windows"
@@ -149,7 +150,7 @@
     "contribute": "¿Quieres soporte completo para él? <a href=\"{guide}\">La guía de contribución de harness gestionados</a> describe lo que tiene que demostrar un adaptador, y <a href=\"{contribute}\">la página de contribución</a> dice adónde van los issues y los pull requests.",
     "codeTitle": "Endpoint MCP",
     "codeComment": "el servidor local por defecto",
-    "documented": "Para Warp, Cline, Kilo Code, Goose, Qwen Code y OpenHuman, la guía de instalación trae una receta escrita que sigue la documentación de cada cliente; ninguna se ha ejecutado todavía de principio a fin."
+    "documented": "Para Warp, Kilo Code, Goose y OpenHuman, la guía de instalación trae una receta escrita que sigue la documentación de cada cliente; ninguna se ha ejecutado todavía de principio a fin."
   },
   "faq": [
     {

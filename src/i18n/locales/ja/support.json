@@ -49,6 +49,10 @@
     "nixos": {
       "name": "NixOS",
       "note": "flakeパッケージと、堅牢化したsystemdユニットを持つNixOSモジュール。シークレットはagenix、sops-nix、または環境ファイルで渡します。"
+    },
+    "android-termux": {
+      "name": "Android (Termux)",
+      "note": "arm64のAndroid 11以降。install.shとai-memory upgradeはこのビルドを選ばないので、更新も手動です。HTTPS接続は未検証です。"
     }
   },
   "harnesses": {
@@ -137,7 +141,7 @@
       "note": "フックイベント8種と、セッションを認識するMCPブリッジを、Museの設定ファイルにマージします。"
     },
     "hermes": {
-      "note": "~/.hermes/config.yamlに貼るブロックを出力します。ライフサイクルイベント6種とMCPエントリです。コミュニティのプラグインを入れている場合は、ツールイベント2種だけになります。"
+      "note": "~/.hermes/config.yamlに、ライフサイクルイベント6種とMCPエントリをバックアップ付きで追加します。ゲートウェイの各セッションはそれぞれのプロジェクトに振り分けられます。コンテナで動くHermesには公式のメモリープロバイダープラグインがあります。コミュニティのプラグインを入れている場合は、ツールイベント2種だけを設定します。"
     },
     "ibm-bob": {
       "note": "Bob IDEとShell向けのMCPとネイティブフック。管理ランチャーと過去のトランスクリプト取り込みには未対応です。最後のターン後に ai-memory finalize-session --agent ibm-bob を実行してください。Stopはターンの境界にすぎません。"
@@ -155,10 +159,16 @@
       "note": "MCPのみ。FreeBuffが元から探す~/.agents/mcp.jsonに、stdioのbridgeエントリを書きます。"
     },
     "qwen-code": {
-      "note": "~/.qwen/settings.jsonに、ライフサイクルイベント10種とStreamable HTTPのエントリを書きます。Qwenは本物のセッション終了を送るので、finalizeは不要です。"
+      "note": "~/.qwen/settings.jsonに、ライフサイクルイベント11種とStreamable HTTPのエントリを書きます。Qwenは本物のセッション終了を送るので、finalizeは不要です。"
     },
     "qoder": {
       "note": "Qoder CLI と IDE: 8 種類のライフサイクル hook と、設定ファイル内のセッション ID 不要の MCP ブリッジに対応します。インストール後は Qoder を再起動してください。管理ランチャーとトランスクリプトの取り込みには対応していません。"
+    },
+    "mcode": {
+      "note": "ローカルプラグイン経由のフックイベント9種とHTTPのMCPエントリを、どちらも~/.minimaxの下に書きます。mcodeはセッションがアーカイブされるか30分アイドルになったときだけ終了するので、終わったセッションはfinalize-sessionで閉じてください。"
+    },
+    "junie": {
+      "note": "$JUNIE_HOMEの下に、フックイベント7種とMCPエントリを書きます。Junieはセッション開始時の出力を無視するので、TUIでは引き継ぎが最初のプロンプトと一緒に届きます。ヘッドレス実行ではMCPで取得します。"
     }
   },
   "llmProviders": [
@@ -170,6 +180,7 @@
     "Cursor（Cursorのサブスクリプション。エージェントCLI経由）",
     "Google Gemini",
     "Google Vertex AI（同じGeminiモデル。料金はGoogle Cloudプロジェクトに請求されます）",
+    "Amazon Bedrock（Converse API。料金はAWSアカウントに請求されます）",
     "OpenCode GoとZen",
     "Ollama",
     "LM Studio",

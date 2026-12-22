@@ -137,7 +137,7 @@
       },
       {
         "path": "Reranking de busca",
-        "sent": "Cada consulta elegível feita, mais até 30 títulos e trechos de página com tamanho limitado ao usar llm ou decisions-choice (que também envia os IDs das versões candidatas para a OpenAI). Definir reranker = local mantém consultas e trechos na máquina. As consultas não passam por redação, porque isso poderia mudar o sentido delas."
+        "sent": "Cada consulta elegível feita, mais até 30 títulos e trechos de página com tamanho limitado ao usar llm, decisions-choice, gemini-decisions ou rerank-api. O decisions-choice envia esses dados para a OpenAI com os IDs das versões candidatas, o gemini-decisions para o Google e o rerank-api para a URL /rerank que você configurar. Definir reranker = local mantém consultas e trechos na máquina. As consultas não passam por redação, porque isso poderia mudar o sentido delas."
       },
       {
         "path": "Consolidação e lint por LLM",

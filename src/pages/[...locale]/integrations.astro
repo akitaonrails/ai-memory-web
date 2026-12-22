@@ -27,6 +27,7 @@ const transcript = raw<TranscriptLine[]>('yolo.terminal.lines').map((l) => ({ ..
 const launcher: Record<string, string> = {
   'claude-code': 'claude', codex: 'codex', 'gemini-cli': 'gemini', opencode: 'opencode', grok: 'grok',
   'kimi-code': 'kimi', 'kiro-cli': 'kiro', 'command-code': 'command-code', 'antigravity-cli': 'antigravity', crush: 'crush', 'copilot-cli': 'copilot',
+  'qwen-code': 'qwen', junie: 'junie',
 };
 
 // Commands never change with the language. Only the comments do.

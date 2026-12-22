@@ -62,7 +62,7 @@
       "title": "From source",
       "note": "Needs the Rust toolchain pinned in rust-toolchain.toml."
     },
-    "clients": "Client machines that only send hooks to a remote server do not need the full binary. The release also ships <code>ai-memory-install-hooks</code> and wrapper scripts for Docker on Linux, macOS and Windows. They are listed on the <a class=\"underline font-semibold text-text\" href=\"{href}\">release page</a>."
+    "clients": "Client machines that only send hooks to a remote server do not need the full binary. The <a class=\"underline font-semibold text-text\" href=\"{href}\">release page</a> also has <code>ai-memory-install-hooks</code>, wrapper scripts for Docker on Linux, macOS and Windows, prebuilt <code>ai-memory-importer</code> archives for Linux and macOS, and an experimental Android build for Termux."
   },
   "changelog": {
     "title": "What changed",
@@ -85,20 +85,28 @@
     "upgrading": "Upgrading to 3.0",
     "highlights": [
       {
-        "title": "Bug-fix release: CJK and proximity search",
-        "text": "3.7.5 is a bug-fix and hardening release on the 3.7 line. Unspaced Chinese, Japanese and Korean queries of three or more characters now score overlapping bigrams alongside exact phrases across pages, observations and web search, and FTS5 <code>NEAR(...)</code> proximity queries run intact instead of matching single terms."
+        "title": "Junie CLI and MiniMax Code",
+        "text": "JetBrains Junie CLI and MiniMax Code are supported agents, with capture and the memory tools. <code>ai-memory run junie</code> and <code>ai-memory run qwen</code> launch Junie and Qwen Code as managed workstreams. The Hermes installers write their entries with <code>--apply</code>, and a first-party plugin serves a Hermes running in a container."
       },
       {
-        "title": "Hook, credential and spool hardening",
-        "text": "POSIX shell hooks stage <code>AI_MEMORY_AUTH_TOKEN</code> in an owner-only header file instead of passing it in <code>curl</code> arguments, script hook spools enforce the 10,000-entry cap when the server is unreachable, the sanitizer redacts <code>=&gt;</code> hash credentials (Ruby, Elixir, PHP, Perl) alongside camelCase and kebab-case OAuth secrets, and local embedding downloads enforce a per-file size ceiling before checksum verification."
+        "title": "Inbox mail with an address and a deadline",
+        "text": "A message can go to one session, to a machine label such as <code>laptop</code>, or to every session of the project at once. It can expire and say whether it asks for action. The server can raise an inbox to 4,096 messages, and <code>ai-memory message purge</code> clears finished mail."
       },
       {
-        "title": "Paged transcript imports and Antigravity resume",
-        "text": "Managed-run and hook-attached transcript imports now stream large native histories in bounded pages across all 13 supported stores without hitting payload or memory limits. <code>ai-memory run agy --continue</code> resolves the checkout’s newest top-level conversation across symlinked paths, skips subagent databases and finalizes the resumed session on exit."
+        "title": "Search shared projects from a repository",
+        "text": "List shared projects under <code>[recall] extra_scopes</code> in <code>.ai-memory.toml</code> and searches from that repository cover them too, ranked with its own pages. A project the caller cannot read is skipped."
       },
       {
-        "title": "Earlier 3.7 patches: 12-tool core profile and link repair",
-        "text": "Across 3.7.1 through 3.7.5, the compact <code>core</code> MCP profile grew to 12 tools so cross-project inbox commands work when a session receives a mail notice, Claude Code <code>Interrupt</code> events record turn ends, wikilinks re-resolve automatically after project or workspace moves and merges, and renaming the <code>default</code> workspace is refused so unscoped checkouts and profiles stay together."
+        "title": "Amazon Bedrock and more rerankers",
+        "text": "Amazon Bedrock joins the LLM providers, billed to an AWS account. Search can rerank through any Cohere-style <code>/rerank</code> endpoint (Cohere, Jina, vLLM, OpenRouter) or Google's Gemini Decisions API. A reserve API key takes over embedding when the first one runs out of credit."
+      },
+      {
+        "title": "Mermaid diagrams and Spanish in the web UI",
+        "text": "Wiki pages draw Mermaid diagrams on the server, with no JavaScript. Each page has Copy markdown and Download .md. The web UI and the CLI now come in Argentine Spanish, which every Spanish locale gets."
+      },
+      {
+        "title": "Android and importer builds",
+        "text": "Releases now include an experimental Android arm64 build for Termux, installed by hand, and prebuilt <code>ai-memory-importer</code> archives for Linux and macOS, so an import timer needs no Rust toolchain."
       }
     ]
   },

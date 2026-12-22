@@ -67,7 +67,7 @@
     },
     "messaging": {
       "title": "Agents can message each other across projects",
-      "text": "The agent in the frontend repository needs an endpoint from the API repository. It sends a self-contained request to that project’s inbox, and the next session there pops it. A message is claimed once, the recipient project must already exist, and an inbox holds at most 256 pending messages. <a class=\"link\" href=\"{href}\">How messaging works</a>."
+      "text": "The agent in the frontend repository needs an endpoint from the API repository. It sends a self-contained request to that project’s inbox, and the next session there pops it. A message is claimed once, the recipient project must already exist, and an inbox holds 256 pending messages unless the server raises the limit. <a class=\"link\" href=\"{href}\">How messaging works</a>."
     }
   },
   "included": {
@@ -121,7 +121,7 @@
     },
     {
       "q": "Can I restrict a project or a page to some users?",
-        "a": "You can restrict a whole project for database-user accounts. Root, its creator and users with a project or workspace grant retain access; write grants include read access. Individual pages within a project have no separate permissions. Trusted-proxy deployments must enforce access at the proxy."
+      "a": "You can restrict a whole project for database-user accounts. Root, its creator and users with a project or workspace grant retain access; write grants include read access. Individual pages within a project have no separate permissions. Trusted-proxy deployments must enforce access at the proxy."
     },
     {
       "q": "How many developers can one server handle?",

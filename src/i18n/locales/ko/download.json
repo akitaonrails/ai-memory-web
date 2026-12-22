@@ -62,7 +62,7 @@
       "title": "소스에서 빌드",
       "note": "rust-toolchain.toml에 고정된 Rust 툴체인이 필요합니다."
     },
-    "clients": "원격 서버로 훅만 보내는 클라이언트 컴퓨터에는 전체 바이너리가 필요 없습니다. 릴리스에는 <code>ai-memory-install-hooks</code>와 Linux, macOS, Windows용 Docker 래퍼 스크립트도 들어 있습니다. 목록은 <a class=\"underline font-semibold text-text\" href=\"{href}\">릴리스 페이지</a>에 있습니다."
+    "clients": "원격 서버로 훅만 보내는 클라이언트 컴퓨터에는 전체 바이너리가 필요 없습니다. <a class=\"underline font-semibold text-text\" href=\"{href}\">릴리스 페이지</a>에는 <code>ai-memory-install-hooks</code>, Linux, macOS, Windows용 Docker 래퍼 스크립트, Linux와 macOS용 사전 빌드 <code>ai-memory-importer</code> 아카이브, Termux용 실험적 Android 빌드도 있습니다."
   },
   "changelog": {
     "title": "변경 이력",
@@ -85,20 +85,28 @@
     "upgrading": "3.0으로 업그레이드하기",
     "highlights": [
       {
-        "title": "버그 수정 릴리스: CJK 및 근접 검색 개선",
-        "text": "3.7.5는 3.7 계열의 버그 수정 및 보안 강화 릴리스입니다. 띄어쓰기 없는 3자 이상의 중국어·일본어·한국어 쿼리가 페이지, 관찰 기록, 웹 검색에서 정확한 구문과 함께 겹치는 바이그램까지 점수화하며, FTS5 <code>NEAR(...)</code> 근접 쿼리도 개별 단어로 흩어지지 않고 온전히 실행됩니다."
+        "title": "Junie CLI와 MiniMax Code",
+        "text": "JetBrains Junie CLI와 MiniMax Code가 캡처와 메모리 도구를 갖춘 지원 에이전트가 됐습니다. <code>ai-memory run junie</code>와 <code>ai-memory run qwen</code>으로 Junie와 Qwen Code를 관리형 워크스트림으로 실행할 수 있습니다. Hermes 설치 명령은 <code>--apply</code>로 항목을 쓰고, 컨테이너에서 실행되는 Hermes에는 공식 플러그인이 있습니다."
       },
       {
-        "title": "훅, 자격 증명 및 스풀 보안 강화",
-        "text": "POSIX 셸 훅이 <code>AI_MEMORY_AUTH_TOKEN</code>을 <code>curl</code> 인자로 넘기지 않고 소유자 전용 헤더 파일로 전달하며, 스크립트 훅 스풀은 서버 연결이 안 될 때 10,000개 상한을 지킵니다. 새니타이저는 camelCase와 kebab-case OAuth 시크릿에 더해 <code>=&gt;</code> 구분자 자격 증명(Ruby, Elixir, PHP, Perl)도 마스킹하며, 로컬 임베딩 다운로드에는 체크섬 검증 전 파일별 크기 상한이 적용됩니다."
+        "title": "수신자와 기한을 정하는 인박스",
+        "text": "메시지를 세션 하나, <code>laptop</code> 같은 머신 레이블, 또는 프로젝트의 모든 세션에 한 번에 보낼 수 있습니다. 만료 시각을 정하고, 조치를 요청하는 메시지인지 표시할 수도 있습니다. 서버에서 인박스를 4,096개까지 늘릴 수 있고, <code>ai-memory message purge</code>로 끝난 메일을 정리합니다."
       },
       {
-        "title": "페이지 단위 트랜스크립트 가져오기와 Antigravity 재개 개선",
-        "text": "관리형 실행과 훅 연결 트랜스크립트 가져오기가 지원하는 13개 저장소 모두에서 대용량 네이티브 기록을 제한된 페이지 단위로 스트리밍해 메모리나 페이로드 한도에 걸리지 않습니다. <code>ai-memory run agy --continue</code>는 심볼릭 링크 경로에서도 체크아웃의 최신 최상위 대화를 찾아내고 서브에이전트 DB를 건너뛰며 종료 시 재개된 세션을 마무리합니다."
+        "title": "저장소에서 공유 프로젝트 검색",
+        "text": "<code>.ai-memory.toml</code>의 <code>[recall] extra_scopes</code>에 공유 프로젝트를 적으면 그 저장소에서 하는 검색이 해당 프로젝트까지 포함하고, 자기 페이지와 같은 기준으로 순위를 매깁니다. 호출자가 읽을 수 없는 프로젝트는 건너뜁니다."
       },
       {
-        "title": "이전 3.7 패치: 12개 도구의 core 프로필과 링크 재해석",
-        "text": "3.7.1부터 3.7.5 사이에 간결한 <code>core</code> MCP 프로필이 12개 도구로 늘어나 수신 알림이 떴을 때 프로젝트 간 인박스 명령이 바로 동작하고, Claude Code의 <code>Interrupt</code> 이벤트가 턴 종료를 기록하며, 프로젝트나 워크스페이스를 이동·병합한 뒤 위키링크가 자동으로 다시 연결되고, 마커 없는 체크아웃과 프로필이 갈라지지 않도록 <code>default</code> 워크스페이스 이름 변경을 거부합니다."
+        "title": "Amazon Bedrock과 리랭커 추가",
+        "text": "LLM 프로바이더에 Amazon Bedrock이 추가됐고, AWS 계정으로 과금됩니다. 검색은 Cohere 형식의 <code>/rerank</code> 엔드포인트(Cohere, Jina, vLLM, OpenRouter)나 Google의 Gemini Decisions API로도 리랭킹할 수 있습니다. 첫 API 키의 크레딧이 떨어지면 예비 키가 임베딩을 이어받습니다."
+      },
+      {
+        "title": "웹 UI의 Mermaid 다이어그램과 스페인어",
+        "text": "위키 페이지의 Mermaid 다이어그램을 JavaScript 없이 서버가 그립니다. 페이지마다 Copy markdown과 Download .md가 있습니다. 웹 UI와 CLI가 아르헨티나 스페인어를 지원하며, 스페인어 로캘은 모두 이 언어로 표시됩니다."
+      },
+      {
+        "title": "Android 빌드와 임포터 빌드",
+        "text": "릴리스에 직접 설치하는 Termux용 실험적 Android arm64 빌드와, Linux와 macOS용 사전 빌드 <code>ai-memory-importer</code> 아카이브가 추가됐습니다. 가져오기 타이머에 Rust 툴체인이 필요 없습니다."
       }
     ]
   },

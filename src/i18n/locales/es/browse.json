@@ -23,7 +23,7 @@
   },
   "page": {
     "title": "Una página y lo que apunta a ella",
-    "lede": "Una página muestra índice, vínculos entrantes y citas junto con evidencia de la versión, contradicciones declaradas y contexto de caducidad. El historial conserva versiones anteriores.",
+    "lede": "Una página muestra índice, vínculos entrantes y citas junto con evidencia de la versión, contradicciones declaradas y contexto de caducidad. El servidor dibuja los diagramas Mermaid en su sitio, y Copy markdown o Download .md pasan el código fuente a alguien sin acceso. El historial conserva versiones anteriores.",
     "shotAlt": "Captura de una página de conocimiento en 3.5.0 con panel de evidencias, secciones en Markdown y una barra lateral de citas y backlinks.",
     "shotCaption": "La evidencia y las contradicciones corresponden a la versión mostrada; el navegador no verifica por sí mismo si una fuente es cierta."
   },
@@ -105,7 +105,7 @@
     },
     {
       "q": "¿La interfaz puede estar en otro idioma?",
-      "a": "Inglés y portugués de Brasil. El navegador negocia Accept-Language y tiene un selector que guarda una cookie, así que dos personas en el mismo servidor pueden leerla en idiomas distintos. La CLI sigue --language, AI_MEMORY_LANGUAGE o language en config.toml y se queda en inglés por defecto. Las páginas almacenadas, el JSON y los logs no se traducen."
+      "a": "Inglés, portugués de Brasil y español de Argentina, que reciben todas las configuraciones regionales en español. El navegador negocia Accept-Language y tiene un selector que guarda una cookie, así que dos personas en el mismo servidor pueden leerla en idiomas distintos. La CLI sigue --language, AI_MEMORY_LANGUAGE o language en config.toml y se queda en inglés por defecto. Las páginas almacenadas, el JSON y los logs no se traducen."
     }
   ],
   "next": [

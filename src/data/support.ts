@@ -17,6 +17,7 @@ export const platforms: Row[] = [
   { name: 'macOS', status: 'Supported' },
   { name: 'Windows via WSL2', status: 'Supported' },
   { name: 'Native Windows', status: 'Experimental' },
+  { name: 'Android (Termux)', status: 'Experimental' },
   { name: 'NixOS', status: 'Supported' },
 ];
 
@@ -54,8 +55,10 @@ export const harnesses: Row[] = [
   { name: 'Zed', id: 'zed', status: 'MCP-only' },
   { name: 'Swival CLI', id: 'swival', status: 'MCP-only' },
   { name: 'Meta Muse Code', id: 'muse', status: 'Supported' },
-  { name: 'Qwen Code', id: 'qwen-code', status: 'Supported' },
+  { name: 'Qwen Code', id: 'qwen-code', status: 'Supported', run: true },
   { name: 'Qoder', id: 'qoder', status: 'Supported' },
-  { name: 'Hermes Agent', id: 'hermes', status: 'Supported', print: true },
+  { name: 'MiniMax Code', id: 'mcode', status: 'Supported' },
+  { name: 'Junie CLI', id: 'junie', status: 'Supported', run: true },
+  { name: 'Hermes Agent', id: 'hermes', status: 'Supported' },
 ];
 

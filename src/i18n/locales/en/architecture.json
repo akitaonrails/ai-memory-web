@@ -123,7 +123,7 @@
       "points": [
         "Reciprocal Rank Fusion with k=60 merges the streams by rank, so no stream needs score calibration.",
         "A bounded authority multiplier then nudges close contests toward maintained rules, decisions, procedures and gotchas, and demotes pages backed only by tool output (0.85 by default) so operator and model notes outrank them. Episodic and historical pages stay searchable, and nothing is excluded outright.",
-        "Optional reranking over up to 30 titles and snippets: in-process on CPU with hs-rerank-1 (no API key or data egress), one LLM call, or an OpenAI Decisions Choice request. Any failure keeps the local order.",
+        "Optional reranking over up to 30 titles and snippets: in-process on CPU with hs-rerank-1 (no API key or data egress), one LLM call, OpenAI Decisions Choice, Google Gemini Decisions, or any Cohere-style /rerank endpoint such as Cohere, Jina or vLLM. Any failure keeps the local order.",
         "If compiled pages miss entirely, a bounded search over raw observations returns raw_hits.",
         "Filters apply before ranking: <code>kind</code>, <code>tag</code>, <code>tier</code> and a path prefix narrow every stream, so a rare page cannot be crowded out by a common one.",
         "A per-call <code>min_relevance</code> floor drops hits below a calibrated score before the count limit, and a project can set that floor and its own default result count in its marker file. The floor needs a reranker, and an unscored query returns its hits unfiltered with a note.",

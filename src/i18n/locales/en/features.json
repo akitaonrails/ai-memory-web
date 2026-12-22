@@ -26,8 +26,8 @@
     },
     "points": [
       {
-        "title": "Addressed to a project or agent",
-        "text": "A message targets a workspace and project, optionally one registered harness. Only that harness can claim directed mail. The browser can queue and edit a pending message with access to both projects."
+        "title": "Addressed as narrowly as needed",
+        "text": "A message targets a workspace and project. It can be narrowed to one registered harness, one session or a machine label such as <code>laptop</code>, or broadcast so each session there reads it once. The browser can queue and edit a pending message with access to both projects."
       },
       {
         "title": "Nothing enters context by itself",
@@ -35,11 +35,11 @@
       },
       {
         "title": "Fails closed",
-        "text": "The recipient project must exist, so a typo is rejected instead of landing in an inbox nobody reads. Each inbox holds at most 256 pending messages."
+        "text": "The recipient project must exist, so a typo is rejected instead of landing in an inbox nobody reads. An inbox holds 256 pending messages by default, and the server can raise that to 4,096."
       },
       {
-        "title": "Retractable, audited",
-        "text": "The sender can cancel a message until it is claimed. Secrets are scrubbed on send, the body is size-capped, and on a shared server every message records who sent it."
+        "title": "Retractable, expiring, audited",
+        "text": "The sender can cancel a message until it is claimed, or give it an expiry so a status note that went stale is never delivered. Secrets are scrubbed on send, the body is size-capped, and on a shared server every message records who sent it."
       }
     ],
     "cliTitle": "from the terminal",
@@ -77,8 +77,8 @@
         "text": "Register each server with <code>ai-memory server add</code> and name it in the marker with <code>server = \"team-b\"</code>. Hooks from that tree go there and nowhere else, and a name that does not resolve sends nothing."
       },
       {
-        "title": "Pin an identity",
-        "text": "<code>identity = \"acme/platform\"</code> files a checkout under that key wherever it lives, even with no remote."
+        "title": "Read a shared project",
+        "text": "<code>[recall] extra_scopes = \"default/org-context\"</code> makes searches from this tree also cover that project, ranked with your own pages. A project the caller cannot read is skipped without an error."
       }
     ],
     "codeTitle": ".ai-memory.toml in ~/work/client-a/",
@@ -172,7 +172,7 @@
       },
       {
         "title": "A warning before the guard rails come off",
-        "text": "<code>ai-memory run --yolo</code> says what it is about to disarm and, on Linux and macOS with ai-jail usable, offers to re-run the session inside the sandbox with a checklist of what the jail may see. <code>--jail</code> goes straight in with sensible defaults.",
+        "text": "<code>ai-memory run --yolo</code> says what it is about to disarm and, on Linux and macOS with ai-jail usable, offers to re-run the session inside the sandbox with a checklist of what the jail may see. <code>--jail</code> goes straight in with sensible defaults, and <code>--jail=protect-git-metadata</code> also keeps the agent from writing <code>.git/hooks</code> and <code>.git/config</code>.",
         "link": "ai-jail on GitHub"
       },
       {
@@ -204,7 +204,7 @@
     },
     {
       "q": "What happens if two sessions check the same inbox?",
-      "a": "The first pop claims the message and the second gets nothing. A message is claimed exactly once, the same rule handoffs follow."
+      "a": "The first pop claims the message and the second gets nothing. A message is claimed exactly once, the same rule handoffs follow. A broadcast is the exception: each session of the project pops it once."
     },
     {
       "q": "Do I have to configure workspaces?",

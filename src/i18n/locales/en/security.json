@@ -137,7 +137,7 @@
       },
       {
         "path": "Search reranking",
-        "sent": "Each eligible live query plus up to 30 bounded page titles and snippets when using llm or decisions-choice (which also sends candidate page-version IDs to OpenAI). Setting reranker = local keeps queries and snippets on host. Queries are not redacted, because redaction could change their meaning."
+        "sent": "Each eligible live query plus up to 30 bounded page titles and snippets when using llm, decisions-choice, gemini-decisions or rerank-api. decisions-choice sends them to OpenAI with the candidate page-version IDs, gemini-decisions to Google, and rerank-api to the /rerank URL you configure. Setting reranker = local keeps queries and snippets on host. Queries are not redacted, because redaction could change their meaning."
       },
       {
         "path": "LLM consolidation and lint",

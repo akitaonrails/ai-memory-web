@@ -26,8 +26,8 @@
     },
     "points": [
       {
-        "title": "Para um projeto ou agente",
-        "text": "Uma mensagem é endereçada a um espaço de trabalho e projeto, opcionalmente a um agente registrado. Só ele pode coletar uma mensagem direcionada. No navegador, é possível enfileirar e editar mensagens pendentes com acesso aos dois projetos."
+        "title": "Endereço tão preciso quanto precisar",
+        "text": "Uma mensagem é endereçada a um espaço de trabalho e projeto. Dá para restringir a um agente registrado, a uma sessão ou a um rótulo de máquina como <code>laptop</code>, ou fazer broadcast para que cada sessão de lá leia uma vez. No navegador, é possível enfileirar e editar mensagens pendentes com acesso aos dois projetos."
       },
       {
         "title": "Nada entra no contexto sozinho",
@@ -35,11 +35,11 @@
       },
       {
         "title": "Falha fechado",
-        "text": "O projeto de destino precisa existir, então um erro de digitação é rejeitado em vez de cair numa inbox que ninguém lê. Cada inbox guarda no máximo 256 mensagens pendentes."
+        "text": "O projeto de destino precisa existir, então um erro de digitação é rejeitado em vez de cair numa inbox que ninguém lê. Por padrão, cada inbox guarda 256 mensagens pendentes, e o servidor pode subir esse limite para 4.096."
       },
       {
-        "title": "Cancelável, auditada",
-        "text": "Quem mandou pode cancelar a mensagem até ela ser assumida. Segredos são removidos no envio, o corpo tem limite de tamanho, e em um servidor compartilhado toda mensagem registra quem mandou."
+        "title": "Cancelável, com validade, auditada",
+        "text": "Quem mandou pode cancelar a mensagem até ela ser assumida, ou dar uma data de validade para que um aviso de status que ficou velho nunca seja entregue. Segredos são removidos no envio, o corpo tem limite de tamanho, e em um servidor compartilhado toda mensagem registra quem mandou."
       }
     ],
     "cliTitle": "pelo terminal",
@@ -77,8 +77,8 @@
         "text": "Registre cada servidor com <code>ai-memory server add</code> e nomeie ele no marcador com <code>server = \"team-b\"</code>. Hooks dessa árvore vão para lá e para lugar nenhum mais, e um nome que não resolve não manda nada."
       },
       {
-        "title": "Fixe uma identidade",
-        "text": "<code>identity = \"acme/platform\"</code> arquiva um checkout sob essa chave onde quer que ele esteja, mesmo sem remote."
+        "title": "Leia um projeto compartilhado",
+        "text": "<code>[recall] extra_scopes = \"default/org-context\"</code> faz as buscas a partir dessa árvore cobrirem também aquele projeto, com o mesmo ranking das suas páginas. Um projeto que quem chama não pode ler é ignorado sem erro."
       }
     ],
     "codeTitle": ".ai-memory.toml em ~/work/client-a/",
@@ -172,7 +172,7 @@
       },
       {
         "title": "Um aviso antes de tirar as travas de segurança",
-        "text": "<code>ai-memory run --yolo</code> avisa o que está prestes a desativar e, no Linux e no macOS com o ai-jail disponível, oferece para rodar a sessão de novo dentro do sandbox, com um checklist do que o jail pode ver. <code>--jail</code> entra direto, com valores padrão sensatos.",
+        "text": "<code>ai-memory run --yolo</code> avisa o que está prestes a desativar e, no Linux e no macOS com o ai-jail disponível, oferece para rodar a sessão de novo dentro do sandbox, com um checklist do que o jail pode ver. <code>--jail</code> entra direto, com valores padrão sensatos, e <code>--jail=protect-git-metadata</code> também impede o agente de escrever em <code>.git/hooks</code> e <code>.git/config</code>.",
         "link": "ai-jail no GitHub"
       },
       {
@@ -204,7 +204,7 @@
     },
     {
       "q": "O que acontece se duas sessões conferem a mesma inbox?",
-      "a": "O primeiro pop assume a mensagem e o segundo não recebe nada. Uma mensagem é assumida exatamente uma vez, a mesma regra que os handoffs seguem."
+      "a": "O primeiro pop assume a mensagem e o segundo não recebe nada. Uma mensagem é assumida exatamente uma vez, a mesma regra que os handoffs seguem. A exceção é o broadcast: cada sessão do projeto faz pop dele uma vez."
     },
     {
       "q": "Preciso configurar workspaces?",

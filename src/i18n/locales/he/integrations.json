@@ -122,7 +122,8 @@
       "macos": "tarball של הגרסה עם launchd agent, Docker, או אפליקציית שורת התפריטים שנבנית מקוד המקור",
       "windows-via-wsl2": "הקובץ הבינארי של Linux, בתוך WSL2",
       "native-windows": "zip של הגרסה, wrapper ל-Docker Desktop, או build מקוד המקור",
-      "nixos": "חבילת flake, או מודול NixOS כשירות מערכת"
+      "nixos": "חבילת flake, או מודול NixOS כשירות מערכת",
+      "android-termux": "קובץ ה-tarball ‏android-aarch64 של הגרסה, נפרס ידנית"
     },
     "download": "הורדת הגרסה האחרונה",
     "windowsGuide": "למדריך ל-Windows"
@@ -149,7 +150,7 @@
     "contribute": "רוצים תמיכה מלאה בו? <a href=\"{guide}\">מדריך התרומה ל-harness מנוהל</a> מתאר מה מתאם צריך להוכיח, ו<a href=\"{contribute}\">דף התרומה לפרויקט</a> אומר לאן מגיעים issues ו-pull requests.",
     "codeTitle": "MCP endpoint",
     "codeComment": "השרת המקומי של ברירת המחדל",
-    "documented": "עבור Warp, Cline, Kilo Code, Goose, Qwen Code ו-OpenHuman יש במדריך ההתקנה מתכון כתוב שנגזר מהתיעוד של כל לקוח. אף אחד מהם עוד לא הורץ מקצה לקצה."
+    "documented": "עבור Warp, Kilo Code, Goose ו-OpenHuman יש במדריך ההתקנה מתכון כתוב שנגזר מהתיעוד של כל לקוח. אף אחד מהם עוד לא הורץ מקצה לקצה."
   },
   "faq": [
     {

@@ -62,7 +62,7 @@
       "title": "A partir do código-fonte",
       "note": "Precisa do toolchain de Rust fixado em rust-toolchain.toml."
     },
-    "clients": "Máquinas cliente que só enviam hooks para um servidor remoto não precisam do binário completo. A release também traz o <code>ai-memory-install-hooks</code> e scripts wrapper para Docker no Linux, macOS e Windows. Eles estão listados na <a class=\"underline font-semibold text-text\" href=\"{href}\">página da release</a>."
+    "clients": "Máquinas cliente que só enviam hooks para um servidor remoto não precisam do binário completo. A <a class=\"underline font-semibold text-text\" href=\"{href}\">página da release</a> também traz o <code>ai-memory-install-hooks</code>, scripts wrapper para Docker no Linux, macOS e Windows, arquivos prontos do <code>ai-memory-importer</code> para Linux e macOS e um build experimental de Android para o Termux."
   },
   "changelog": {
     "title": "O que mudou",
@@ -85,20 +85,28 @@
     "upgrading": "Atualizando para a 3.0",
     "highlights": [
       {
-        "title": "Release de correções: busca CJK e por proximidade",
-        "text": "A 3.7.5 é uma release de correções e reforço de segurança na linha 3.7. Consultas em chinês, japonês e coreano sem espaços com três ou mais caracteres agora pontuam bigramas sobrepostos ao lado de frases exatas em páginas, observações e na busca web, e buscas por proximidade com <code>NEAR(...)</code> do FTS5 rodam intactas em vez de bater em termos isolados."
+        "title": "Junie CLI e MiniMax Code",
+        "text": "JetBrains Junie CLI e MiniMax Code agora são agentes suportados, com captura e as ferramentas de memória. <code>ai-memory run junie</code> e <code>ai-memory run qwen</code> abrem o Junie e o Qwen Code como workstreams gerenciados. Os instaladores do Hermes gravam as entradas com <code>--apply</code>, e um plugin oficial atende um Hermes rodando em contêiner."
       },
       {
-        "title": "Reforço em hooks, credenciais e spool",
-        "text": "Os hooks POSIX em shell gravam <code>AI_MEMORY_AUTH_TOKEN</code> em um arquivo de cabeçalho restrito ao dono em vez de passá-lo nos argumentos do <code>curl</code>, os spools dos scripts de hook respeitam o teto de 10.000 entradas quando o servidor está inacessível, o sanitizador mascara credenciais com separador <code>=&gt;</code> (Ruby, Elixir, PHP, Perl) além de segredos OAuth em camelCase e kebab-case, e os downloads de embeddings locais aplicam um limite de tamanho por arquivo antes de conferir o checksum."
+        "title": "Mensagens com endereço e prazo",
+        "text": "Uma mensagem pode ir para uma sessão, para um rótulo de máquina como <code>laptop</code> ou para todas as sessões do projeto de uma vez. Ela pode expirar e dizer se pede uma ação. O servidor pode subir uma inbox para 4.096 mensagens, e <code>ai-memory message purge</code> limpa as mensagens já encerradas."
       },
       {
-        "title": "Importação paginada de transcrições e retomada no Antigravity",
-        "text": "As importações de transcrições em execuções gerenciadas e anexadas via hooks agora transmitem históricos nativos grandes em páginas limitadas nos 13 formatos suportados, sem estourar limites de payload ou memória. <code>ai-memory run agy --continue</code> resolve a conversa principal mais recente do checkout mesmo em caminhos com symlinks, ignora bancos de subagentes e finaliza a sessão retomada ao sair."
+        "title": "Busca em projetos compartilhados",
+        "text": "Liste projetos compartilhados em <code>[recall] extra_scopes</code> no <code>.ai-memory.toml</code> e as buscas desse repositório passam a cobri-los, no mesmo ranking das páginas dele. Um projeto que quem chama não pode ler é ignorado."
       },
       {
-        "title": "Patches anteriores da 3.7: perfil core com 12 ferramentas e reparo de links",
-        "text": "Entre a 3.7.1 e a 3.7.5, o perfil MCP enxuto <code>core</code> passou a expor 12 ferramentas para que os comandos de inbox entre projetos funcionem quando a sessão recebe aviso de mensagem, eventos <code>Interrupt</code> do Claude Code registram fins de turno, wikilinks são re-resolvidos automaticamente após mover ou mesclar projetos e workspaces, e renomear o workspace <code>default</code> passou a ser recusado para não separar checkouts sem marcador e perfis."
+        "title": "Amazon Bedrock e mais rerankers",
+        "text": "O Amazon Bedrock entra na lista de provedores de LLM, cobrado em uma conta AWS. A busca pode fazer reranking por qualquer endpoint <code>/rerank</code> no estilo Cohere (Cohere, Jina, vLLM, OpenRouter) ou pela API Gemini Decisions do Google. Uma chave de API reserva assume os embeddings quando a primeira fica sem crédito."
+      },
+      {
+        "title": "Diagramas Mermaid e espanhol na interface web",
+        "text": "As páginas da wiki desenham diagramas Mermaid no servidor, sem JavaScript. Cada página tem Copy markdown e Download .md. A interface web e a CLI agora existem em espanhol argentino, que vale para qualquer locale em espanhol."
+      },
+      {
+        "title": "Builds para Android e do importador",
+        "text": "As releases agora trazem um build experimental de Android arm64 para o Termux, instalado à mão, e arquivos prontos do <code>ai-memory-importer</code> para Linux e macOS, então um timer de importação não precisa do toolchain do Rust."
       }
     ]
   },

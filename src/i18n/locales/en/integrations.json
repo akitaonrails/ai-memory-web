@@ -122,7 +122,8 @@
       "macos": "Release tarball with a launchd agent, Docker, or the menu bar app built from source",
       "windows-via-wsl2": "The Linux binary, inside WSL2",
       "native-windows": "Release zip, Docker Desktop wrapper, or a source build",
-      "nixos": "Flake package, or the NixOS module as a system service"
+      "nixos": "Flake package, or the NixOS module as a system service",
+      "android-termux": "The android-aarch64 release tarball, unpacked by hand"
     },
     "download": "Download the latest release",
     "windowsGuide": "Read the Windows guide"
@@ -149,7 +150,7 @@
     "contribute": "Want full support for it? <a href=\"{guide}\">The managed-harness contribution guide</a> describes what an adapter has to prove, and <a href=\"{contribute}\">the contribute page</a> says where issues and pull requests go.",
     "codeTitle": "MCP endpoint",
     "codeComment": "the default local server",
-    "documented": "For Warp, Cline, Kilo Code, Goose, Qwen Code and OpenHuman the install guide has a written recipe that follows each client’s own documentation; none has been run end to end yet."
+    "documented": "For Warp, Kilo Code, Goose and OpenHuman the install guide has a written recipe that follows each client’s own documentation; none has been run end to end yet."
   },
   "faq": [
     {

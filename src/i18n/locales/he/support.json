@@ -49,6 +49,10 @@
     "nixos": {
       "name": "NixOS",
       "note": "חבילת flake ומודול NixOS עם יחידת systemd מוקשחת. סודות דרך agenix, sops-nix או קובץ משתני סביבה."
+    },
+    "android-termux": {
+      "name": "Android (Termux)",
+      "note": "Android 11 ומעלה על arm64. ‏install.sh ו-ai-memory upgrade לא בוחרים ב-build הזה, ולכן גם השדרוגים ידניים. חיבורי HTTPS לא נבדקו."
     }
   },
   "harnesses": {
@@ -137,7 +141,7 @@
       "note": "שמונה אירועי hooks וגשר MCP שמודע לסשן, משולבים בקובץ ההגדרות של Muse עצמו."
     },
     "hermes": {
-      "note": "מדפיס בלוקים ל-~/.hermes/config.yaml: שישה אירועי מחזור חיים ורשומת MCP. כשהפלאגין הקהילתי מותקן, רק שני אירועי הכלים."
+      "note": "שישה אירועי מחזור חיים ורשומת MCP ב-~/.hermes/config.yaml, שנוספים עם גיבוי. כל סשן של ה-gateway מנותב לפרויקט משלו. פלאגין memory provider רשמי משרת Hermes שרץ בקונטיינר. כשהפלאגין הקהילתי מותקן, מחוברים רק שני אירועי הכלים."
     },
     "ibm-bob": {
       "note": "MCP ו-hooks נייטיב עבור Bob IDE ו-Shell. ללא launcher מנוהל או ייבוא תמלילים קודמים. אחרי התור האחרון הפעילו ai-memory finalize-session --agent ibm-bob; האירוע Stop מסיים תור בלבד."
@@ -155,10 +159,16 @@
       "note": "MCP בלבד. רשומת bridge של stdio ב-~/.agents/mcp.json, הקובץ ש-FreeBuff כבר מחפש."
     },
     "qwen-code": {
-      "note": "עשרה אירועי מחזור חיים ורשומת Streamable HTTP ב-~/.qwen/settings.json. Qwen שולח אירוע סיום סשן אמיתי, אז אין מה לסגור ידנית."
+      "note": "אחד עשר אירועי מחזור חיים ורשומת Streamable HTTP ב-~/.qwen/settings.json. Qwen שולח אירוע סיום סשן אמיתי, אז אין מה לסגור ידנית."
     },
     "qoder": {
       "note": "Qoder ל־CLI ול־IDE: שמונה אירועי hooks לאורך חיי הסשן וגשר MCP ללא מזהה סשן בקובץ ההגדרות שלו. יש להפעיל את Qoder מחדש לאחר ההתקנה; אין משגר מנוהל או ייבוא תמלילים."
+    },
+    "mcode": {
+      "note": "תשעה אירועי hooks דרך פלאגין מקומי ורשומת MCP מסוג HTTP, שניהם תחת ~/.minimax. mcode סוגר סשן רק כשהוא מועבר לארכיון או לא פעיל 30 דקות, ולכן סוגרים סשן שהסתיים עם finalize-session."
+    },
+    "junie": {
+      "note": "שבעה אירועי hooks ורשומת MCP תחת $JUNIE_HOME. ‏Junie מתעלם מהפלט של תחילת הסשן, ולכן ב-TUI ההעברה מגיעה עם הפרומפט הראשון; בהרצות headless מושכים אותה דרך MCP."
     }
   },
   "llmProviders": [
@@ -170,6 +180,7 @@
     "Cursor (מנוי Cursor, דרך ה-CLI של הסוכן שלו)",
     "Google Gemini",
     "Google Vertex AI (אותם מודלים של Gemini, בחיוב לפרויקט Google Cloud)",
+    "Amazon Bedrock (ה-API של Converse, בחיוב לחשבון AWS)",
     "OpenCode Go ו-Zen",
     "Ollama",
     "LM Studio",

@@ -67,7 +67,7 @@
     },
     "messaging": {
       "title": "Agentes podem trocar mensagens entre projetos",
-      "text": "O agente no repositório do frontend precisa de um endpoint do repositório da API. Ele manda um pedido autocontido para a inbox daquele projeto, e a próxima sessão de lá retira a mensagem. Uma mensagem é assumida uma vez só, o projeto de destino precisa já existir, e uma inbox guarda no máximo 256 mensagens pendentes. <a class=\"link\" href=\"{href}\">Como as mensagens funcionam</a>."
+      "text": "O agente no repositório do frontend precisa de um endpoint do repositório da API. Ele manda um pedido autocontido para a inbox daquele projeto, e a próxima sessão de lá retira a mensagem. Uma mensagem é assumida uma vez só, o projeto de destino precisa já existir, e uma inbox guarda 256 mensagens pendentes, a menos que o servidor aumente o limite. <a class=\"link\" href=\"{href}\">Como as mensagens funcionam</a>."
     }
   },
   "included": {

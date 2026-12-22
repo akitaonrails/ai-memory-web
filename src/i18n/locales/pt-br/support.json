@@ -49,6 +49,10 @@
     "nixos": {
       "name": "NixOS",
       "note": "Pacote flake e um módulo NixOS com uma unit do systemd reforçada. Segredos via agenix, sops-nix ou um arquivo de ambiente."
+    },
+    "android-termux": {
+      "name": "Android (Termux)",
+      "note": "Android 11 ou mais novo em arm64. O install.sh e o ai-memory upgrade não escolhem este build, então a atualização também é manual. Conexões HTTPS não foram testadas."
     }
   },
   "harnesses": {
@@ -137,7 +141,7 @@
       "note": "Oito eventos de hook e uma ponte MCP que acompanha a sessão, mescladas no arquivo de configurações do próprio Muse."
     },
     "hermes": {
-      "note": "Imprime blocos para o ~/.hermes/config.yaml: seis eventos de ciclo de vida e uma entrada MCP. Com o plugin da comunidade instalado, só os dois eventos de ferramenta."
+      "note": "Seis eventos de ciclo de vida e uma entrada MCP no ~/.hermes/config.yaml, adicionados com backup. Cada sessão do gateway vai para o próprio projeto. Um plugin oficial de memory provider atende um Hermes rodando em contêiner. Com o plugin da comunidade instalado, só os dois eventos de ferramenta são ligados."
     },
     "ibm-bob": {
       "note": "MCP e hooks nativos para Bob IDE e Shell. Sem launcher gerenciado nem importação de transcrições anteriores. Após o último turno, execute ai-memory finalize-session --agent ibm-bob; Stop encerra apenas um turno."
@@ -155,10 +159,16 @@
       "note": "Só MCP. Uma entrada de bridge stdio no ~/.agents/mcp.json, o arquivo que o FreeBuff já procura."
     },
     "qwen-code": {
-      "note": "Dez eventos de ciclo de vida e uma entrada Streamable HTTP no ~/.qwen/settings.json. O Qwen dispara um fim de sessão de verdade, então não há nada para finalizar."
+      "note": "Onze eventos de ciclo de vida e uma entrada Streamable HTTP no ~/.qwen/settings.json. O Qwen dispara um fim de sessão de verdade, então não há nada para finalizar."
     },
     "qoder": {
       "note": "Qoder CLI e IDE: oito eventos de hooks de ciclo de vida e uma ponte MCP sem sessão no arquivo de configurações. Reinicie o Qoder após a instalação; não há lançador gerenciado nem importação de transcrições."
+    },
+    "mcode": {
+      "note": "Nove eventos de hook por um plugin local e uma entrada MCP HTTP, ambos em ~/.minimax. O mcode só encerra uma sessão quando ela é arquivada ou fica 30 minutos parada, então feche uma sessão terminada com finalize-session."
+    },
+    "junie": {
+      "note": "Sete eventos de hook e uma entrada MCP em $JUNIE_HOME. O Junie ignora a saída do início de sessão, então no TUI o handoff chega com o primeiro prompt; execuções headless buscam o handoff pelo MCP."
     }
   },
   "llmProviders": [
@@ -170,6 +180,7 @@
     "Cursor (uma assinatura do Cursor, pelo agent CLI dele)",
     "Google Gemini",
     "Google Vertex AI (os mesmos modelos Gemini, cobrados em um projeto do Google Cloud)",
+    "Amazon Bedrock (a API Converse, cobrada em uma conta AWS)",
     "OpenCode Go e Zen",
     "Ollama",
     "LM Studio",

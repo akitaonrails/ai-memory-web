@@ -26,8 +26,8 @@
     },
     "points": [
       {
-        "title": "Para un proyecto o agente",
-        "text": "Un mensaje va a un espacio de trabajo y proyecto, y opcionalmente a un agente registrado. Solo ese agente puede recoger un mensaje dirigido. El navegador permite poner en cola y editar mensajes pendientes si tienes acceso a ambos proyectos."
+        "title": "Tan dirigido como haga falta",
+        "text": "Un mensaje va a un espacio de trabajo y proyecto. Puedes limitarlo a un agente registrado, a una sesión o a una etiqueta de máquina como <code>laptop</code>, o difundirlo para que cada sesión de ese proyecto lo lea una vez. El navegador permite poner en cola y editar mensajes pendientes si tienes acceso a ambos proyectos."
       },
       {
         "title": "Nada entra al contexto por sí solo",
@@ -35,11 +35,11 @@
       },
       {
         "title": "Falla cerrado",
-        "text": "El proyecto destinatario tiene que existir, así que una errata se rechaza en vez de caer en una bandeja que nadie lee. Cada bandeja admite como máximo 256 mensajes pendientes."
+        "text": "El proyecto destinatario tiene que existir, así que una errata se rechaza en vez de caer en una bandeja que nadie lee. Cada bandeja admite 256 mensajes pendientes por defecto, y el servidor puede subir el límite a 4.096."
       },
       {
-        "title": "Se puede retirar, queda auditado",
-        "text": "El remitente puede cancelar un mensaje hasta que alguien lo reclama. Los secretos se limpian al enviar, el cuerpo tiene un tamaño máximo y en un servidor compartido cada mensaje registra quién lo envió."
+        "title": "Se puede retirar, caduca, queda auditado",
+        "text": "El remitente puede cancelar un mensaje hasta que alguien lo reclama, o ponerle caducidad para que un aviso de estado que quedó viejo nunca se entregue. Los secretos se limpian al enviar, el cuerpo tiene un tamaño máximo y en un servidor compartido cada mensaje registra quién lo envió."
       }
     ],
     "cliTitle": "desde la terminal",
@@ -77,8 +77,8 @@
         "text": "Registra cada servidor con <code>ai-memory server add</code> y nómbralo en el marcador con <code>server = \"team-b\"</code>. Los hooks de ese árbol van ahí y a ningún otro sitio, y un nombre que no se resuelve no envía nada."
       },
       {
-        "title": "Fija una identidad",
-        "text": "<code>identity = \"acme/platform\"</code> archiva un checkout bajo esa clave donde sea que viva, incluso sin remoto."
+        "title": "Lee un proyecto compartido",
+        "text": "<code>[recall] extra_scopes = \"default/org-context\"</code> hace que las búsquedas desde este árbol también cubran ese proyecto, con el mismo ranking que tus páginas. Un proyecto que quien consulta no puede leer se omite sin error."
       }
     ],
     "codeTitle": ".ai-memory.toml en ~/work/client-a/",
@@ -172,7 +172,7 @@
       },
       {
         "title": "Un aviso antes de quitar los guardarraíles",
-        "text": "<code>ai-memory run --yolo</code> dice qué está a punto de desarmar y, en Linux y macOS con ai-jail disponible, ofrece volver a ejecutar la sesión dentro del sandbox con un checklist de lo que el jail puede ver. <code>--jail</code> entra directo con valores predeterminados razonables.",
+        "text": "<code>ai-memory run --yolo</code> dice qué está a punto de desarmar y, en Linux y macOS con ai-jail disponible, ofrece volver a ejecutar la sesión dentro del sandbox con un checklist de lo que el jail puede ver. <code>--jail</code> entra directo con valores predeterminados razonables, y <code>--jail=protect-git-metadata</code> además impide que el agente escriba en <code>.git/hooks</code> y <code>.git/config</code>.",
         "link": "ai-jail en GitHub"
       },
       {
@@ -204,7 +204,7 @@
     },
     {
       "q": "¿Qué pasa si dos sesiones revisan la misma bandeja?",
-      "a": "El primer pop reclama el mensaje y el segundo no recibe nada. Un mensaje se reclama exactamente una vez, la misma regla que siguen los traspasos."
+      "a": "El primer pop reclama el mensaje y el segundo no recibe nada. Un mensaje se reclama exactamente una vez, la misma regla que siguen los traspasos. La excepción es la difusión: cada sesión del proyecto lo saca una vez."
     },
     {
       "q": "¿Tengo que configurar workspaces?",

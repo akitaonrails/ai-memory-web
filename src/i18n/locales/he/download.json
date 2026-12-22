@@ -62,7 +62,7 @@
       "title": "מקוד מקור",
       "note": "דורש את ה-toolchain של Rust בגרסה שמקובעת ב-rust-toolchain.toml."
     },
-    "clients": "מחשבי לקוח שרק שולחים hooks לשרת מרוחק לא צריכים את הקובץ הבינארי המלא. הגרסה כוללת גם את <code>ai-memory-install-hooks</code> וסקריפטי wrapper ל-Docker ב-Linux, macOS ו-Windows. כולם מופיעים ב<a class=\"underline font-semibold text-text\" href=\"{href}\">דף הגרסה</a>."
+    "clients": "מחשבי לקוח שרק שולחים hooks לשרת מרוחק לא צריכים את הקובץ הבינארי המלא. ב<a class=\"underline font-semibold text-text\" href=\"{href}\">דף הגרסה</a> יש גם את <code>ai-memory-install-hooks</code>, סקריפטי wrapper ל-Docker ב-Linux, macOS ו-Windows, ארכיונים מוכנים של <code>ai-memory-importer</code> ל-Linux ול-macOS, ו-build ניסיוני ל-Android עבור Termux."
   },
   "changelog": {
     "title": "מה השתנה",
@@ -85,20 +85,28 @@
     "upgrading": "שדרוג ל-3.0",
     "highlights": [
       {
-        "title": "גרסת תיקוני באגים: חיפוש CJK וחיפוש קרבה",
-        "text": "3.7.5 היא גרסת תיקוני באגים והקשחה בסדרת 3.7. שאילתות בסינית, יפנית וקוריאנית ללא רווחים בנות שלושה תווים או יותר מנקדות כעת גם זוגות תווים חופפים לצד ביטויים מדויקים בדפים, בתצפיות ובחיפוש ה-web, ושאילתות קרבה מסוג <code>NEAR(...)</code> ב-FTS5 רצות בשלמותן במקום להתאים מילים בודדות."
+        "title": "Junie CLI ו-MiniMax Code",
+        "text": "JetBrains Junie CLI ו-MiniMax Code נתמכים עכשיו, עם לכידה וכלי הזיכרון. <code>ai-memory run junie</code> ו-<code>ai-memory run qwen</code> מריצים את Junie ואת Qwen Code כ-workstreams מנוהלים. המתקינים של Hermes כותבים את הרשומות עם <code>--apply</code>, ופלאגין רשמי משרת Hermes שרץ בקונטיינר."
       },
       {
-        "title": "הקשחת hooks, סודות ו-spool",
-        "text": "סקריפטי ה-hooks של POSIX שומרים את <code>AI_MEMORY_AUTH_TOKEN</code> בקובץ כותרת בהרשאת בעלים בלבד במקום להעביר אותו בארגומנטים של <code>curl</code>, תורי ה-spool של סקריפטי ה-hooks אוכפים את תקרת 10,000 הרשומות כשהשרת לא זמין, ה-sanitizer ממסך פרטי גישה עם מפריד <code>=&gt;</code> (Ruby, Elixir, PHP, Perl) לצד סודות OAuth בצורות camelCase ו-kebab-case, והורדת מודלי embeddings מקומיים אוכפת תקרת גודל לכל קובץ לפני אימות ה-checksum."
+        "title": "הודעות עם כתובת ותאריך יעד",
+        "text": "הודעה יכולה ללכת לסשן אחד, לתווית מכונה כמו <code>laptop</code>, או לכל הסשנים של הפרויקט בבת אחת. אפשר לקבוע לה תפוגה ולציין אם היא מבקשת פעולה. השרת יכול להגדיל inbox עד 4,096 הודעות, ו-<code>ai-memory message purge</code> מנקה הודעות שהסתיימו."
       },
       {
-        "title": "ייבוא תמלילים מדופדף והמשך שיחה ב-Antigravity",
-        "text": "ייבוא תמלילים בהרצות מנוהלות ובחיבור דרך hooks מזרים כעת היסטוריות מקומיות גדולות בדפים תחומי גודל בכל 13 המאגרים הנתמכים בלי לפגוע במגבלות זיכרון או גודל בקשה. הפקודה <code>ai-memory run agy --continue</code> מאתרת את השיחה הראשית החדשה ביותר של ה-checkout גם דרך נתיבים עם symlinks, מדלגת על מסדי subagents וסוגרת את הסשן ביציאה."
+        "title": "חיפוש בפרויקטים משותפים",
+        "text": "פרויקטים משותפים שמופיעים תחת <code>[recall] extra_scopes</code> ב-<code>.ai-memory.toml</code> נכללים בחיפושים מאותו repository, באותו דירוג כמו הדפים שלו. פרויקט שאין למבקש הרשאת קריאה אליו מדולג."
       },
       {
-        "title": "תיקונים קודמים בסדרת 3.7: פרופיל core עם 12 כלים ותיקון קישורים",
-        "text": "בין 3.7.1 ל-3.7.5 פרופיל ה-MCP המצומצם <code>core</code> הורחב ל-12 כלים כדי שכלי ה-inbox בין פרויקטים יעבדו כשמופיעה הודעת דואר ממתין, אירועי <code>Interrupt</code> של Claude Code מתעדים סיום תור, קישורי ויקי מחושבים מחדש אוטומטית אחרי העברה או מיזוג של פרויקטים ו-workspaces, ושינוי השם של ה-workspace בשם <code>default</code> נחסם כדי ש-checkouts ללא סימון ופרופילים לא יתפצלו."
+        "title": "Amazon Bedrock ועוד rerankers",
+        "text": "Amazon Bedrock מצטרף לספקי ה-LLM, בחיוב לחשבון AWS. החיפוש יכול לבצע reranking דרך כל endpoint מסוג <code>/rerank</code> בסגנון Cohere ‏(Cohere, Jina, vLLM, OpenRouter) או דרך ה-API של Gemini Decisions של Google. מפתח API רזרבי לוקח את ה-embeddings כשלראשון נגמר הקרדיט."
+      },
+      {
+        "title": "דיאגרמות Mermaid וספרדית בממשק הווב",
+        "text": "דפי הוויקי מציירים דיאגרמות Mermaid בשרת, בלי JavaScript. בכל דף יש Copy markdown ו-Download .md. ממשק הווב וה-CLI זמינים עכשיו בספרדית ארגנטינאית, שמוגשת לכל הגדרה אזורית בספרדית."
+      },
+      {
+        "title": "builds ל-Android ולכלי הייבוא",
+        "text": "הגרסאות כוללות עכשיו build ניסיוני ל-Android arm64 עבור Termux, בהתקנה ידנית, וארכיונים מוכנים של <code>ai-memory-importer</code> ל-Linux ול-macOS, כך שטיימר ייבוא לא צריך toolchain של Rust."
       }
     ]
   },

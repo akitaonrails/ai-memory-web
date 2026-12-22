@@ -23,7 +23,7 @@
   },
   "page": {
     "title": "A page, and what points at it",
-    "lede": "A page shows its outline, backlinks and citations alongside version-specific evidence, declared contradictions and expiration context. History keeps earlier versions.",
+    "lede": "A page shows its outline, backlinks and citations alongside version-specific evidence, declared contradictions and expiration context. The server draws Mermaid diagrams in place, and Copy markdown or Download .md hands the source to someone without access. History keeps earlier versions.",
     "shotAlt": "Screenshot of a 3.5.0 knowledge page with an evidence panel, Markdown sections and a sidebar of citations and backlinks.",
     "shotCaption": "Evidence and contradictions belong to the displayed page version; the browser does not independently verify whether a source is true."
   },
@@ -105,7 +105,7 @@
     },
     {
       "q": "Can the interface be in another language?",
-      "a": "English and Brazilian Portuguese. The browser negotiates Accept-Language and has a selector that saves a cookie, so two people on one server can read it in different languages. The CLI follows --language, AI_MEMORY_LANGUAGE or language in config.toml and stays in English by default. Stored pages, JSON and logs are not translated."
+      "a": "English, Brazilian Portuguese and Argentine Spanish, which every Spanish locale gets. The browser negotiates Accept-Language and has a selector that saves a cookie, so two people on one server can read it in different languages. The CLI follows --language, AI_MEMORY_LANGUAGE or language in config.toml and stays in English by default. Stored pages, JSON and logs are not translated."
     }
   ],
   "next": [

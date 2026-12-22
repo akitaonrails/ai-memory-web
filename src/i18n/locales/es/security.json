@@ -137,7 +137,7 @@
       },
       {
         "path": "Reranking de búsqueda",
-        "sent": "Cada consulta elegible en vivo, más hasta 30 títulos y fragmentos de página acotados al usar llm o decisions-choice (que también envía a OpenAI los ID de versión candidatos). Configurar reranker = local mantiene consultas y fragmentos en el equipo. Las consultas no se redactan, porque la redacción podría cambiar su significado."
+        "sent": "Cada consulta elegible en vivo, más hasta 30 títulos y fragmentos de página acotados al usar llm, decisions-choice, gemini-decisions o rerank-api. decisions-choice los envía a OpenAI con los ID de versión candidatos, gemini-decisions a Google y rerank-api a la URL /rerank que configures. Configurar reranker = local mantiene consultas y fragmentos en el equipo. Las consultas no se redactan, porque la redacción podría cambiar su significado."
       },
       {
         "path": "Consolidación y lint con LLM",

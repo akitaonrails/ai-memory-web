@@ -137,7 +137,7 @@
       },
       {
         "path": "検索リランク",
-        "sent": "llmまたはdecisions-choice（候補ページバージョンのIDもOpenAIへ送信）を使う場合、対象となる実行中の各クエリとサイズ制限つきのページタイトル・スニペット最大30件。reranker = localを設定すればクエリとスニペットはホスト内に留まります。クエリは意味が変わるおそれがあるため墨消しされません。"
+        "sent": "llm、decisions-choice、gemini-decisions、rerank-apiを使う場合、対象となる実行中の各クエリとサイズ制限つきのページタイトル・スニペット最大30件。decisions-choiceは候補ページバージョンのIDと一緒にOpenAIへ、gemini-decisionsはGoogleへ、rerank-apiは設定した/rerankのURLへ送ります。reranker = localを設定すればクエリとスニペットはホスト内に留まります。クエリは意味が変わるおそれがあるため墨消しされません。"
       },
       {
         "path": "LLMによる統合とlint",

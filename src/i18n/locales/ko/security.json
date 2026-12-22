@@ -137,7 +137,7 @@
       },
       {
         "path": "검색 리랭킹",
-        "sent": "llm이나 decisions-choice(후보 페이지 버전 ID도 OpenAI로 전송)를 쓸 때 대상 실시간 쿼리와 길이 제한된 페이지 제목·스니펫 최대 30개. reranker = local로 설정하면 쿼리와 스니펫이 호스트 안에 남습니다. 마스킹하면 의미가 달라질 수 있어서 쿼리는 마스킹하지 않습니다."
+        "sent": "llm, decisions-choice, gemini-decisions, rerank-api를 쓸 때 대상 실시간 쿼리와 길이 제한된 페이지 제목·스니펫 최대 30개. decisions-choice는 후보 페이지 버전 ID와 함께 OpenAI로, gemini-decisions는 Google로, rerank-api는 설정한 /rerank URL로 보냅니다. reranker = local로 설정하면 쿼리와 스니펫이 호스트 안에 남습니다. 마스킹하면 의미가 달라질 수 있어서 쿼리는 마스킹하지 않습니다."
       },
       {
         "path": "LLM 통합과 린트",

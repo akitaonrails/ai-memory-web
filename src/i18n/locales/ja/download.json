@@ -62,7 +62,7 @@
       "title": "ソースから",
       "note": "rust-toolchain.tomlで固定されたRustツールチェーンが必要です。"
     },
-    "clients": "リモートサーバーにフックを送るだけのクライアントマシンには、フルバイナリは要りません。リリースには<code>ai-memory-install-hooks</code>と、Linux、macOS、Windows向けのDocker用ラッパースクリプトも含まれます。一覧は<a class=\"underline font-semibold text-text\" href=\"{href}\">リリースページ</a>にあります。"
+    "clients": "リモートサーバーにフックを送るだけのクライアントマシンには、フルバイナリは要りません。<a class=\"underline font-semibold text-text\" href=\"{href}\">リリースページ</a>には、<code>ai-memory-install-hooks</code>、Linux、macOS、Windows向けのDocker用ラッパースクリプト、LinuxとmacOS向けのビルド済み<code>ai-memory-importer</code>アーカイブ、Termux向けの実験的なAndroidビルドもあります。"
   },
   "changelog": {
     "title": "変更内容",
@@ -85,20 +85,28 @@
     "upgrading": "3.0へのアップグレード",
     "highlights": [
       {
-        "title": "バグ修正リリース：CJK検索と近接検索の改善",
-        "text": "3.7.5は3.7系のバグ修正と堅牢化のリリースです。スペースなしの中国語・日本語・韓国語の3文字以上のクエリで、完全一致フレーズに加えて重なり合うバイグラムもページ、オブザベーション、Web検索でスコア付けされるようになり、FTS5の<code>NEAR(...)</code>近接検索も単語単位に崩れずそのまま動作します。"
+        "title": "Junie CLIとMiniMax Code",
+        "text": "JetBrains Junie CLIとMiniMax Codeが、キャプチャとメモリーツールを備えたサポート対象エージェントになりました。<code>ai-memory run junie</code>と<code>ai-memory run qwen</code>で、JunieとQwen Codeをマネージドワークストリームとして起動できます。Hermesのインストーラーは<code>--apply</code>でエントリを書き込み、コンテナで動くHermesには公式プラグインがあります。"
       },
       {
-        "title": "フック、認証情報、スプールの堅牢化",
-        "text": "POSIXシェルフックは<code>AI_MEMORY_AUTH_TOKEN</code>を<code>curl</code>の引数に渡さず所有者限定のヘッダーファイル経由で読み込み、スクリプトフックのスプールはサーバー未到達時に10,000件の上限を守ります。サニタイザーはcamelCaseやkebab-caseのOAuthシークレットに加えて<code>=&gt;</code>区切りの認証情報（Ruby、Elixir、PHP、Perl）も墨消しし、ローカル埋め込みモデルのダウンロードにはチェックサム検証前のファイルサイズ上限が加わりました。"
+        "title": "宛先と期限を指定できる受信箱",
+        "text": "メッセージを特定のセッション、<code>laptop</code>のようなマシンラベル、またはプロジェクトの全セッションへ一度に送れます。有効期限を付けたり、対応を求めるのかを示したりもできます。受信箱はサーバー側で4,096件まで増やせ、<code>ai-memory message purge</code>で処理済みのメールを片付けられます。"
       },
       {
-        "title": "トランスクリプトの分割取り込みとAntigravityの再開改善",
-        "text": "マネージド起動およびフック接続でのトランスクリプト取り込みが、対応する全13ストアで大きな履歴を上限つきのページ単位でストリーミングするようになり、メモリやペイロード上限に達しなくなりました。<code>ai-memory run agy --continue</code>はシンボリックリンク経由のパスでもチェックアウトの最新トップレベル会話を解決し、サブエージェント用DBを除外して終了時にセッションを確定します。"
+        "title": "リポジトリから共有プロジェクトを検索",
+        "text": "<code>.ai-memory.toml</code>の<code>[recall] extra_scopes</code>に共有プロジェクトを並べると、そのリポジトリからの検索がそれらも対象にし、自分のページと同じ基準で順位を付けます。呼び出し元が読めないプロジェクトは飛ばされます。"
       },
       {
-        "title": "3.7系の先行修正：12ツールのcoreプロファイルとリンク再解決",
-        "text": "3.7.1から3.7.5にかけて、コンパクトな<code>core</code> MCPプロファイルは受信通知時にプロジェクト間メッセージングが使えるよう12ツールへ拡張され、Claude Codeの<code>Interrupt</code>イベントによるターン終了記録、プロジェクトやワークスペースの移動・マージ後のwikilink自動再解決、マーカーなしチェックアウトやプロファイルの分断を防ぐ<code>default</code>ワークスペースの名前変更拒否が加わりました。"
+        "title": "Amazon Bedrockとリランカーの追加",
+        "text": "LLMプロバイダーにAmazon Bedrockが加わり、料金はAWSアカウントに請求されます。検索のリランクには、Cohere形式の任意の<code>/rerank</code>エンドポイント（Cohere、Jina、vLLM、OpenRouter）やGoogleのGemini Decisions APIも使えます。最初のAPIキーのクレジットが尽きると、予備のキーが埋め込みを引き継ぎます。"
+      },
+      {
+        "title": "Web UIにMermaidの図とスペイン語",
+        "text": "wikiページのMermaidの図を、JavaScriptなしでサーバーが描画します。各ページにはCopy markdownとDownload .mdがあります。Web UIとCLIはアルゼンチンスペイン語にも対応し、スペイン語のロケールはすべてこちらになります。"
+      },
+      {
+        "title": "Android版とインポーターのビルド",
+        "text": "リリースに、手動でインストールするTermux向けの実験的なAndroid arm64ビルドと、LinuxとmacOS向けのビルド済み<code>ai-memory-importer</code>アーカイブが加わりました。インポート用のタイマーにRustツールチェーンは要りません。"
       }
     ]
   },

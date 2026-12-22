@@ -49,6 +49,10 @@
     "nixos": {
       "name": "NixOS",
       "note": "Flake package and a NixOS module with a hardened systemd unit. Secrets through agenix, sops-nix or an environment file."
+    },
+    "android-termux": {
+      "name": "Android (Termux)",
+      "note": "Android 11 or newer on arm64. install.sh and ai-memory upgrade do not pick this build, so upgrades are manual too. HTTPS connections are untested."
     }
   },
   "harnesses": {
@@ -137,7 +141,7 @@
       "note": "Eight hook events and a session-aware MCP bridge, merged into Muse’s own settings file."
     },
     "hermes": {
-      "note": "Prints blocks for ~/.hermes/config.yaml: six lifecycle events and an MCP entry. With the community plugin installed, only the two tool events."
+      "note": "Six lifecycle events and an MCP entry in ~/.hermes/config.yaml, added with a backup. Each gateway session routes to its own project. A first-party memory-provider plugin serves a Hermes running in a container. With the community plugin installed, only the two tool events are wired."
     },
     "ibm-bob": {
       "note": "MCP and native hooks for Bob IDE and Shell. No managed launcher or transcript backfill. After the last turn, run ai-memory finalize-session --agent ibm-bob; Stop is only a turn boundary."
@@ -155,10 +159,16 @@
       "note": "MCP only. A stdio bridge entry in ~/.agents/mcp.json, the file FreeBuff already looks for."
     },
     "qwen-code": {
-      "note": "Ten lifecycle events and a Streamable HTTP entry in ~/.qwen/settings.json. Qwen fires a real session end, so nothing to finalize."
+      "note": "Eleven lifecycle events and a Streamable HTTP entry in ~/.qwen/settings.json. Qwen fires a real session end, so there is nothing to finalize."
     },
     "qoder": {
       "note": "Qoder CLI and IDE: eight lifecycle hook events and a sessionless MCP bridge in its settings file. Restart Qoder after installing; there is no managed launcher or transcript backfill."
+    },
+    "mcode": {
+      "note": "Nine hook events through a local plugin, and an HTTP MCP entry, both under ~/.minimax. mcode ends a session only when it is archived or idle for 30 minutes, so close a finished one with finalize-session."
+    },
+    "junie": {
+      "note": "Seven hook events and an MCP entry under $JUNIE_HOME. Junie ignores session-start output, so in the TUI the handoff arrives with the first prompt; headless runs fetch it over MCP."
     }
   },
   "llmProviders": [
@@ -170,6 +180,7 @@
     "Cursor (a Cursor subscription, through its agent CLI)",
     "Google Gemini",
     "Google Vertex AI (the same Gemini models, billed to a Google Cloud project)",
+    "Amazon Bedrock (the Converse API, billed to an AWS account)",
     "OpenCode Go and Zen",
     "Ollama",
     "LM Studio",
